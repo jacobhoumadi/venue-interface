@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Detail |Venue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+    .ep-phone { background: #f5d4ca; }
+
+    /* ── Room image area ── */
+    .ep-image-area {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 257px;
+      overflow: hidden;
+      border-radius: 40px 40px 0 0;
+    }
+    .ep-image-area img {
+      position: absolute;
+      inset: 0; width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* Back button */
+    .ep-back-btn {
+      position: absolute;
+      top: 20px; left: 18px;
+      width: 32px; height: 32px;
+      z-index: 10;
+      display: block;
+    }
+    .ep-back-btn img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* ── Progress nodes at image/info boundary ── */
+    .ep-nodes-wrap {
+      position: absolute;
+      top: 196px;
+      left: 50%; transform: translateX(-50%);
+      width: 220px; height: 32px;
+      z-index: 6;
+    }
+    .ep-nodes-track {
+      position: absolute;
+      top: 50%; left: 14px; right: 14px;
+      transform: translateY(-50%);
+      height: 6px;
+    }
+    .ep-nodes-track-bg {
+      position: absolute;
+      inset: 0;
+      background: #e7d7d4;
+      border-radius: 4px;
+    }
+    .ep-nodes-track-fill {
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 38%;
+      background: #84c9c9;
+      border-radius: 4px;
+    }
+    .ep-nodes-icons {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ep-node-icon {
+      width: 24px; height: 24px;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px var(--clr-white);
+      border-radius:30px;
+    }
+
+    .ep-node-icon img { width: 100%; height: 100%; object-fit: contain; }
+    .ep-node-icon-gift {
+      width: 28px; height: 28px;
+      flex-shrink: 0;
+      position: absolute;
+      right: -29px;
+    }
+    .ep-node-icon-gift img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* ── Scrollable info panel ── */
+    .ep-scroll {
+      position: absolute;
+      top: 212px; left: 0; right: 0; bottom: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ep-info {
+      background: white;
+      border-radius: 40px 40px 0 0;
+      padding: 20px 18px 100px;
+    }
+
+    /* Profile row */
+    .ep-profile-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .ep-avatar {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .ep-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .ep-profile-name {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: #ef9180;
+      line-height: 1.2;
+    }
+    .ep-profile-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--clr-darkest);
+      line-height: 1.2;
+    }
+    .ep-profile-location {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+    }
+    .ep-profile-location img { width: 12px; height: 14px; object-fit: contain; }
+    .ep-profile-location span {
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 500;
+      color: #a3898c;
+    }
+
+    /* Description */
+    .ep-description {
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 500;
+      color: #a3898c;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    /* Tag pill */
+    .ep-tag {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(239,145,128,0.2);
+      border-radius: 20px;
+      padding: 5px 12px;
+      margin-bottom: 4px;
+    }
+    .ep-tag span {
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      color: #ef9180;
+    }
+
+    /* Section header */
+    .ep-section-header {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--clr-darkest);
+      padding: 14px 0 8px;
+    }
+
+    /* Submission reward boxes */
+    .ep-rewards-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .ep-reward-box {
+      width: 52px; height: 52px;
+      border: 1.5px solid #f6eee6;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background: white;
+    }
+    .ep-reward-box img { width: 26px; height: 26px; object-fit: contain; }
+    .ep-reward-box span {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 10px;
+      color: var(--clr-darkest);
+    }
+
+    /* Prize rows */
+    .ep-prizes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ep-prize-row {
+      height: 68px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .ep-prize-star {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 0 8px 0 10px;
+      flex-shrink: 0;
+      min-width: 52px;
+    }
+    .ep-prize-star img { width: 18px; height: 18px; object-fit: contain; }
+    .ep-prize-star span {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: white;
+    }
+    .ep-prize-rewards {
+      background: white;
+      border-radius: 16px;
+      flex: 1;
+      height: calc(100% - 8px);
+      margin: 4px 4px 4px 0;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      gap: 0;
+    }
+    .ep-prize-reward-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      flex: 1;
+    }
+    .ep-prize-reward-item img { width: 28px; height: 28px; object-fit: contain; }
+    .ep-prize-reward-item span {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 9px;
+      color: var(--clr-darkest);
+    }
+
+    /* Sticky play footer */
+    .ep-play-footer {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 24px 18px 20px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, white 45%);
+      z-index: 10;
+    }
+    .ep-play-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 32px;
+      border: none;
+      background: linear-gradient(174deg, var(--clr-gold) 20%, var(--clr-gold-orange) 99%);
+      box-shadow: var(--shadow-btn-gold), var(--inset-gold);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone ep-phone">
+
+    <!-- Room image -->
+    <div class="ep-image-area">
+      <img src="figma-assets/c60ae291-a293-4735-9a45-a9e779b884f5.jpg" alt="">
+    </div>
+
+    <!-- Back button -->
+    <a href="venue-play.html" class="ep-back-btn" aria-label="back">
+      <img src="figma-assets/6393a2b2-290e-46c6-9cf1-c9627a3a4bb4.svg" alt="back">
+    </a>
+
+    <!-- Progress nodes -->
+    <div class="ep-nodes-wrap">
+      <div class="ep-nodes-track">
+        <div class="ep-nodes-track-bg"></div>
+        <div class="ep-nodes-track-fill"></div>
+      </div>
+      <div class="ep-nodes-icons">
+        <div class="ep-node-icon">
+          <img src="figma-assets/59179510-9a64-4cd4-8bdd-5adc4b91e0be.svg" alt="">
+        </div>
+        <div class="ep-node-icon">
+          <img src="figma-assets/d66aa5cf-cef8-4307-888a-b892409f799d.svg" alt="">
+        </div>
+        <div class="ep-node-icon">
+          <img src="figma-assets/c2960a55-2879-4f1a-a03b-073f6508b822.svg" alt="">
+        </div>
+        <div class="ep-node-icon">
+          <img src="figma-assets/c2960a55-2879-4f1a-a03b-073f6508b822.svg" alt="">
+        </div>
+        <div class="ep-node-icon-gift">
+          <img src="figma-assets/ac394ecc-ae8b-4457-83da-e72ba96238ee.svg" alt="gift">
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollable info -->
+    <div class="ep-scroll">
+      <div class="ep-info">
+
+        <!-- Profile -->
+        <div class="ep-profile-row">
+          <div class="ep-avatar">
+            <img src="figma-assets/56d635d3-8138-4e96-abb9-46f2fb35f1b1.png" alt="">
+          </div>
+          <div>
+            <div class="ep-profile-name">Name</div>
+            <div class="ep-profile-title">Title</div>
+            <div class="ep-profile-location">
+              <img src="figma-assets/e45cbc41-08c3-4659-9eb0-2164459c0275.svg" alt="">
+              <span>Paris, France</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <p class="ep-description">We are creating a little lounge for our loft in Manhattan. Art is a big inspiration for us as my dad was an art dealer. Could you help getting an artful corner of a loft?</p>
+
+        <!-- Tag -->
+        <div class="ep-tag"><span>Bedscape</span></div>
+
+        <!-- Submission Rewards -->
+        <div class="ep-section-header">Submission Rewards:</div>
+        <div class="ep-rewards-row">
+          <div class="ep-reward-box">
+            <img src="figma-assets/0c6f2452-245c-43f4-9a1f-b2eb0aa83318.png" alt="gem">
+            <span>600</span>
+          </div>
+          <div class="ep-reward-box">
+            <img src="figma-assets/e039fda9-9fb8-449b-8cbf-0ee90db9264c.png" alt="coin">
+            <span>20000</span>
+          </div>
+          <div class="ep-reward-box">
+            <img src="figma-assets/6582c8fd-0b97-479c-8f84-099a1d92d042.png" alt="key">
+            <span>1</span>
+          </div>
+        </div>
+
+        <!-- Voting Result Prizes -->
+        <div class="ep-section-header">Voting Result Prizes:</div>
+        <div class="ep-prizes-list">
+
+          <!-- 5.0 — purple/blue -->
+          <div class="ep-prize-row" style="background: linear-gradient(270deg, #f6eee6 30%, rgba(255,255,255,0) 100%), linear-gradient(0deg, #aabcea 0%, #bbc4e3 100%);">
+            <div class="ep-prize-star">
+              <img src="figma-assets/9543cc0a-9e1e-4379-8d3b-f818cf20c628.svg" alt="★">
+              <span>5.0</span>
+            </div>
+            <div class="ep-prize-rewards">
+              <div class="ep-prize-reward-item">
+                <img src="figma-assets/e039fda9-9fb8-449b-8cbf-0ee90db9264c.png" alt="coin">
+                <span>20000</span>
+              </div>
+              <div class="ep-prize-reward-item">
+                <img src="figma-assets/0c6f2452-245c-43f4-9a1f-b2eb0aa83318.png" alt="gem">
+                <span>600</span>
+              </div>
+              <div class="ep-prize-reward-item">
+                <img src="figma-assets/adecaeb3-9d42-473e-a625-0a8611eb0f5a.png" alt="xp">
+                <span>400</span>
+              </div>
+              <div class="ep-prize-reward-item">
+                <img src="figma-assets/6582c8fd-0b97-479c-8f84-099a1d92d042.png" alt="key">
+                <span>2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4.5 — gold -->
+          <div class="ep-prize-row" style="background: linear-gradient(270deg, #f6eee6 30%, rgba(255,255,255,0) 100%), linear-gradient(0deg, #ffbb37 0%, #ffd84f 100%);">
+            <div class="ep-prize-star">
+              <img src="figma-assets/9543cc0a-9e1e-4379-8d3b-f818cf20c628.svg" alt="★">
+              <span>4.5</span>
+            </div>
+            <div class="ep-prize-rewards">
+              <div class="ep-prize-reward-item">
+                <img src="figma-assets/e039fda9-9fb8-449b-8cbf-0ee90db9264c.png" alt="coin">
+                <span>20000</span>
+              </div>
+              <div class="ep-prize-reward-item">
+                <img src="figma-assets/adecaeb3-9d42-473e-a625-0a8611eb0f5a.png" alt="xp">
+                <span>400</span>
+              </div>
+              <div class="ep-prize-reward-item">
+                <img src="figma-assets/6582c8fd-0b97-479c-8f84-099a1d92d042.png" alt="key">
+                <span>1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4.0 — teal/silver -->
+          <div class="ep-prize-row" style="background: linear-gradient(270deg, #f6eee6 30%, rgba(255,255,255,0) 100%), linear-gradient(0deg, #c5d5da 0%, #ced8df 100%);">
+            <div class="ep-prize-star">
+              <img src="figma-assets/9543cc0a-9e1e-4379-8d3b-f818cf20c628.svg" alt="★">
+              <span>4.0</span>
+            </div>
+            <div class="ep-prize-rewards">
+              <div class="ep-prize-reward-item">
+                <img src="figma-assets/29c2bca6-a788-4b23-81f7-82dfba68f390.png" alt="coin">
+                <span>500</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky play button -->
+    <div class="ep-play-footer">
+      <button class="ep-play-btn" onclick="window.location.href='venue-submitted.html'">Play</button>
+    </div>
+
+  </div>
+</body>
+</html>

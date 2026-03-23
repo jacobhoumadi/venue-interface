@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Rooms | Venue </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+</head>
+<body>
+  <div class="phone">
+
+    <!-- Pink page background -->
+    <div class="sr-bg"></div>
+
+    <!-- ── Status Bar ── -->
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <a href="index.html" class="status-scenario-link">change scenario</a>
+      <div class="status-icons">
+        <img src="figma-assets/9e104698-167a-4f64-9475-2a0720f285b7.svg" alt="signal">
+        <img src="figma-assets/a6e144bf-caeb-4e71-8df3-ff52ba1c5e56.svg" alt="wifi">
+        <div class="battery">
+          <div class="battery-body"></div>
+          <div class="battery-cap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Currency Bar ── -->
+    <div class="currency-bar">
+      <div class="currency-sides">
+        <div class="side-btn">
+          <a href="studio-home.html" title="back" aria-label="back">
+            <img src="figma-assets/02b9d01a-a736-4d41-bf5b-77b438dfeb4b.svg" alt="back">
+          </a>
+        </div>
+        <div class="side-btn settings-btn">
+          <img src="figma-assets/b9e7f015-2531-4d92-9006-339dc8fc67c8.svg" alt="settings" style="width:20px;height:20px;border-radius:0;">
+        </div>
+      </div>
+      <div class="currency-pill">
+        <div class="c-item">
+          <div class="brush-icon">
+            <img src="figma-assets/88009d1a-dfc8-4e46-af0d-ae83780f6c42.svg" alt="">
+            <img src="figma-assets/2aebc0fc-acd3-4457-a7c8-b430a2e8d96d.svg" alt="">
+            <img src="figma-assets/83286705-e2ee-44fa-a709-02d41844bbbc.svg" alt="">
+            <img src="figma-assets/e225d93f-0eff-4ebd-84e1-dde8bdf0cd58.svg" alt="">
+          </div>
+          <span class="c-val">800</span>
+        </div>
+        <div class="c-divider"></div>
+        <div class="c-item">
+          <img class="c-icon" src="figma-assets/53e9a458-a5cf-447e-9867-3c89c283e5d5.png" alt="coin">
+          <span class="c-val">12K</span>
+          <div class="c-add"><img src="figma-assets/108f3db8-c957-4761-a4c4-17e3d740c65f.svg" alt="+"></div>
+        </div>
+        <div class="c-divider"></div>
+        <div class="c-item">
+          <img class="c-icon" src="figma-assets/a5090677-3816-496f-b561-8ac26dbcfbec.png" alt="gem">
+          <span class="c-val">300</span>
+          <div class="c-add"><img src="figma-assets/108f3db8-c957-4761-a4c4-17e3d740c65f.svg" alt="+"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Room Cards ── -->
+    <div class="scroll-container sr-scroll">
+
+      <!-- ── Room 1: Active ── -->
+      <div class="sr-wrap">
+        <div class="sr-avatar-badge">
+          <div class="sr-avatar">
+            <img src="figma-assets/4af1244b-6943-4664-993b-227f4b46d1ef.png" alt="avatar">
+          </div>
+          <span class="sr-level-num">1</span>
+          <img class="sr-xp-icon" src="figma-assets/8b35b33e-8839-4350-b61e-7a637905b9a3.svg" alt="xp">
+        </div>
+        <div class="sr-card sr-card-active">
+          <div class="sr-card-img">
+            <img src="figma-assets/370dbe66-1b40-406b-963d-0a8242d8fb90.png" alt="Scandi Dining Room">
+            <!-- Progress bar -->
+            <div class="sr-progress">
+              <div class="sr-prog-bg">
+                <div class="sr-prog-fill"></div>
+                <span class="sr-prog-text">3/5</span>
+              </div>
+              <div class="sr-prog-arrow">
+                <img src="figma-assets/9b41a293-12da-479a-bd6e-0d4c6b6b48a0.svg" alt="up">
+              </div>
+            </div>
+          </div>
+          <div class="sr-card-footer">
+            <span class="sr-card-name">Scandi Dining Room</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Room 2: Locked ── -->
+      <div class="sr-wrap">
+        <div class="sr-avatar-badge">
+          <div class="sr-avatar">
+            <img src="figma-assets/4af1244b-6943-4664-993b-227f4b46d1ef.png" alt="avatar">
+          </div>
+          <span class="sr-level-num">2</span>
+          <img class="sr-xp-icon" src="figma-assets/8b35b33e-8839-4350-b61e-7a637905b9a3.svg" alt="xp">
+        </div>
+        <div class="sr-card">
+          <div class="sr-card-img">
+            <img src="figma-assets/08057f6a-54b1-4250-96e8-6a90459d23ad.png" alt="Farm House Kitchen">
+            <div class="sr-lock-overlay"></div>
+            <div class="sr-lock-btn">
+              <img src="figma-assets/e3c6b25f-7f90-4b4c-b70a-ef9d5c5e78bb.svg" alt="lock">
+            </div>
+          </div>
+          <div class="sr-card-footer sr-card-footer-gradient">
+            <span class="sr-card-name">Farm House Kitchen</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Room 3: Locked ── -->
+      <div class="sr-wrap">
+        <div class="sr-avatar-badge">
+          <div class="sr-avatar">
+            <img src="figma-assets/4af1244b-6943-4664-993b-227f4b46d1ef.png" alt="avatar">
+          </div>
+          <span class="sr-level-num">3</span>
+          <img class="sr-xp-icon" src="figma-assets/8b35b33e-8839-4350-b61e-7a637905b9a3.svg" alt="xp">
+        </div>
+        <div class="sr-card">
+          <div class="sr-card-img">
+            <img src="figma-assets/08057f6a-54b1-4250-96e8-6a90459d23ad.png" alt="Farm House Kitchen">
+            <div class="sr-lock-overlay"></div>
+            <div class="sr-lock-btn">
+              <img src="figma-assets/e3c6b25f-7f90-4b4c-b70a-ef9d5c5e78bb.svg" alt="lock">
+            </div>
+          </div>
+          <div class="sr-card-footer sr-card-footer-gradient">
+            <span class="sr-card-name">Farm House Kitchen</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end scroll-container -->
+
+  </div><!-- end phone -->
+</body>
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rewards | Venue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+    .vr-phone { background: #ffe4d6; }
+
+    /* ── Room preview (same structure as venue-submitted) ── */
+    .vr-room {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .vr-room img {
+      position: absolute;
+      inset: -27% -1% -14% 0;
+      width: 102%; height: 140%;
+      object-fit: cover;
+    }
+    .vr-room img.blend-overlay { mix-blend-mode: overlay; }
+
+    /* ── Content below room ── */
+    .vr-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 12px 24px;
+    }
+    .vr-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--clr-coral);
+      text-align: center;
+    }
+
+    /* Reward boxes row */
+    .vr-rewards-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+    }
+    .vr-reward-box {
+      width: 80px; height: 80px;
+      border: 2px solid var(--clr-cream-light);
+      border-radius: 20px;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      overflow: hidden;
+    }
+    .vr-reward-box img { width: 50px; height: 50px; object-fit: contain; }
+    .vr-reward-box span {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--clr-darkest);
+    }
+
+    /* ── Bottom buttons ── */
+    .vr-buttons {
+      display: flex;
+      gap: 12px;
+      padding: 0 18px 20px;
+      flex-shrink: 0;
+    }
+    .vr-btn-claim-teal {
+      flex: 1;
+      height: 48px;
+      border-radius: 32px;
+      border: none;
+      background: var(--grad-teal-btn);
+      box-shadow: var(--shadow-btn-teal), var(--inset-teal);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--clr-white);
+      cursor: pointer;
+    }
+    .vr-btn-claim-gold-plain {
+      flex: 1;
+      height: 48px;
+      border-radius: 32px;
+      border: none;
+      background: var(--grad-gold-btn);
+      box-shadow: var(--shadow-btn-gold), var(--inset-gold);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--clr-white);
+      cursor: pointer;
+    }
+    /* Gold claim button with coin badge */
+    .vr-btn-claim-gold {
+      flex: 1;
+      height: 48px;
+      border-radius: 32px;
+      border: none;
+      background: var(--grad-gold-btn);
+      box-shadow: var(--shadow-btn-gold), var(--inset-gold);
+      display: flex;
+      align-items: center;
+      padding: 4px 4px 4px 16px;
+      gap: 0;
+      cursor: pointer;
+    }
+    .vr-btn-claim-gold-label {
+      flex: 1;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--clr-white);
+      text-align: center;
+    }
+    .vr-btn-coin-badge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(172, 72, 0, 0.42);
+      border-radius: 24px;
+      padding: 4px 8px 4px 4px;
+      height: 100%;
+    }
+    .vr-btn-coin-badge img {
+      width: 28px; height: 28px;
+      object-fit: contain;
+    }
+    .vr-btn-coin-badge span {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--clr-white);
+    }
+
+    /* layout scaffold */
+    .vr-layout {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Studio Progress Modal (slides in from left) ── */
+    .studio-modal {
+      position: absolute;
+      top: 158px;
+      left: 0;
+      width: 108px;
+      height: 78px;
+      transform: translateX(-114px);
+      transition: transform 0.45s cubic-bezier(0.34, 1.2, 0.64, 1);
+      z-index: 100;
+      pointer-events: none;
+    }
+    .studio-modal.visible {
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    /* Orange star badge */
+    .sm-badge {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 38px;
+      background: #f6ad68;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .sm-badge .sm-starburst {
+      position: absolute;
+      width: 58px; height: 58px;
+      object-fit: contain;
+      animation: sm-spin 10s linear infinite;
+    }
+    .sm-badge .sm-star {
+      position: relative;
+      width: 22px; height: 22px;
+      object-fit: contain;
+      z-index: 1;
+    }
+    @keyframes sm-spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    /* Progress panel */
+    .sm-panel {
+      position: absolute;
+      left: 0; top: 11px;
+      width: 108px; height: 82px;
+      background: linear-gradient(to bottom, #ffc236, white);
+      border-radius: 0 15px 15px 0;
+      border-top: 2px solid white;
+      border-right: 2px solid white;
+      border-bottom: 2px solid white;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 6px 6px 6px;
+    }
+    .sm-panel-st-label {
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      text-align: center;
+      color: var(--clr-brown-dark);
+    }
+    .sm-panel-starburst {
+      position: absolute;
+      width: 200px; height: 200px;
+      left: 50%; top: 100%;
+      transform: translate(-50%, -20%) rotate(90deg);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    .sm-xp-row {
+      position: relative;
+      width: 100%; height: 20px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 1;
+    }
+    .sm-xp-icon {
+      width: 20px; height: 20px;
+      background: #fff6df;
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .sm-xp-icon img {
+      width: 15px; height: 15px;
+      object-fit: contain;
+    }
+    .sm-xp-bar {
+      flex: 1;
+      height: 20px;
+      background: #7c6869;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .sm-xp-fill {
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 65%;
+      background: #f59e4d;
+      border-radius: 10px;
+    }
+    .sm-xp-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 9px;
+      color: white;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone vr-phone">
+    <div class="vr-layout">
+
+      <!-- ── Status Bar ── -->
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <a href="index.html" class="status-scenario-link">change scenario</a>
+        <div class="status-icons">
+          <img src="figma-assets/5df0db85-c58f-4ad5-b93e-fe2a05d64d74.svg" alt="signal">
+          <img src="figma-assets/fc3d4e60-e59d-4ff2-bca3-4dd9a04d6240.svg" alt="wifi">
+          <div class="battery">
+            <div class="battery-body"></div>
+            <div class="battery-cap"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Currency Bar ── -->
+      <div class="currency-bar">
+        <div class="currency-sides">
+          <div class="side-btn">
+            <a href="venue-submitted.html" aria-label="back">
+              <img src="figma-assets/e9d96e99-6303-4191-84f7-59f52f218fc5.svg" alt="back">
+            </a>
+          </div>
+          <div class="side-btn settings-btn">
+            <img src="figma-assets/8788e4e8-f9bb-4f10-a2d5-91e2f0b1291e.svg" alt="settings" style="width:20px;height:20px;border-radius:0;">
+          </div>
+        </div>
+        <div class="currency-pill">
+          <div class="c-item">
+            <div class="brush-icon">
+              <img src="figma-assets/6310cae2-80bb-4162-b5c8-d7dc59fe2044.svg" alt="">
+              <img src="figma-assets/db097a71-e2ed-4829-a0d9-0b8d651c7bdb.svg" alt="">
+              <img src="figma-assets/87a9e86c-6be8-406c-bc17-2699f65e5d84.svg" alt="">
+              <img src="figma-assets/44cb6bc2-83da-4919-a27d-2982065d8b4f.svg" alt="">
+            </div>
+            <span class="c-val">800</span>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item" id="coin-target">
+            <img class="c-icon" src="figma-assets/76b55f31-52aa-4f98-b86e-4146fc080190.png" alt="coin">
+            <span class="c-val" id="coin-val">12K</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item" id="gem-target">
+            <img class="c-icon" src="figma-assets/4af34520-eeb8-4bde-8af7-79e9b92be0f0.png" alt="gem">
+            <span class="c-val" id="gem-val">300</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Room Preview ── -->
+      <div class="vr-room">
+        <img src="figma-assets/c60ae291-a293-4735-9a45-a9e779b884f5.jpg" alt="">
+      </div>
+
+      <!-- ── Studio Progress Modal (slides in from left after claim) ── -->
+      <div id="studio-modal" class="studio-modal">
+        <!-- Orange star badge -->
+        <div class="sm-badge">
+          <img class="sm-starburst" src="figma-assets/e8a5bad8-110a-481e-9729-cad83e3590e8.svg" alt="">
+          <img class="sm-star" src="figma-assets/222dfe49-b571-45a6-a6d0-b759f64ced80.svg" alt="">
+        </div>
+        <!-- Gold→white progress panel -->
+        <div class="sm-panel">
+          <div class="sm-panel-st-label">Casa Bloom</div>
+          <img class="sm-panel-starburst" src="figma-assets/e00e9ff0-429c-4783-a987-3d54763ccc47.svg" alt="">
+          <div class="sm-xp-row" id="sm-xp-row">
+            <div class="sm-xp-icon">
+              <img src="figma-assets/9240d369-b238-45be-98b2-5e46218cca99.png" alt="key">
+            </div>
+            <div class="sm-xp-bar">
+              <div class="sm-xp-fill"></div>
+              <div class="sm-xp-text">13/20</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Content ── -->
+      <div class="vr-content">
+        <div class="vr-title">Submission rewards</div>
+        <div class="vr-rewards-row">
+          <!-- Coin -->
+          <div class="vr-reward-box" id="coin-box">
+            <img src="figma-assets/89cf21b0-2f78-4ac6-b8b2-cf6ff81ec794.png" alt="coin">
+            <span>600</span>
+          </div>
+          <!-- Gem -->
+          <div class="vr-reward-box" id="gem-box">
+            <img src="figma-assets/0035388e-71ce-48f1-ad46-6ec18202d055.png" alt="gem">
+            <span>20</span>
+          </div>
+          <!-- Key -->
+          <div class="vr-reward-box" id="key-box">
+            <img src="figma-assets/345feb3a-1abd-49e4-a0bd-f9cbb78de980.png" alt="key">
+            <span>1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Buttons: before claim ── -->
+      <div class="vr-buttons" id="vr-btn-before">
+        <button class="vr-btn-claim-gold-plain" id="btn-claim" onclick="doClaim()">Claim</button>
+      </div>
+
+      <!-- ── Buttons: after claim (hidden until animation completes) ── -->
+      <div class="vr-buttons" id="vr-btn-after" style="display:none;">
+        <button class="vr-btn-claim-teal" onclick="window.location.href='venue-play.html'">Next</button>
+        <button class="vr-btn-claim-gold" onclick="window.location.href='venue-play.html'">
+          <span class="vr-btn-claim-gold-label">Claim</span>
+          <div class="vr-btn-coin-badge">
+            <img src="figma-assets/76b55f31-52aa-4f98-b86e-4146fc080190.png" alt="coin">
+            <span>500</span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const COIN_SRC = 'figma-assets/76b55f31-52aa-4f98-b86e-4146fc080190.png';
+    const GEM_SRC  = 'figma-assets/4af34520-eeb8-4bde-8af7-79e9b92be0f0.png';
+    const KEY_SRC  = 'figma-assets/345feb3a-1abd-49e4-a0bd-f9cbb78de980.png';
+
+    // Starting currency amounts
+    let coinAmount = 12000;
+    let gemAmount  = 300;
+
+    function formatVal(n) {
+      if (n >= 1000) return Math.round(n / 1000) + 'K';
+      return String(n);
+    }
+
+    // Quadratic bezier point
+    function bezier(t, p0, p1, p2) {
+      const u = 1 - t;
+      return u * u * p0 + 2 * u * t * p1 + t * t * p2;
+    }
+
+    function spawnParticle(overlay, imgSrc, sx, sy, ex, ey, delay, size, onDone) {
+      const el = document.createElement('img');
+      el.src = imgSrc;
+      el.style.cssText = `position:absolute;width:${size}px;height:${size}px;` +
+        `pointer-events:none;opacity:0;object-fit:contain;border-radius:0;`;
+      overlay.appendChild(el);
+
+      const FLOAT_DUR  = 600;
+      const FLOAT_RISE = 18 + Math.random() * 10;
+      const startX = sx;
+      const startY = sy - FLOAT_RISE;
+      const cpx = sx + (ex - sx) * 0.3 + (Math.random() - 0.5) * 40;
+      const cpy = Math.min(startY, ey) - 60;
+      const FLY_DUR = 780;
+      let t0 = null;
+
+      setTimeout(() => {
+        requestAnimationFrame(function phase1(ts) {
+          if (!t0) t0 = ts;
+          const raw = Math.min((ts - t0) / FLOAT_DUR, 1);
+          const ease = 1 - Math.pow(1 - raw, 3);
+          const scale = raw < 0.4 ? raw / 0.4 * 1.25 : 1.25 - (raw - 0.4) / 0.6 * 0.25;
+          el.style.opacity   = String(Math.min(raw / 0.25, 1));
+          el.style.left      = (sx - size / 2) + 'px';
+          el.style.top       = (sy - ease * FLOAT_RISE - size / 2) + 'px';
+          el.style.transform = `scale(${scale})`;
+          if (raw < 1) {
+            requestAnimationFrame(phase1);
+          } else {
+            t0 = null;
+            requestAnimationFrame(phase2);
+          }
+        });
+      }, delay);
+
+      function phase2(ts) {
+        if (!t0) t0 = ts;
+        const raw = Math.min((ts - t0) / FLY_DUR, 1);
+        const t   = 1 - Math.pow(1 - raw, 3);
+        const x   = (1-t)*(1-t)*startX + 2*(1-t)*t*cpx + t*t*ex;
+        const y   = (1-t)*(1-t)*startY + 2*(1-t)*t*cpy + t*t*ey;
+        el.style.left      = (x - size / 2) + 'px';
+        el.style.top       = (y - size / 2) + 'px';
+        el.style.opacity   = raw < 0.7 ? '1' : String(1 - (raw - 0.7) / 0.3);
+        el.style.transform = `scale(${1 - raw * 0.4})`;
+        if (raw < 1) { requestAnimationFrame(phase2); }
+        else { el.remove(); onDone(); }
+      }
+    }
+
+    function animateCount(el, from, to, duration) {
+      const start = performance.now();
+      function step(ts) {
+        const t = Math.min((ts - start) / duration, 1);
+        // ease out
+        const ease = 1 - Math.pow(1 - t, 3);
+        el.textContent = formatVal(Math.round(from + (to - from) * ease));
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    let animating = false;
+
+    function doClaim() {
+      if (animating) return;
+      animating = true;
+
+      document.getElementById('btn-claim').disabled = true;
+
+      const phone    = document.querySelector('.phone');
+      const phoneR   = phone.getBoundingClientRect();
+      const coinBoxR = document.getElementById('coin-box').getBoundingClientRect();
+      const gemBoxR  = document.getElementById('gem-box').getBoundingClientRect();
+      const coinTgtR = document.getElementById('coin-target').getBoundingClientRect();
+      const gemTgtR  = document.getElementById('gem-target').getBoundingClientRect();
+
+      // Positions relative to phone
+      const rel = r => ({
+        x: r.left - phoneR.left + r.width  / 2,
+        y: r.top  - phoneR.top  + r.height / 2
+      });
+      const cStart = rel(coinBoxR);
+      const gStart = rel(gemBoxR);
+      const cEnd   = rel(coinTgtR);
+      const gEnd   = rel(gemTgtR);
+
+      const overlay = document.createElement('div');
+      overlay.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:200;overflow:hidden;';
+      phone.appendChild(overlay);
+
+      const COIN_COUNT = 6;
+      const GEM_COUNT  = 4;
+      const total = COIN_COUNT + GEM_COUNT;
+      let done = 0;
+
+      function onParticleDone() {
+        done++;
+        if (done === total) {
+          overlay.remove();
+          // Tick up currency values
+          const coinGain = 600;
+          const gemGain  = 20;
+          animateCount(document.getElementById('coin-val'), coinAmount, coinAmount + coinGain, 600);
+          animateCount(document.getElementById('gem-val'),  gemAmount,  gemAmount  + gemGain,  600);
+          coinAmount += coinGain;
+          gemAmount  += gemGain;
+          // Slide in studio modal, then fly key to XP bar
+          setTimeout(() => {
+            document.getElementById('studio-modal').classList.add('visible');
+            setTimeout(flyKey, 500);
+          }, 700);
+        }
+      }
+
+      // Launch coins
+      for (let i = 0; i < COIN_COUNT; i++) {
+        const ox = (Math.random() - 0.5) * 24;
+        const oy = (Math.random() - 0.5) * 24;
+        spawnParticle(overlay, COIN_SRC,
+          cStart.x + ox, cStart.y + oy,
+          cEnd.x, cEnd.y,
+          i * 80, 26, onParticleDone);
+      }
+
+      // Launch gems (slight stagger offset)
+      for (let i = 0; i < GEM_COUNT; i++) {
+        const ox = (Math.random() - 0.5) * 20;
+        const oy = (Math.random() - 0.5) * 20;
+        spawnParticle(overlay, GEM_SRC,
+          gStart.x + ox, gStart.y + oy,
+          gEnd.x, gEnd.y,
+          i * 100 + 40, 24, onParticleDone);
+      }
+    }
+    function flyKey() {
+      const phone  = document.querySelector('.phone');
+      const phoneR = phone.getBoundingClientRect();
+      const keyBoxR = document.getElementById('key-box').getBoundingClientRect();
+      const xpRowR  = document.getElementById('sm-xp-row').getBoundingClientRect();
+
+      const rel = r => ({
+        x: r.left - phoneR.left + r.width  / 2,
+        y: r.top  - phoneR.top  + r.height / 2
+      });
+      const kStart = rel(keyBoxR);
+      const kEnd   = rel(xpRowR);
+
+      // Fade the key reward box out as the key flies
+      const keyBox = document.getElementById('key-box');
+      keyBox.style.transition = 'opacity 0.3s ease';
+      keyBox.style.opacity = '0.25';
+
+      const overlay = document.createElement('div');
+      overlay.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:201;overflow:hidden;';
+      phone.appendChild(overlay);
+
+      spawnParticle(overlay, KEY_SRC, kStart.x, kStart.y, kEnd.x, kEnd.y, 0, 34, () => {
+        overlay.remove();
+        animateXP();
+      });
+    }
+
+    function animateXP() {
+      const fill  = document.querySelector('.sm-xp-fill');
+      const label = document.querySelector('.sm-xp-text');
+
+      // Flash the xp bar then grow it
+      fill.style.transition = 'width 0.45s ease-out';
+      fill.style.width = '70%'; // 14/20
+      label.textContent = '14/20';
+
+      // After progress animates, slide modal back out then reveal final buttons
+      setTimeout(() => {
+        const modal = document.getElementById('studio-modal');
+        modal.style.transition = 'transform 0.4s ease-in';
+        modal.classList.remove('visible');
+        setTimeout(() => {
+          document.getElementById('vr-btn-before').style.display = 'none';
+          document.getElementById('vr-btn-after').style.display = 'flex';
+        }, 420);
+      }, 650);
+    }
+  </script>
+</body>
+</html>

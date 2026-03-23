@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venue — Studio Card Variants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+    /* Showcase layout — stack cards vertically with labels */
+    body {
+      align-items: center;
+      flex-direction: column;
+      gap: 32px;
+      padding: 40px 20px;
+    }
+    .variant-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      align-self: flex-start;
+      margin-bottom: -24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Variant 1: Default ─────────────────────────────── -->
+  <span class="variant-label">Default — Casa Bloom is doing good today</span>
+  <div class="sc-card">
+    <!-- Header -->
+    <div class="sc-header">
+      <span class="sc-title">Casa Bloom is doing good today</span>
+    </div>
+    <!-- Body -->
+    <div class="sc-body">
+      <!-- Left: overlapping avatars -->
+      <div class="sc-avatars">
+        <div class="sc-av"><img src="figma-assets/a5633a95-4d23-481b-b4ba-c04d77531703.png" alt=""></div>
+        <div class="sc-av"><img src="figma-assets/f5e95580-2982-4b02-b0ba-0fe4cd22764e.png" alt=""></div>
+        <div class="sc-av"><img src="figma-assets/4154d10b-1994-49bc-bc09-6c3f496b70b5.png" alt=""></div>
+        <div class="sc-av"><img src="figma-assets/d3554102-d73d-4430-8469-6f34614a3774.png" alt=""></div>
+        <div class="sc-av"><img src="figma-assets/b0cbd1e9-121a-459c-a108-127fe681d1a5.png" alt=""></div>
+      </div>
+      <!-- Right: XP bar (30% = 12/20 progress) -->
+      <div class="sc-xp">
+        <div class="sc-xp-icon">
+          <img src="figma-assets/a6265670-7adc-4e46-8c5e-de61c255d568.png" alt="xp">
+        </div>
+        <div class="sc-xp-track">
+          <div class="sc-xp-fill" style="width:60%;"></div>
+        </div>
+        <span class="sc-xp-label">12/20</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Variant 2: Active / Countdown ─────────────────── -->
+  <span class="variant-label">Active — Weekly challenge running · 06 D</span>
+  <div class="sc-card">
+    <!-- Header -->
+    <div class="sc-header">
+      <span class="sc-title">Casa Bloom is doing good today</span>
+    </div>
+    <!-- Body -->
+    <div class="sc-body">
+      <!-- Left: clock + countdown + theme -->
+      <div class="sc-info">
+        <img class="sc-clock" src="figma-assets/4fe3c3d1-f17c-438a-b241-ef043a440dea.svg" alt="clock">
+        <div class="sc-countdown">
+          <span class="sc-countdown-val">06 D</span>
+          <span class="sc-theme-label">Japanese Minimalist</span>
+        </div>
+      </div>
+      <!-- Right: XP bar (53% ≈ 19/20 progress) -->
+      <div class="sc-xp">
+        <div class="sc-xp-icon">
+          <img src="figma-assets/a6265670-7adc-4e46-8c5e-de61c255d568.png" alt="xp">
+        </div>
+        <div class="sc-xp-track">
+          <div class="sc-xp-fill" style="width:53%;"></div>
+        </div>
+        <span class="sc-xp-label">19/20</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Variant 3: Almost There ───────────────────────── -->
+  <span class="variant-label">Almost There — 01 D remaining · 91% progress</span>
+  <div class="sc-card">
+    <!-- Header -->
+    <div class="sc-header">
+      <span class="sc-title">Casa Bloom Almost there</span>
+    </div>
+    <!-- Body -->
+    <div class="sc-body">
+      <!-- Left: clock + countdown + theme -->
+      <div class="sc-info">
+        <img class="sc-clock" src="figma-assets/4fe3c3d1-f17c-438a-b241-ef043a440dea.svg" alt="clock">
+        <div class="sc-countdown">
+          <span class="sc-countdown-val">01 D</span>
+          <span class="sc-theme-label">Japanese Minimalist</span>
+        </div>
+      </div>
+      <!-- Right: XP bar (91% ≈ 19/20 progress) -->
+      <div class="sc-xp">
+        <div class="sc-xp-icon">
+          <img src="figma-assets/a6265670-7adc-4e46-8c5e-de61c255d568.png" alt="xp">
+        </div>
+        <div class="sc-xp-track">
+          <div class="sc-xp-fill" style="width:91%;"></div>
+        </div>
+        <span class="sc-xp-label">19/20</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Variant 4: Celebrating ─────────────────────────── -->
+  <span class="variant-label">Celebrating — Challenge complete · Claim reward</span>
+  <div class="sc-card">
+    <!-- Header -->
+    <div class="sc-header">
+      <span class="sc-title">Casa Bloom is celebrating</span>
+      <div class="sc-badge">1</div>
+    </div>
+    <!-- Body -->
+    <div class="sc-body" style="position:relative;">
+      <!-- Left: clock + 00 + theme -->
+      <div class="sc-info">
+        <img class="sc-clock" src="figma-assets/4fe3c3d1-f17c-438a-b241-ef043a440dea.svg" alt="clock">
+        <div class="sc-countdown">
+          <span class="sc-countdown-val">00</span>
+          <span class="sc-theme-label">Japanese Minimalist</span>
+        </div>
+      </div>
+      <!-- Right: Claim button + sparkle -->
+      <button class="sc-claim">Claim</button>
+      <!-- Sparkle overlay -->
+      <div class="sc-sparkle">
+        <img src="figma-assets/08ffb53f-0b09-4248-a5de-7665b2d7d34c.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

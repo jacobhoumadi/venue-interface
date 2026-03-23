@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio — Celebration | Venue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+    /* ── Page scrolls inside phone ── */
+    .phone { overflow: hidden; }
+
+    .sh-scroll {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .sh-scroll::-webkit-scrollbar { display: none; }
+
+    /* ── Background ── */
+    .sh-bg {
+      position: absolute;
+      inset: 0;
+      background: #fbd8b8;
+      overflow: hidden;
+    }
+    .sh-starburst {
+      position: absolute;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-46%);
+      width: 620px;
+      height: 620px;
+      animation: spin 18s linear infinite;
+      opacity: 0.35;
+    }
+    .sh-starburst img { width: 100%; height: 100%; }
+
+    /* ── Inner scroll content ── */
+    .sh-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 0 30px;
+    }
+
+    /* ── Header (status + currency) ── */
+    .sh-header {
+      background: transparent;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    /* ── Studio status block ── */
+    .sh-studio-status {
+      margin: 0 12px;
+      background: #fbd8b8;
+      border-radius: 30px;
+      padding: 14px 12px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .sh-avatar-wrap {
+      position: relative;
+      width: 62px;
+      flex-shrink: 0;
+    }
+    .sh-avatar-img {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      object-fit: cover;
+      display: block;
+    }
+    .sh-avatar-rank {
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--clr-coral);
+      color: #fff;
+      font-family: var(--font);
+      font-weight: 900;
+      font-size: 10px;
+      border-radius: 20px;
+      padding: 1px 7px;
+    }
+    .sh-xp-icon {
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+    }
+    .sh-studio-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .sh-studio-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .sh-studio-name {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 15px;
+      color: #564142;
+    }
+    .sh-studio-btns {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .sh-btn-discover {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 20px;
+      border: none;
+      background: linear-gradient(165deg, #ffc226 20%, #f59e4d 99%);
+      box-shadow: inset 0 -3px 0 rgba(225,127,54,0.3);
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 11px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .sh-btn-more {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(140deg, #ffc226 20%, #f59e4d 99%);
+      box-shadow: inset 0 -3px 0 rgba(225,127,54,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sh-btn-more img { width: 16px; height: 16px; }
+    .sh-studio-desc {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 11px;
+      color: #564142;
+      margin-bottom: 6px;
+    }
+    .sh-tags {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .sh-tag {
+      background: rgba(239,145,128,0.85);
+      color: #fff;
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 10px;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── Member avatars grid ── */
+    .sh-members {
+      margin: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sh-members-row {
+      display: flex;
+      gap: 4px;
+    }
+    .sh-member-av {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* ── Rewards starburst wrapper ── */
+    .sh-rewards-wrap {
+      position: relative;
+      margin: 0 12px;
+    }
+    .sh-rewards-starburst {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 480px;
+      height: 480px;
+      transform: translate(-50%, -63%);
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+    .sh-rewards-starburst img {
+      width: 100%;
+      height: 100%;
+      animation: spin 28s linear infinite;
+      opacity: 0.82;
+      -webkit-mask-image: radial-gradient(circle, black 40%, transparent 72%);
+      mask-image: radial-gradient(circle, black 40%, transparent 72%);
+    }
+
+    /* ── Rewards panel ── */
+    .sh-rewards {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      border-radius: 30px;
+      padding: 14px 12px 12px;   
+      gap: 14px;   
+    display: flex;
+    flex-direction: column;
+    }
+    .sh-rewards-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--clr-coral);
+      text-align: center;
+      margin-bottom: 16px;
+      line-height: 1.35;
+      position: relative;
+      z-index: 1;
+    }
+    .sh-reward-boxes {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .sh-reward-box {
+      flex: 1;
+      border: 2px solid #f6eee6;
+      border-radius: 20px;
+      height: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sh-reward-box img.sh-rw-img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+    .sh-reward-box .sh-rw-val {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 12px;
+      color: #654d4e;
+    }
+    .sh-reward-box .sh-rw-badge {
+      position: absolute;
+      top: 0; right: 0;
+      background: #f6eee6;
+      border-radius: 0 0 0 12px;
+      padding: 1px 6px;
+      font-family: var(--font);
+      font-weight: 800;
+      font-size: 10px;
+      color: #654d4e;
+    }
+    @keyframes btn-shine {
+      0%   { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(320%) skewX(-20deg); }
+    }
+    .sh-claim-btn {
+      width: 135px;
+      height: 44px;
+      margin: 0 auto;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(157.91deg, #77dbd2 11.44%, #69bfcc 79.12%);
+      box-shadow: 0 3px 4px rgba(88,173,185,0.3), inset 0 -4px 0 rgba(88,173,185,0.8);
+      font-family: var(--font);
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+      font-size: 15px;
+      color: #fff;
+      cursor: pointer;
+    }
+    .sh-claim-btn::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
+      pointer-events: none;
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    .sh-claim-btn.shining::after {
+      animation: btn-shine 0.55s ease-in forwards;
+    }
+
+    /* ── Studio next level progress ── */
+    .sh-next-level {
+      margin: 0 12px;
+      border-radius: 26px;
+      padding: 8px 14px 8px 18px;
+      background:
+        linear-gradient(180deg, #f6eee6 0%, rgba(255,255,255,0) 69.22%),
+        linear-gradient(180deg, #ffd84f 0.13%, #ffbb37 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sh-nl-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+    }
+    .sh-nl-bar-wrap {
+      position: relative;
+      height: 28px;
+    }
+    .sh-nl-bar-bg {
+      position: absolute;
+      inset: 2px 32px 2px 0;
+      background: #473637;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .sh-nl-bar-fill {
+      position: absolute;
+      inset: 0;
+      right: 48%;
+      background: linear-gradient(180deg, #ffc226, #f59e4d);
+      border-radius: 14px;
+    }
+    .sh-nl-label {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 11px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .sh-nl-arrow {
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+    }
+    .sh-nl-arrow img { width: 100%; height: 100%; }
+
+    /* ── Your contribution ── */
+    .sh-contrib {
+      margin: 0 12px;
+      background: #fff;
+      border-radius: 30px;
+      padding: 12px 10px;
+    }
+    .sh-contrib-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: #654d4e;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .sh-contrib-tabs {
+      display: flex;
+      background: #fff;
+      border-radius: 40px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      height: 38px;
+    }
+    .sh-tab {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .sh-tab.active {
+      background: #efa79a;
+      border-radius: 40px;
+      color: #fff;
+    }
+    .sh-tab:not(.active) { color: #a3898c; }
+    .sh-contrib-stats {
+      display: flex;
+      gap: 8px;
+    }
+    .sh-stat-box {
+      flex: 1;
+      border: 2px solid #f6eee6;
+      border-radius: 22px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .sh-stat-box img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+    .sh-stat-val {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 18px;
+      color: #654d4e;
+    }
+    .sh-stat-label {
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 10px;
+      color: #a3898c;
+      text-align: center;
+    }
+    .next-level-prog-fill{
+      inset: 0 52% 0 0;
+      transition: right 0.7s ease-out;
+    }
+    .sh-countdown {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--clr-coral);
+      letter-spacing: 1px;
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    /* ── XP gauge panel (slides in from right) ── */
+    .sh-xp-panel {
+      position: absolute;
+      left: 0;
+      top: 45%;
+      transform: translateY(-50%) translateX(-130px);
+      transition: transform 0.45s cubic-bezier(0.34, 1.2, 0.64, 1);
+      z-index: 50;
+      pointer-events: none;
+    }
+    .sh-xp-panel.open {
+      transform: translateY(-50%) translateX(0);
+    }
+    .sh-xp-panel-inner {
+      position: relative;
+      width: 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(to bottom, #ffc236, #fff);
+      border-radius: 0 14px 14px 0;
+      border: 2px solid #fff;
+      border-left: none;
+      padding: 14px 8px 10px;
+      box-shadow: 3px 0 12px rgba(0,0,0,0.12);
+    }
+    .sh-xp-av-frame {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #fff;
+    }
+    .sh-xp-av-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .sh-xp-arc-svg {
+      position: absolute;
+      width: 68px; height: 68px;
+      top: 11px; left: 50%;
+      transform: translateX(-50%);
+      overflow: visible;
+      pointer-events: none;
+    }
+    .sh-xp-arc-svg .sh-xp-track {
+      fill: none;
+      stroke: rgba(122,181,207,0.2);
+      stroke-width: 4;
+    }
+    .sh-xp-arc-svg .sh-xp-arc {
+      fill: none;
+      stroke: #7ab5cf;
+      stroke-width: 4;
+      stroke-linecap: round;
+      transform: rotate(90deg);
+      transform-origin: 50% 50%;
+      /* circumference = 2π×30 ≈ 188.5 */
+      stroke-dasharray: 188.5;
+      stroke-dashoffset: 150.8; /* 20% filled */
+      transition: stroke-dashoffset 0.9s cubic-bezier(0.4,0,0.2,1);
+    }
+    .sh-xp-level {
+      margin-top: 6px;
+      background: #7ab5cf;
+      color: #fff;
+      font-family: var(--font);
+      font-weight: 900;
+      font-size: 10px;
+      border-radius: 20px;
+      padding: 2px 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+
+    <!-- Background (top strip) -->
+    <img class="bg-img" src="figma-assets/2e31d1f1-bff2-420e-a11c-b5e9b2de1464.png" alt="">
+
+    <!-- ── Status Bar ── -->
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <a href="index.html" class="status-scenario-link">change scenario</a>
+      <div class="status-icons">
+        <img src="figma-assets/9e104698-167a-4f64-9475-2a0720f285b7.svg" alt="signal">
+        <img src="figma-assets/a6e144bf-caeb-4e71-8df3-ff52ba1c5e56.svg" alt="wifi">
+        <div class="battery">
+          <div class="battery-body"></div>
+          <div class="battery-cap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Currency Bar ── -->
+    <div class="currency-bar">
+      <div class="currency-sides">
+        <!-- Left: back button only -->
+        <div class="side-btn">
+           <a href="venue-landing-claim.html" title="back" aria-label="back">
+          <img src="figma-assets/02b9d01a-a736-4d41-bf5b-77b438dfeb4b.svg" alt="back">
+          </a>
+        </div>
+        <!-- Right: settings only -->
+        <div class="side-btn settings-btn">
+          <img src="figma-assets/b9e7f015-2531-4d92-9006-339dc8fc67c8.svg" alt="settings" style="width:20px;height:20px;border-radius:0;">
+        </div>
+      </div>
+      <!-- Center currency pill -->
+      <div class="currency-pill">
+          <div class="c-item">
+            <div class="brush-icon">
+              <img src="figma-assets/brush.png" alt="">
+            </div>
+            <span class="c-val">800</span>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/e842df92-1cd4-4d76-87ab-3c82c467b265.png" alt="coin">
+            <span class="c-val">12K</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/007d3ac0-a64e-4ade-bc38-d857f2c0c8db.png" alt="gem">
+            <span class="c-val">300</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+        </div>
+    </div>
+
+    <!-- ── Scrollable Content ── -->
+    <div class="scroll-container">
+      <div class="flex-container">
+      <!-- Studio Status Card -->
+      <div class="studio-status">
+        <!-- Avatar + level badge -->
+        <a href="studio-room.html" class="studio-avatar-wrap">
+          <div class="studio-avatar">
+            <img src="figma-assets/4af1244b-6943-4664-993b-227f4b46d1ef.png" alt="studio avatar">
+          </div>
+          <div class="studio-level-badge">1</div>
+          <!-- XP icon below avatar -->
+          <div style="display:flex;justify-content:center;position:absolute;bottom: -6px;left: 50%;transform: translateX(-50%);z-index: 1;/* display: none; */">
+            <img src="figma-assets/8b35b33e-8839-4350-b61e-7a637905b9a3.svg" alt="xp" style="width:28px;height:28px;object-fit:contain;">
+          </div>
+        </a>
+        <!-- Studio info -->
+        <div class="studio-info">
+          <div class="studio-top-row">
+            <span class="studio-name">Casa Bloom</span>
+            <div class="btn-discover-wrap">
+              <button class="btn-discover">
+                <img src="figma-assets/4b4cb5ab-60a7-45a1-aca3-7bb7db4af108.svg" alt="compass">
+                <span>Discover</span>
+              </button>
+              <div class="btn-discover-hint">Discover studios<br>(not covered by this test)</div>
+            </div>
+            <button class="btn-more">
+              <img src="figma-assets/f57bab3d-0f87-410c-b735-12373d61bf61.svg" alt="more">
+            </button>
+          </div>
+          <div class="studio-subtitle">Celebrates last millestone - Enjoy the glow</div>
+          <div class="studio-tags">
+            <span class="studio-tag">Minimalism</span>
+            <span class="studio-tag">Warm colour</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Member Avatars — Row 1 -->
+      <div class="members-section">
+        <div class="avatars" id="studioAvatars">
+            <div class="avatar st-home"><img src="avatar-1.jpg" alt=""></div>
+            <div class="avatar st-home"><img src="avatar-3.jpg" alt=""></div>
+            <div class="avatar st-home"><img src="avatar-12.jpg" alt=""></div>
+            <div class="avatar st-home"><img src="avatar-4.jpg" alt=""></div>
+            <div class="avatar st-home"><img src="avatar-5.jpg" alt=""></div>
+            <div class="avatar st-home"><img src="avatar-6.jpg" alt=""></div>
+            <div class="avatar st-home member-avatar--more">+10</div>
+        </div>
+      </div>
+
+
+      <!-- Weekly Challenge Card -->
+      <div class="sh-rewards-wrap">
+        <div class="sh-rewards-title">Your glowing week<br>Japanese minimalist rewards</div>
+      <div class="sh-rewards">
+      <div class="challenge-prize-inline">
+          <div class="prize-popup-label">Your prize !</div>
+          <div class="prize-popup-rewards">
+                <div class="prize-reward" id="shPrizeCoin">
+                  <img src="figma-assets/9c6be86f-083a-45e4-8efb-fe3c0ce982b1.png" alt="coin">
+                  <span>8000</span>
+                </div>
+                <div class="prize-reward" id="shPrizeGem">
+                  <img src="figma-assets/ad52423e-c506-4378-bf50-98ab9a05b455.png" alt="gem">
+                  <span>60</span>
+                </div>
+                <div class="prize-reward" id="shPrizeXp">
+                  <img src="figma-assets/ebf1fcdd-5d6e-4fa1-b35c-2acf7b91a419.png" alt="xp">
+                  <span>400</span>
+                </div>
+                <div class="prize-reward" id="shPrizeArrow">
+                  <img src="figma-assets/50a5d0b2-4e36-4ab9-9a3f-92a5774b8d4a.svg" alt="level up">
+                  <span>1</span>
+                </div>
+              </div>
+        </div>
+         <button class="sh-claim-btn" id="shClaimBtn" onclick="doClaim()">Claim</button>
+      </div>
+      </div><!-- /.sh-rewards-wrap -->
+       <div class="sh-rewards-starburst" id="rewardsStarburst">
+          <img src="figma-assets/bf6a5f20-675c-4d9c-ad31-32a1c3b8ef58.svg" alt="">
+        </div>
+
+
+      <div class="next-level-card">
+        <div class="next-level-title">Studio's next level</div>
+        <div class="next-level-prog-wrap">
+          <!-- Level Up Prize Popup -->
+          <div class="prize-popup level-prize-popup" id="nextLevelPrizePopup">
+            <div class="prize-popup-label">Level up prize</div>
+            <div class="prize-popup-rewards">
+              <div class="prize-reward  ">
+                <img src="figma-assets/120dda2e-8169-434c-81fd-e5a1acaf9e66.png" alt="coin">
+                <span>600</span>
+              </div>
+              <div class="prize-reward">
+                <img src="figma-assets/ab9643c9-48f1-47c8-af32-cca5b121905a.png" alt="gem">
+                <span>10</span>
+              </div>
+              <div class="prize-reward">
+                <img src="figma-assets/e010ee19-6ada-4ac5-9c5a-713695e2acd4.png" alt="item">
+                <span>100</span>
+              </div>
+            </div>
+            <img class="prize-popup-arrow" src="figma-assets/41d26dca-d5a9-4f32-a95e-aa3db894f523.svg" alt="">
+          </div>
+
+          <div class="next-level-prog-bg">
+            <div class="next-level-prog-fill">
+              <img class="next-level-fill-arrow" src="figma-assets/a813ee59-93ac-40fc-b82f-94b017334ecc.svg" alt="">
+            </div>
+          </div>
+          <span class="next-level-prog-text">3/5</span> 
+          <div class="next-level-arrow-wrap" id="nextLevelArrow">
+            <img src="figma-assets/f98f8f7d-d155-4e13-8841-998f6ac430e9.svg" alt="gift">
+             <img class="next-level-starburst" src="figma-assets/bf6a5f20-675c-4d9c-ad31-32a1c3b8ef58.svg" alt="">
+          </div>
+        </div>
+      </div>
+
+      <!-- Your Contribution Card -->
+      <div class="contribution-card">
+        <div class="contribution-title">Your contribution</div>
+        <div class="contribution-tabs">
+          <button class="tab-btn active">Week</button>
+          <button class="tab-btn">Overall</button>
+        </div>
+        <div class="contribution-stats" id="statsWeek">
+          <div class="stat-box">
+            <img src="figma-assets/39ca117d-eb19-41a0-a10b-f8983d7ecf81.svg" alt="star">
+            <div class="stat-value">15</div>
+            <div class="stat-label">Design submitted</div>
+          </div>
+          <div class="stat-box">
+            <img src="figma-assets/48a62558-90ca-441e-9101-11c4c1b486a6.svg" alt="votes">
+            <div class="stat-value">30</div>
+            <div class="stat-label">Votes</div>
+          </div>
+        </div>
+        <div class="contribution-stats" id="statsOverall" style="display:none;">
+          <div class="stat-box">
+            <img src="figma-assets/39ca117d-eb19-41a0-a10b-f8983d7ecf81.svg" alt="star">
+            <div class="stat-value">70</div>
+            <div class="stat-label">Design submitted</div>
+          </div>
+          <div class="stat-box">
+            <img src="figma-assets/48a62558-90ca-441e-9101-11c4c1b486a6.svg" alt="votes">
+            <div class="stat-value">92</div>
+            <div class="stat-label">Votes</div>
+          </div>
+        </div>
+      </div>
+      </div><!-- end flex-container -->
+
+    </div><!-- end scroll-container -->
+
+    <!-- ── XP Gauge Panel (slides in from right during claim) ── -->
+    <div class="sh-xp-panel" id="shXpPanel">
+      <div class="sh-xp-panel-inner">
+        <div class="sh-xp-av-frame">
+          <img src="avatar-beth.jpg" alt="">
+        </div>
+        <svg class="sh-xp-arc-svg" viewBox="0 0 68 68">
+          <circle class="sh-xp-track" cx="34" cy="34" r="30"/>
+          <circle class="sh-xp-arc" id="shXpArc" cx="34" cy="34" r="30"/>
+        </svg>
+        <div class="sh-xp-level">Lv 12</div>
+      </div>
+    </div>
+
+    <!-- ── Studio Settings Modal ── -->
+    <div class="modal-overlay" id="studioModal">
+      <div class="modal-card">
+        <button class="modal-close" id="modalClose" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/>
+          </svg>
+        </button>
+
+        <h2 class="modal-title">Studio setting</h2>
+
+        <div class="modal-rows">
+          <!-- Studio's id -->
+          <div class="modal-row">
+            <img class="modal-row-icon" src="figma-assets/e80a5cec-87bf-4ddd-913b-065f17acc089.svg" alt="">
+            <span class="modal-row-label">Studio's id</span>
+            <span class="modal-row-id">3784yehfwa84</span>
+            <img class="modal-row-copy" src="figma-assets/6178e025-6003-4746-be34-ddb98811a0f2.svg" alt="copy">
+          </div>
+          <!-- See Studio members -->
+          <div class="modal-row modal-row-btn" id="btnSeeMembers">
+            <img class="modal-row-icon" src="figma-assets/a8f42270-42e7-4b53-9658-776217e3d42e.svg" alt="">
+            <span class="modal-row-label">See Studio members</span>
+          </div>
+          <!-- Report -->
+          <div class="modal-row">
+            <img class="modal-row-icon" src="figma-assets/fb092418-6fdf-418e-88db-0de260c02bca.svg" alt="">
+            <span class="modal-row-label">Report</span>
+          </div>
+          <!-- Leave studio -->
+          <div class="modal-row">
+            <img class="modal-row-icon" src="figma-assets/ce8e9037-de88-46cd-b5f5-c4a888979d43.svg" alt="">
+            <span class="modal-row-label danger">Leave studio</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <a href="#">Contact Support</a>
+          <div class="modal-footer-row">
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Members Modal ── -->
+    <div class="members-overlay" id="membersOverlay">
+    <div class="members-modal" id="membersModal">
+      <div class="members-modal-header">
+        <span class="members-modal-count">10/20 Members</span>
+        <button class="modal-close" id="membersModalClose" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 30 30" fill="none">
+            <path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/>
+          </svg>
+        </button>
+      </div>
+      <div class="members-list">
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/eb431ce5-05aa-40d9-9272-76fabd25e5a7.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Choclate</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>China</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/2bc6178d-bdcc-43dd-bee3-7b49e034aedf.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">I_love 🥐</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>France</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/f62b64e5-c9a3-4bdd-bbed-e51a5fd0da25.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Lisa</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>USA</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/f0df92dd-2aed-4d18-8ce7-f9c2e8ebf85c.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Sunshine</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>Mauritius</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/c569491c-0499-41ad-93fe-4b437746351f.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Hellokitty</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>Mauritius</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/1382edca-2556-4738-a05c-8a5720dc240a.png" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Its_Beth 🐬</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>UK</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/dbc94785-7db0-4963-a80d-01525bb09f37.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Louise 😘</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>Kenya</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="avatar-15.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Meg</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>Madagascar</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+      </div>
+    </div>
+    </div><!-- end members-overlay -->
+
+    <!-- ── Social Profile Popup ── -->
+    <div class="social-overlay" id="socialOverlay">
+      <div class="social-avatar-badge">
+        <div class="social-avatar">
+          <img id="socialAvatarImg" src="figma-assets/efb96e82-17d9-43ab-b850-9516d77c8044.jpg" alt="">
+        </div>
+        <div class="social-level-badge">
+          <img src="figma-assets/f5da9d76-943b-40f9-9391-fe7bc3e72920.svg" alt="">
+          <span>10</span>
+        </div>
+      </div>
+      <div class="social-modal" id="socialModal">
+        <button class="modal-close social-close" id="socialClose" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 30 30" fill="none">
+            <path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/>
+          </svg>
+        </button>
+        <h2 class="social-name" id="socialName">Meg</h2>
+        <div class="social-location">
+          <img src="figma-assets/37a3d003-1ec2-4a5e-a8d9-dfbf8ed66e12.svg" alt="">
+          <span id="socialLocationText">Madagascar</span>
+        </div>
+        <!-- Stats -->
+        <div class="social-stats">
+          <div class="social-stat-box">
+            <img src="figma-assets/b7176f13-c83a-4351-90a3-fb0359a752f6.svg" alt="star">
+            <div class="social-stat-val">100</div>
+            <div class="social-stat-lbl">5-stars</div>
+          </div>
+          <div class="social-stat-box">
+            <img src="figma-assets/4fd7c9d1-ea21-4963-8e1b-8d0d98c7ab00.svg" alt="events">
+            <div class="social-stat-val">1.345</div>
+            <div class="social-stat-lbl">Events</div>
+          </div>
+          <div class="social-stat-box social-stat-follow" id="followBtn" role="button">
+            <img id="followIcon" src="figma-assets/8890caf9-4f32-4c0e-a397-46cd64907ce6.svg" alt="follow">
+            <div class="social-stat-lbl" id="followLabel">Follow</div>
+          </div>
+        </div>
+        <!-- Top Designs -->
+        <div class="social-designs">
+          <div class="social-designs-inner">
+          <div class="social-designs-title">Top Designs</div>
+          <div class="social-designs-grid">
+            <div class="social-tile" onclick="openSocialTile(this)" data-tags="Well-composed,Lighting">
+              <img src="figma-assets/33582fa2-8cd5-468e-8026-80b2b3b1d23f.jpg" alt="">
+              <div class="social-tile-badge">
+                <div class="social-rating five-star"><img src="figma-assets/3dcdba1f-bb71-4ecf-acde-3411d94bfe31.svg" alt=""><span>5</span></div>
+                <div class="social-likes"><img src="figma-assets/a24451fa-1c94-4379-995c-cd50395696fe.svg" alt=""><span>150</span></div>
+              </div>
+            </div>
+            <div class="social-tile" onclick="openSocialTile(this)" data-tags="Storytelling,Great use of colour">
+              <img src="figma-assets/4b25f8e1-c677-43ee-92e4-b875ddd09893.png" alt="">
+              <div class="social-tile-badge">
+                <div class="social-rating five-star"><img src="figma-assets/8f2087c9-8860-4614-92fd-852b7b68c4f8.svg" alt=""><span>5</span></div>
+                <div class="social-likes"><img src="figma-assets/a24451fa-1c94-4379-995c-cd50395696fe.svg" alt=""><span>60</span></div>
+              </div>
+            </div>
+            <div class="social-tile" onclick="openSocialTile(this)" data-tags="Great use of colour">
+              <img src="figma-assets/63e4e81c-fcf3-4822-81e0-d7a29072ce36.jpg" alt="">
+              <div class="social-tile-badge">
+                <div class="social-rating"><img src="figma-assets/5976a602-dd60-402e-af3c-fef0e289854c.svg" alt=""><span>4.9</span></div>
+              </div>
+            </div>
+            <div class="social-tile" onclick="openSocialTile(this)" data-tags="Well-composed,Material mix">
+              <img src="figma-assets/baf28291-c66c-439b-8fd1-dac10d6f6e34.jpg" alt="">
+              <div class="social-tile-badge">
+                <div class="social-rating"><img src="figma-assets/5976a602-dd60-402e-af3c-fef0e289854c.svg" alt=""><span>4.7</span></div>
+              </div>
+            </div>
+            <div class="social-tile" onclick="openSocialTile(this)" data-tags="Lighting,Storytelling">
+              <img src="figma-assets/63e4e81c-fcf3-4822-81e0-d7a29072ce36.jpg" alt="">
+              <div class="social-tile-badge">
+                <div class="social-rating"><img src="figma-assets/5976a602-dd60-402e-af3c-fef0e289854c.svg" alt=""><span>4.9</span></div>
+              </div>
+            </div>
+            <div class="social-tile" onclick="openSocialTile(this)" data-tags="Material mix">
+              <img src="figma-assets/baf28291-c66c-439b-8fd1-dac10d6f6e34.jpg" alt="">
+              <div class="social-tile-badge">
+                <div class="social-rating"><img src="figma-assets/5976a602-dd60-402e-af3c-fef0e289854c.svg" alt=""><span>4.7</span></div>
+              </div>
+            </div>
+          </div>
+          </div><!-- end social-designs-inner -->
+        </div>
+      </div>
+    <!-- ── Tile Expand Modal (step 1) ── -->
+    <div class="social-modal-overlay" id="stExpandModal">
+      <div class="social-modal-card">
+        <div class="social-modal-img">
+          <img id="stExpandImg" src="" alt="">
+          <div class="social-modal-close" onclick="closeStModal('stExpandModal')"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/></svg></div>
+        </div>
+        <div class="social-modal-content">
+          <div class="smc-author">
+            <div class="smc-author-name" id="stExpandAuthor"></div>
+            <div class="smc-location" id="stExpandLocationRow">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="loc">
+              <span id="stExpandLocation"></span>
+            </div>
+          </div>
+          <div class="smc-rating">
+            <img src="figma-assets/social-star.svg" alt="star">
+            <span id="stExpandRating"></span>
+          </div>
+          <div class="smc-tags" id="stExpandTags"></div>
+          <button class="smc-btn" onclick="openStFeedback()">Give feedback</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tile Feedback Modal (step 2) ── -->
+    <div class="social-modal-overlay" id="stFeedbackModal">
+      <div class="social-modal-card">
+        <div class="social-modal-img">
+          <img id="stFeedbackImg" src="" alt="">
+          <div class="social-modal-close" onclick="closeStModal('stFeedbackModal')"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/></svg></div>
+        </div>
+        <div class="social-modal-content">
+          <div class="smc-radio-list">
+            <div class="smc-radio-row" onclick="selectStRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Well-composed</span></div>
+            <div class="smc-radio-row" onclick="selectStRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Great use of colour</span></div>
+            <div class="smc-radio-row" onclick="selectStRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Lighting</span></div>
+            <div class="smc-radio-row" onclick="selectStRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Material mix</span></div>
+            <div class="smc-radio-row" onclick="selectStRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Storytelling</span></div>
+          </div>
+          <button class="smc-btn" onclick="closeStModal('stFeedbackModal')">Send feedback</button>
+        </div>
+      </div>
+    </div>
+
+    </div><!-- end social-overlay -->
+
+    <!-- ── Unfollow Confirmation Modal ── -->
+    <div class="modal-overlay" id="unfollowModal" style="z-index:110;">
+      <div class="modal-card unfollow-card">
+        <div class="unfollow-avatar-wrap">
+          <img id="unfollowAvatarImg" src="" alt="" class="unfollow-avatar">
+        </div>
+        <div class="unfollow-body">
+          <p class="unfollow-question">Unfollow <strong id="unfollowName"></strong>?</p>
+          <p class="unfollow-sub">They won't be notified that you unfollowed them.</p>
+        </div>
+        <div class="unfollow-actions">
+          <button class="unfollow-btn-cancel" id="unfollowCancel">Cancel</button>
+          <button class="unfollow-btn-confirm" id="unfollowConfirm">Unfollow</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end phone -->
+
+  <script>
+    const btnMore = document.querySelector('.btn-more');
+    const studioModal = document.getElementById('studioModal');
+    const modalClose = document.getElementById('modalClose');
+    const btnSeeMembers = document.getElementById('btnSeeMembers');
+    const membersOverlay = document.getElementById('membersOverlay');
+    const membersModalClose = document.getElementById('membersModalClose');
+
+    document.querySelector('.members-section').addEventListener('click', () => membersOverlay.classList.add('open'));
+
+    const nextLevelArrow = document.getElementById('nextLevelArrow');
+    const nextLevelPrizePopup = document.getElementById('nextLevelPrizePopup');
+    nextLevelArrow.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nextLevelArrow.classList.toggle('active');
+      nextLevelPrizePopup.classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => {
+      nextLevelArrow.classList.remove('active');
+      nextLevelPrizePopup.classList.remove('open');
+    });
+
+    const tabBtns = document.querySelectorAll('.contribution-tabs .tab-btn');
+    const statsWeek = document.getElementById('statsWeek');
+    const statsOverall = document.getElementById('statsOverall');
+    tabBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        statsWeek.style.display = i === 0 ? 'flex' : 'none';
+        statsOverall.style.display = i === 1 ? 'flex' : 'none';
+      });
+    });
+
+    const socialOverlay = document.getElementById('socialOverlay');
+    const socialClose = document.getElementById('socialClose');
+    const followBtn = document.getElementById('followBtn');
+    const followLabel = document.getElementById('followLabel');
+    const followIcon = document.getElementById('followIcon');
+    const unfollowModal = document.getElementById('unfollowModal');
+    const unfollowCancel = document.getElementById('unfollowCancel');
+    const unfollowConfirm = document.getElementById('unfollowConfirm');
+
+    // Track follow state per member (keyed by name)
+    const followedMembers = new Set();
+
+    function applyFollowState(name) {
+      const isFollowing = followedMembers.has(name);
+      followBtn.classList.toggle('following', isFollowing);
+      followLabel.textContent = isFollowing ? 'Following' : 'Follow';
+    }
+
+    document.querySelector('.members-list').addEventListener('click', (e) => {
+      const row = e.target.closest('.member-row');
+      if (!row) return;
+      const name = row.querySelector('.member-row-name').textContent;
+      const location = row.querySelector('.member-row-location span').textContent;
+      const avatar = row.querySelector('.member-row-avatar').src;
+      document.getElementById('socialName').textContent = name;
+      document.getElementById('socialLocationText').textContent = location;
+      document.getElementById('socialAvatarImg').src = avatar;
+      applyFollowState(name);
+      socialOverlay.classList.add('open');
+    });
+    socialClose.addEventListener('click', () => socialOverlay.classList.remove('open'));
+    socialOverlay.addEventListener('click', (e) => {
+      if (e.target === socialOverlay) socialOverlay.classList.remove('open');
+    });
+
+    followBtn.addEventListener('click', () => {
+      const name = document.getElementById('socialName').textContent;
+      if (followedMembers.has(name)) {
+        // show unfollow confirmation
+        document.getElementById('unfollowName').textContent = name;
+        document.getElementById('unfollowAvatarImg').src = document.getElementById('socialAvatarImg').src;
+        unfollowModal.classList.add('open');
+      } else {
+        followedMembers.add(name);
+        applyFollowState(name);
+      }
+    });
+
+    unfollowCancel.addEventListener('click', () => unfollowModal.classList.remove('open'));
+    unfollowConfirm.addEventListener('click', () => {
+      const name = document.getElementById('socialName').textContent;
+      followedMembers.delete(name);
+      applyFollowState(name);
+      unfollowModal.classList.remove('open');
+    });
+
+    btnMore.addEventListener('click', () => studioModal.classList.add('open'));
+    modalClose.addEventListener('click', () => studioModal.classList.remove('open'));
+    studioModal.addEventListener('click', (e) => {
+      if (e.target === studioModal) studioModal.classList.remove('open');
+    });
+
+    btnSeeMembers.addEventListener('click', () => {
+      studioModal.classList.remove('open');
+      membersOverlay.classList.add('open');
+    });
+    membersModalClose.addEventListener('click', () => membersOverlay.classList.remove('open'));
+    membersOverlay.addEventListener('click', (e) => {
+      if (e.target === membersOverlay) membersOverlay.classList.remove('open');
+    });
+    // ── Claim button random shine ──
+    (function shineLoop() {
+      const btn = document.querySelector('.sh-claim-btn');
+      if (!btn) return;
+      function trigger() {
+        btn.classList.remove('shining');
+        void btn.offsetWidth;
+        btn.classList.add('shining');
+        setTimeout(() => {
+          btn.classList.remove('shining');
+          setTimeout(trigger, 800 + Math.random() * 2400);
+        }, 550);
+      }
+      setTimeout(trigger, 400 + Math.random() * 1000);
+    })();
+
+    // ── Cycling ray behind avatars until Claim ──
+    (function rayLoop() {
+      let stopped = false;
+      let lastTarget = null;
+
+      const claimBtn = document.querySelector('.sh-claim-btn');
+      if (claimBtn) {
+        claimBtn.addEventListener('click', () => { stopped = true; }, { once: true });
+      }
+
+      function spawnRay() {
+        if (stopped) return;
+        const all = [...document.querySelectorAll('#studioAvatars .avatar:not(.member-avatar--more)')];
+        if (!all.length) return;
+        const candidates = lastTarget ? all.filter(el => el !== lastTarget) : all;
+        const target = candidates[Math.floor(Math.random() * candidates.length)];
+        lastTarget = target;
+
+        target.style.position = 'relative';
+        const dur = (0.9 + Math.random() * 2.5).toFixed(2);
+        const ray = document.createElement('div');
+        ray.className = 'avatar-ray';
+        ray.style.setProperty('--ray-dur', `${dur}s`);
+        ray.innerHTML = `<img src="figma-assets/bd629daa-a210-4d2f-9177-adff99297eaa.svg" alt="">`;
+        target.insertBefore(ray, target.firstChild);
+
+        ray.addEventListener('animationend', () => {
+          ray.remove();
+          if (!stopped) setTimeout(spawnRay, 60 + Math.random() * 200);
+        }, { once: true });
+      }
+
+      setTimeout(spawnRay, 300);
+    })();
+    /* ── Two-phase: pop at source → float → fly to dest ── */
+    function flyIconFloatThenFly(fromEl, toEl, iconSrc, spawnDelay, onDone) {
+      setTimeout(() => {
+        const SIZE = 28;
+        const img  = document.createElement('img');
+        img.src = iconSrc;
+        img.style.cssText = [
+          'position:fixed', `width:${SIZE}px`, `height:${SIZE}px`,
+          'object-fit:contain', 'pointer-events:none',
+          'z-index:9999', 'opacity:0', 'will-change:transform,opacity',
+        ].join(';');
+        document.body.appendChild(img);
+
+        const fr = fromEl.getBoundingClientRect();
+        const scatter = () => (Math.random() - 0.5) * 24;
+        const sx = fr.left + fr.width  / 2 + scatter();
+        const sy = fr.top  + fr.height / 2 + scatter();
+
+        const FLOAT_DUR  = 600;
+        const FLOAT_RISE = 18 + Math.random() * 10;
+        const tor  = toEl.getBoundingClientRect();
+        const ex   = tor.left + tor.width  / 2;
+        const ey   = tor.top  + tor.height / 2;
+        const startX = sx, startY = sy - FLOAT_RISE;
+        const cpx = (startX + ex) / 2 - 40;
+        const cpy = Math.min(startY, ey) - 60;
+        const FLY_DUR = 780;
+        let t0 = null;
+
+        requestAnimationFrame(function phase1(ts) {
+          if (!t0) t0 = ts;
+          const raw = Math.min((ts - t0) / FLOAT_DUR, 1);
+          const ease = 1 - Math.pow(1 - raw, 3);
+          const scale = raw < 0.4 ? raw / 0.4 * 1.25 : 1.25 - (raw - 0.4) / 0.6 * 0.25;
+          img.style.opacity   = String(Math.min(raw / 0.25, 1));
+          img.style.left      = sx + 'px';
+          img.style.top       = sy + 'px';
+          img.style.transform = `translate(-50%,-50%) translateY(${-ease * FLOAT_RISE}px) scale(${scale})`;
+          if (raw < 1) { requestAnimationFrame(phase1); }
+          else { t0 = null; requestAnimationFrame(phase2); }
+        });
+
+        function phase2(ts) {
+          if (!t0) t0 = ts;
+          const raw = Math.min((ts - t0) / FLY_DUR, 1);
+          const t   = 1 - Math.pow(1 - raw, 3);
+          const x   = (1-t)*(1-t)*startX + 2*(1-t)*t*cpx + t*t*ex;
+          const y   = (1-t)*(1-t)*startY + 2*(1-t)*t*cpy + t*t*ey;
+          img.style.left      = x + 'px';
+          img.style.top       = y + 'px';
+          img.style.opacity   = raw < 0.7 ? '1' : String(1 - (raw - 0.7) / 0.3);
+          img.style.transform = `translate(-50%,-50%) scale(${1 - raw * 0.4})`;
+          if (raw < 1) { requestAnimationFrame(phase2); }
+          else { img.remove(); if (onDone) onDone(); }
+        }
+      }, spawnDelay);
+    }
+
+    function doClaim() {
+      const btn = document.getElementById('shClaimBtn');
+      if (btn.disabled) return;
+      btn.textContent = 'Claimed ✓';
+      btn.style.opacity = '0.6';
+      btn.disabled = true;
+      document.getElementById('rewardsStarburst').style.opacity = '0';
+
+      const coinSrc = document.getElementById('shPrizeCoin');
+      const gemSrc  = document.getElementById('shPrizeGem');
+      const coinDst = document.getElementById('shCoinTarget');
+      const gemDst  = document.getElementById('shGemTarget');
+
+      // Phase 1: coins (6x) + gems (4x) fly simultaneously
+      const TOTAL = 10;
+      let done = 0;
+      function onCoinGemDone() { if (++done === TOTAL) onCoinsGemsDone(); }
+
+      for (let i = 0; i < 6; i++)
+        flyIconFloatThenFly(coinSrc, coinDst, 'figma-assets/9c6be86f-083a-45e4-8efb-fe3c0ce982b1.png', i * 110, onCoinGemDone);
+      for (let i = 0; i < 4; i++)
+        flyIconFloatThenFly(gemSrc, gemDst, 'figma-assets/ad52423e-c506-4378-bf50-98ab9a05b455.png', i * 130 + 60, onCoinGemDone);
+    }
+
+    function onCoinsGemsDone() {
+      // Phase 2: XP panel slides in, then XP icons fly
+      const panel = document.getElementById('shXpPanel');
+      panel.classList.add('open');
+      setTimeout(() => {
+        const xpSrc = document.getElementById('shPrizeXp');
+        for (let i = 0; i < 4; i++)
+          flyIconFloatThenFly(xpSrc, panel, 'figma-assets/ebf1fcdd-5d6e-4fa1-b35c-2acf7b91a419.png',
+            i * 120, i === 3 ? onXpLanded : null);
+      }, 450);
+    }
+
+    function onXpLanded() {
+      document.getElementById('shXpArc').style.strokeDashoffset = '122.5'; /* 35% */
+      // Arrowup flies simultaneously with arc fill
+      flyIconFloatThenFly(
+        document.getElementById('shPrizeArrow'),
+        document.querySelector('.next-level-fill-arrow'),
+        'figma-assets/50a5d0b2-4e36-4ab9-9a3f-92a5774b8d4a.svg',
+        0, onArrowLanded
+      );
+      // Panel closes independently after arc fill
+      setTimeout(() => document.getElementById('shXpPanel').classList.remove('open'), 1300);
+    }
+
+    function onArrowLanded() {
+      const fill = document.querySelector('.next-level-prog-fill');
+      const text = document.querySelector('.next-level-prog-text');
+      fill.style.right = '26%';
+      if (text) text.textContent = '4/5';
+      // Phase 4: replace reward UI with countdown
+      setTimeout(onClaimingDone, 600);
+    }
+
+    function onClaimingDone() {
+      const label   = document.querySelector('.prize-popup-label');
+      const rewards = document.querySelector('.prize-popup-rewards');
+      const btn     = document.getElementById('shClaimBtn');
+
+      // Simultaneous changes
+      const subtitle = document.querySelector('.studio-subtitle');
+      if (subtitle) subtitle.textContent = 'is resting';
+      document.querySelector('.sh-rewards-title').style.display = 'none';
+      const shRewards = document.querySelector('.sh-rewards');
+      shRewards.style.height = '103px';
+      shRewards.querySelector('.challenge-prize-inline').style.gap = '18px';
+
+      if (label) label.textContent = 'next event in:';
+
+      if (rewards) {
+        rewards.style.transition = 'opacity 0.4s';
+        rewards.style.opacity = '0';
+        setTimeout(() => {
+          rewards.innerHTML = '<div class="sh-countdown" id="shCountdown">16:00:00</div>';
+          rewards.style.opacity = '1';
+          startCountdown(16 * 3600);
+        }, 400);
+      }
+
+      if (btn) {
+        btn.style.transition = 'opacity 0.4s';
+        btn.style.opacity = '0';
+        setTimeout(() => btn.remove(), 400);
+      }
+    }
+
+    function startCountdown(totalSecs) {
+      function fmt(s) {
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sc = s % 60;
+        return [h, m, sc].map(n => String(n).padStart(2, '0')).join(':');
+      }
+      const el = document.getElementById('shCountdown');
+      const iv = setInterval(() => {
+        if (!el || totalSecs <= 0) { clearInterval(iv); return; }
+        totalSecs--;
+        el.textContent = fmt(totalSecs);
+      }, 1000);
+    }
+  
+    function openSocialTile(tile) {
+      const img    = tile.querySelector('img');
+      const name   = (document.getElementById('socialName') || {}).textContent || '';
+      const loc    = (document.getElementById('socialLocationText') || {}).textContent || '';
+      const rating = (tile.querySelector('.social-rating span') || {}).textContent || '';
+      const tags   = (tile.dataset.tags || '').split(',').map(function(t){ return t.trim(); }).filter(Boolean);
+      document.getElementById('stExpandImg').src = img.src;
+      document.getElementById('stExpandAuthor').textContent = name;
+      document.getElementById('stExpandLocation').textContent = loc;
+      document.getElementById('stExpandLocationRow').style.display = loc ? 'flex' : 'none';
+      document.getElementById('stExpandRating').textContent = rating;
+      var tagsEl = document.getElementById('stExpandTags');
+      tagsEl.innerHTML = tags.map(function(t){ return '<span class="smc-tag-pill">' + t + '</span>'; }).join('');
+      document.getElementById('stExpandModal').classList.add('open');
+    }
+    function openStFeedback() {
+      var src = document.getElementById('stExpandImg').src;
+      document.getElementById('stExpandModal').classList.remove('open');
+      setTimeout(function() {
+        document.getElementById('stFeedbackImg').src = src;
+        document.querySelectorAll('#stFeedbackModal .smc-radio-row').forEach(function(r){ r.classList.remove('selected'); });
+        document.getElementById('stFeedbackModal').classList.add('open');
+      }, 200);
+    }
+    function closeStModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    function selectStRadio(row) {
+      document.querySelectorAll('#stFeedbackModal .smc-radio-row').forEach(function(r){ r.classList.remove('selected'); });
+      row.classList.add('selected');
+    }
+  </script>
+</body>
+</html>

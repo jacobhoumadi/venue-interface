@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venue — Events</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+    .et-phone { background: #fedecf; }
+
+    /* ── Layout ── */
+    .et-layout {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Scrollable content ── */
+    .et-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 10px 16px calc(var(--nav-h) + 10px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .et-scroll::-webkit-scrollbar { display: none; }
+
+    /* ── Cards ── */
+    .et-card {
+      background: linear-gradient(to bottom, white 0%, rgba(255,255,255,0.35) 28%);
+      border-radius: 32px;
+      overflow: hidden;
+      padding: 12px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: inset 0 0 6px 3px rgba(255,255,255,0.22);
+    }
+    .et-card-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--clr-darkest);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* ── Event Results thumbnails ── */
+    .et-results-row {
+      display: flex;
+      gap: 10px;
+    }
+    .et-result-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .et-result-wrap .awaiting-sub{
+      border: solid 2px var(--clr-coral-mid);
+      flex: 1;
+      display: flex;
+      align-content: center;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-coral-mid);
+      text-align: center;
+      box-shadow: none;
+      font-size: 12px;
+    }
+
+
+    .et-result-thumb {
+      width: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 2.8px 6.9px 2px #f5d4ca;
+    }
+    .et-result-thumb > img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .et-result-gradient {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      background: linear-gradient(0deg, #ffb5a3 18%, rgba(255,181,163,0) 42%);
+    }
+    .et-medal {
+      position: absolute;
+      bottom: 4px; left: 0;
+      width: 58%;
+      pointer-events: none;
+    }
+    .et-claim-btn {
+      position: absolute;
+      bottom: -10px;
+      left: 50%; transform: translateX(-50%);
+      width: 100%;
+      height: 38px;
+      border-radius: 32px;
+      border: none;
+      background: var(--grad-teal-btn);
+      box-shadow: var(--shadow-btn-teal), var(--inset-teal);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 12px;
+      color: white;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .et-timer-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 50px;
+      background: linear-gradient(to top, rgba(255,255,255,0.88), rgba(255,255,255,0));
+      border-radius: 0 0 26px 26px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 8px;
+      gap: 4px;
+    }
+    .et-timer-bar img { width: 12px; height: 12px; object-fit: contain; }
+    .et-timer-bar span {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--clr-darkest);
+    }
+
+    /* ── In Voting card ── */
+    .et-voting-card {
+      padding: 12px 6px 6px 6px;
+    }
+    .et-voting-photo {
+      position: relative;
+      width: 100%;
+      height:300px;
+      border-radius: 27px 27px 0 0;
+      overflow: hidden;
+      overflow: hidden;
+    }
+    .et-voting-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .et-voting-photo img.blend-layer {
+      width: 100.15%; height: 132%;
+      top: -32%; left: -0.15%;
+      mix-blend-mode: multiply;
+    }
+    .et-voting-content {
+      position: relative;
+      background: white;
+      border-radius: 38px;
+      margin-top: -38px;
+      padding: 14px 6px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: inset 0 4px 8px rgba(177,145,120,0.2);
+    }
+    .et-voting-content>div:first-child{
+      padding: 0 14px;
+    }
+
+
+    .et-room-name {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--clr-darkest);
+      line-height: 1.25;
+    }
+    .et-location {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font);
+      font-weight: 500;
+      font-size: 12px;
+      color: #a3898c;
+      margin-top: 3px;
+    }
+    .et-location img { width: 10px; height: 14px; object-fit: contain; }
+
+    /* ── Rewards pill inside voting card ── */
+    .et-rewards-pill {
+      background: var(--clr-cream-light);
+      border-radius: 30px;
+      padding: 14px 5px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: inset 0 4px 8px rgba(177,145,120,0.2);
+    }
+
+    .bar-placeholder{
+      height: 91px;
+    }
+    .et-rewards-row2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .et-rewards-label {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 12px;
+      color: rgba(101,77,78,0.8);
+    }
+    .et-reward-item {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 12px;
+      color: rgba(101,77,78,0.8);
+    }
+    .et-reward-item img { width: 19px; height: 19px; object-fit: contain; }
+    .et-reward-item img.xp { width: 24px; height: 24px; }
+
+    /* ── Vote button ── */
+    .et-vote-wrap { padding: 4px 4px 10px; }
+    .et-vote-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 32px;
+      border: none;
+      background: var(--grad-gold-btn);
+      box-shadow: var(--shadow-btn-gold), var(--inset-gold);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ── Active nav highlight ── */
+    .nav-item-active {
+      background: rgba(255,255,255,0.55);
+      border-radius: 28px 28px 0 0;
+    }
+
+    /* ══════════════════════════════════
+       RESULT OVERLAY
+       ══════════════════════════════════ */
+    .et-ro {
+      position: absolute;
+      inset: 0;
+      background: #fedecf;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      border-radius: inherit;
+      overflow: hidden;
+    }
+    .et-ro.open {
+      display: flex;
+    }
+
+    /* Photo */
+    .et-ro-photo {
+      width: 100%;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      opacity: 0;
+      transform: translateY(-12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .et-ro.s1 .et-ro-photo { opacity: 1; transform: translateY(0); }
+    .et-ro-photo img {
+      position: absolute;
+      inset: 0; width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* Content */
+    .et-ro-content {
+      flex: 1;
+      background: #fff;
+      margin-top: -30px;
+      position: relative;
+      z-index: 1;
+    }
+    .et-ro-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    /* Name */
+    .et-ro-name {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--clr-coral-light);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+    }
+    .et-ro.s1 .et-ro-name { opacity: 1; transform: translateY(0); }
+
+    /* Stars */
+    .et-ro-stars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .et-ro.s2 .et-ro-stars { opacity: 1; }
+    .et-ro-star {
+      display: block;
+      width: 46px; height: 46px;
+      background: #d9c8c9;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44.2473 43.2528'%3E%3Cpath d='M21.3956 0.057647C21.9584 -0.0325328 22.5342 -0.0166668 23.0929 0.103545C24.7238 0.454639 25.6512 1.82165 26.2696 2.96976C26.9334 4.20218 27.6168 5.93697 28.4425 8.02054C28.9355 9.26455 29.2626 10.083 29.5694 10.7002C29.8609 11.2866 30.0746 11.563 30.2784 11.75C30.4353 11.8939 30.6057 12.0217 30.7862 12.1319C31.0171 12.2727 31.337 12.3999 31.9786 12.5137C32.6546 12.6335 33.5299 12.7143 34.8614 12.835C37.0021 13.029 38.8029 13.1882 40.1378 13.4795C41.3322 13.7402 42.7452 14.2205 43.5597 15.4932L43.7149 15.7578L43.8018 15.9317C43.9972 16.3411 44.132 16.7771 44.2022 17.2256C44.4579 18.8581 43.5788 20.1912 42.7354 21.1875C41.8551 22.2275 40.5298 23.4435 38.9561 24.8926L38.0587 25.7188C36.4336 27.2152 36.0207 27.6367 35.7862 28.1026C35.622 28.4289 35.5119 28.7816 35.4601 29.1455C35.3858 29.6677 35.4846 30.2586 35.9601 32.4278L36.1173 33.1485C36.5059 34.9215 36.8265 36.3764 36.9767 37.4942C37.1124 38.5052 37.2064 39.7913 36.6065 40.8692C35.8292 42.2654 34.3896 43.1715 32.7862 43.2491C31.5428 43.309 30.4335 42.6349 29.6036 42.0596C28.6821 41.4208 27.5399 40.4759 26.1495 39.3291C25.1917 38.5391 24.5543 38.0159 24.0304 37.6446C23.5265 37.2876 23.2395 37.155 23.0186 37.0909C22.4338 36.9213 21.8134 36.9211 21.2286 37.0909C21.0078 37.155 20.7212 37.2879 20.2179 37.6446C19.6939 38.0159 19.0565 38.5392 18.0987 39.3291C16.7082 40.476 15.5661 41.4208 14.6446 42.0596C13.8146 42.6349 12.7055 43.3091 11.462 43.2491C9.85874 43.1714 8.41895 42.2654 7.64169 40.8692C7.04189 39.7913 7.13484 38.5051 7.2706 37.4942C7.42075 36.3763 7.74129 34.9216 8.12997 33.1485L8.28818 32.4278C8.76368 30.2585 8.86243 29.6677 8.78818 29.1455C8.73636 28.7816 8.62618 28.4289 8.46201 28.1026C8.2275 27.6368 7.81445 27.2151 6.18955 25.7188L5.29208 24.8926C3.71832 23.4434 2.39211 22.2275 1.51181 21.1875C0.668561 20.1912 -0.210572 18.858 0.0450137 17.2256L0.0791934 17.0342C0.167805 16.5896 0.320842 16.1594 0.533295 15.7578C1.31291 14.2847 2.83645 13.7576 4.11044 13.4795C5.44529 13.1882 7.24604 13.029 9.38681 12.835C10.7183 12.7143 11.5937 12.6335 12.2696 12.5137C12.911 12.4 13.2302 12.2726 13.461 12.1319C13.6417 12.0216 13.8128 11.894 13.9698 11.75C14.1737 11.5631 14.3872 11.2868 14.6788 10.7002C14.9856 10.0831 15.3118 9.26449 15.8048 8.02054C16.6306 5.93684 17.3148 4.20223 17.9786 2.96976C18.597 1.82167 19.5245 0.454774 21.1554 0.103545L21.3956 0.057647Z' fill='black'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44.2473 43.2528'%3E%3Cpath d='M21.3956 0.057647C21.9584 -0.0325328 22.5342 -0.0166668 23.0929 0.103545C24.7238 0.454639 25.6512 1.82165 26.2696 2.96976C26.9334 4.20218 27.6168 5.93697 28.4425 8.02054C28.9355 9.26455 29.2626 10.083 29.5694 10.7002C29.8609 11.2866 30.0746 11.563 30.2784 11.75C30.4353 11.8939 30.6057 12.0217 30.7862 12.1319C31.0171 12.2727 31.337 12.3999 31.9786 12.5137C32.6546 12.6335 33.5299 12.7143 34.8614 12.835C37.0021 13.029 38.8029 13.1882 40.1378 13.4795C41.3322 13.7402 42.7452 14.2205 43.5597 15.4932L43.7149 15.7578L43.8018 15.9317C43.9972 16.3411 44.132 16.7771 44.2022 17.2256C44.4579 18.8581 43.5788 20.1912 42.7354 21.1875C41.8551 22.2275 40.5298 23.4435 38.9561 24.8926L38.0587 25.7188C36.4336 27.2152 36.0207 27.6367 35.7862 28.1026C35.622 28.4289 35.5119 28.7816 35.4601 29.1455C35.3858 29.6677 35.4846 30.2586 35.9601 32.4278L36.1173 33.1485C36.5059 34.9215 36.8265 36.3764 36.9767 37.4942C37.1124 38.5052 37.2064 39.7913 36.6065 40.8692C35.8292 42.2654 34.3896 43.1715 32.7862 43.2491C31.5428 43.309 30.4335 42.6349 29.6036 42.0596C28.6821 41.4208 27.5399 40.4759 26.1495 39.3291C25.1917 38.5391 24.5543 38.0159 24.0304 37.6446C23.5265 37.2876 23.2395 37.155 23.0186 37.0909C22.4338 36.9213 21.8134 36.9211 21.2286 37.0909C21.0078 37.155 20.7212 37.2879 20.2179 37.6446C19.6939 38.0159 19.0565 38.5392 18.0987 39.3291C16.7082 40.476 15.5661 41.4208 14.6446 42.0596C13.8146 42.6349 12.7055 43.3091 11.462 43.2491C9.85874 43.1714 8.41895 42.2654 7.64169 40.8692C7.04189 39.7913 7.13484 38.5051 7.2706 37.4942C7.42075 36.3763 7.74129 34.9216 8.12997 33.1485L8.28818 32.4278C8.76368 30.2585 8.86243 29.6677 8.78818 29.1455C8.73636 28.7816 8.62618 28.4289 8.46201 28.1026C8.2275 27.6368 7.81445 27.2151 6.18955 25.7188L5.29208 24.8926C3.71832 23.4434 2.39211 22.2275 1.51181 21.1875C0.668561 20.1912 -0.210572 18.858 0.0450137 17.2256L0.0791934 17.0342C0.167805 16.5896 0.320842 16.1594 0.533295 15.7578C1.31291 14.2847 2.83645 13.7576 4.11044 13.4795C5.44529 13.1882 7.24604 13.029 9.38681 12.835C10.7183 12.7143 11.5937 12.6335 12.2696 12.5137C12.911 12.4 13.2302 12.2726 13.461 12.1319C13.6417 12.0216 13.8128 11.894 13.9698 11.75C14.1737 11.5631 14.3872 11.2868 14.6788 10.7002C14.9856 10.0831 15.3118 9.26449 15.8048 8.02054C16.6306 5.93684 17.3148 4.20223 17.9786 2.96976C18.597 1.82167 19.5245 0.454774 21.1554 0.103545L21.3956 0.057647Z' fill='black'/%3E%3C/svg%3E") no-repeat center / contain;
+      transition: background 0.25s ease;
+    }
+    .et-ro-star.gold { background: var(--grad-gold-btn); }
+    /* Partial star wrapper */
+    .et-ro-star-partial {
+      position: relative;
+      width: 46px; height: 46px;
+      flex-shrink: 0;
+    }
+    .et-ro-star-partial .et-ro-star {
+      position: absolute;
+      inset: 0;
+    }
+    .et-ro-star-partial-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      width: 0;
+      transition: width 0.35s ease;
+    }
+    .et-ro-star-partial-clip .et-ro-star {
+      position: absolute;
+      inset: 0;
+      width: 46px;
+    }
+
+    /* Score */
+    .et-ro-score {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--clr-darkest);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .et-ro.s3 .et-ro-score { opacity: 1; }
+
+    /* Next button */
+    .et-ro-next {
+      width: 100%;
+      height: 52px;
+      border-radius: 32px;
+      border: none;
+      background: var(--grad-gold-btn);
+      box-shadow: var(--shadow-btn-gold), var(--inset-gold);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .et-ro.s4 .et-ro-next { opacity: 1; }
+
+    /* Rewards panel */
+    .et-rw-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--clr-coral-light);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .et-ro.rw1 .et-rw-title { opacity: 1; transform: translateY(0); }
+    .et-rw-rewards {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .et-ro.rw2 .et-rw-rewards { opacity: 1; transform: translateY(0); }
+    .vr-reward-box {
+      width: 72px; height: 72px;
+      border: 2px solid var(--clr-cream-light);
+      border-radius: 20px;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      overflow: hidden;
+    }
+    .vr-reward-box img { width: 44px; height: 44px; object-fit: contain; }
+    .vr-reward-box span {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--clr-darkest);
+    }
+    .et-rw-next {
+      width: 100%;
+      height: 52px;
+      border-radius: 32px;
+      border: none;
+      background: var(--grad-gold-btn);
+      box-shadow: var(--shadow-btn-gold), var(--inset-gold);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .et-ro.rw3 .et-rw-next { opacity: 1; }
+
+    /* Heart particles */
+    @keyframes et-heart-float {
+      0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx,0px), -120px) scale(0.3); }
+    }
+    .et-heart-particle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 200;
+      color: var(--clr-coral-light);
+      line-height: 1;
+      animation: et-heart-float 1.4s ease-out forwards;
+    }
+
+    /* Claim bar — slides in from top */
+    .et-ro-claim-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: center;
+      padding: 10px 16px 8px;
+      background: #fedecf;
+      z-index: 150;
+      transform: translateY(-100%);
+      transition: transform 0.45s cubic-bezier(0.34,1.2,0.64,1);
+    }
+    .et-ro.claimed .et-ro-claim-bar { transform: translateY(0); }
+
+    /* Key panel (studio-modal equivalent inside overlay) */
+    @keyframes et-kp-spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .et-ro-key-panel {
+      position: absolute;
+      top: 148px; left: 0;
+      width: 108px; height: 78px;
+      transform: translateX(-114px);
+      transition: transform 0.45s cubic-bezier(0.34,1.2,0.64,1);
+      z-index: 160;
+      pointer-events: none;
+    }
+    .et-ro-key-panel.visible { transform: translateX(0); }
+    .et-kp-badge {
+      position: absolute;
+      left: 50%; top: 0;
+      transform: translateX(-50%);
+      width: 40px; height: 38px;
+      background: #f6ad68;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 2;
+    }
+    .et-kp-starburst {
+      position: absolute;
+      width: 58px; height: 58px;
+      object-fit: contain;
+      animation: et-kp-spin 10s linear infinite;
+    }
+    .et-kp-star {
+      position: relative;
+      width: 22px; height: 22px;
+      object-fit: contain; z-index: 1;
+    }
+    .et-kp-panel {
+      position: absolute;
+      left: 0; top: 11px;
+      width: 108px; height: 82px;
+      background: linear-gradient(to bottom, #ffc236, white);
+      border-radius: 0 15px 15px 0;
+      border-top: 2px solid white; border-right: 2px solid white; border-bottom: 2px solid white;
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 6px 6px 6px;
+    }
+    .et-kp-st-label {
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      text-align: center;
+      color: var(--clr-brown-dark);
+    }
+    .et-kp-xp-row {
+      position: relative;
+      width: 100%; height: 20px;
+      display: flex; align-items: center; gap: 4px;
+      z-index: 1;
+    }
+    .et-kp-xp-icon {
+      width: 20px; height: 20px;
+      background: #fff6df; border-radius: 6px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .et-kp-xp-icon img { width: 15px; height: 15px; object-fit: contain; }
+    .et-kp-xp-bar {
+      flex: 1; height: 20px;
+      background: #7c6869; border-radius: 10px;
+      overflow: hidden; position: relative;
+    }
+    .et-kp-xp-fill {
+      position: absolute; top: 0; left: 0; bottom: 0;
+      width: 65%; background: #f59e4d; border-radius: 10px;
+    }
+    .et-kp-xp-text {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font); font-weight: 700; font-size: 9px;
+      color: white; text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+    }
+
+    /* ── Recap Screen ── */
+    .et-recap {
+      position: absolute; inset: 0; z-index: 110;
+      display: none; flex-direction: column;
+      background: #fedecf;
+      border-radius: inherit; overflow: hidden;
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .et-recap.open { opacity: 1; }
+    .et-recap-cbar {
+      display: flex; justify-content: center;
+      padding: 71px 16px 8px; flex-shrink: 0;
+    }
+    .et-recap-photo {
+      width: 100%; aspect-ratio: 1.15 / 1;
+      flex-shrink: 0; overflow: hidden; position: relative;
+    }
+    .et-recap-photo img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .et-recap-content {
+      flex: 1; background: white;
+      border-radius: 26px 26px 0 0;
+      margin-top: -22px; position: relative; z-index: 1;
+      display: flex; flex-direction: column;
+      padding: 14px 14px 0; gap: 9px; overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .et-recap-content::-webkit-scrollbar { display: none; }
+    .et-recap-title {
+      font-family: var(--font); font-weight: 700; font-size: 22px;
+      color: var(--clr-coral-light); text-align: center; line-height: 1.2;
+    }
+    .et-recap-sub {
+      font-family: var(--font); font-weight: 700; font-size: 13px;
+      color: var(--clr-darkest); text-align: center;
+    }
+    .et-recap-score-row {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .et-recap-score-row img { width: 28px; height: 28px; object-fit: contain; }
+    .et-recap-star {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: linear-gradient(157deg, #ffe168 0%, #ffc226 40%, #f59e4d 75%, #e8873a 100%);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28.1881 27.3063'%3E%3Cpath d='M13.5564 1.05664C13.9107 0.981294 14.2773 0.981294 14.6316 1.05664C15.5134 1.24425 16.034 1.97956 16.405 2.66016C16.7976 3.3802 17.2038 4.39782 17.7019 5.63965C17.9972 6.37575 18.1968 6.87016 18.3855 7.24512C18.5662 7.60413 18.7068 7.79003 18.8533 7.92285C18.957 8.01688 19.0703 8.10056 19.1902 8.17285C19.3588 8.27444 19.5787 8.35658 19.9793 8.42676C20.3965 8.49982 20.9327 8.54878 21.7293 8.62012C23.0218 8.73588 24.0877 8.82955 24.8738 8.99902C25.6269 9.16143 26.4625 9.45687 26.8884 10.252C27.0248 10.5065 27.1177 10.7822 27.1628 11.0674C27.3037 11.9558 26.8223 12.6926 26.323 13.2754C25.8037 13.8816 25.0181 14.5938 24.0681 15.458L23.5291 15.9492C22.563 16.8281 22.2818 17.1039 22.1218 17.418C22.014 17.6296 21.9418 17.8577 21.908 18.0928C21.8577 18.4416 21.9279 18.829 22.2107 20.1035L22.3064 20.5322C22.5407 21.5884 22.7311 22.4438 22.8201 23.0986C22.9018 23.6997 22.9474 24.4092 22.6189 24.9922C22.1827 25.7664 21.3786 26.2623 20.491 26.3047C19.8227 26.3364 19.2092 25.9775 18.7087 25.6348C18.1636 25.2614 17.4849 24.7068 16.6462 24.0234C16.0729 23.5562 15.6834 23.2403 15.3611 23.0146C15.0489 22.7961 14.8553 22.7033 14.6912 22.6562C14.3009 22.5444 13.8871 22.5443 13.4968 22.6562C13.3327 22.7033 13.139 22.7961 12.8269 23.0146C12.5046 23.2403 12.1151 23.5563 11.5418 24.0234C10.7031 24.7068 10.0244 25.2614 9.47926 25.6348C8.97882 25.9775 8.36527 26.3365 7.69703 26.3047C6.8094 26.2623 6.00534 25.7664 5.5691 24.9922C5.24066 24.4092 5.28624 23.6997 5.36793 23.0986C5.45693 22.4439 5.64727 21.5884 5.8816 20.5322L5.9773 20.1035C6.26008 18.829 6.33027 18.4416 6.28004 18.0928C6.24617 17.8577 6.17396 17.6296 6.06617 17.418C5.90616 17.1039 5.62492 16.8281 4.65894 15.9492L4.11988 15.458C3.16997 14.5938 2.38431 13.8815 1.865 13.2754C1.36569 12.6926 0.884358 11.9558 1.02515 11.0674L1.06812 10.8555C1.11965 10.6457 1.19734 10.4428 1.29957 10.252C1.72552 9.45683 2.56104 9.16144 3.31422 8.99902C4.10029 8.82953 5.16609 8.73589 6.45875 8.62012C7.25556 8.54876 7.79246 8.49985 8.20972 8.42676C8.61004 8.3566 8.82932 8.27441 8.99781 8.17285C9.11777 8.10054 9.23093 8.01691 9.33472 7.92285C9.48122 7.79004 9.62182 7.60415 9.8025 7.24512C9.99118 6.87016 10.1908 6.37575 10.4861 5.63965C10.9842 4.39782 11.3904 3.38021 11.783 2.66016C12.154 1.97959 12.6747 1.2443 13.5564 1.05664Z' fill='black'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28.1881 27.3063'%3E%3Cpath d='M13.5564 1.05664C13.9107 0.981294 14.2773 0.981294 14.6316 1.05664C15.5134 1.24425 16.034 1.97956 16.405 2.66016C16.7976 3.3802 17.2038 4.39782 17.7019 5.63965C17.9972 6.37575 18.1968 6.87016 18.3855 7.24512C18.5662 7.60413 18.7068 7.79003 18.8533 7.92285C18.957 8.01688 19.0703 8.10056 19.1902 8.17285C19.3588 8.27444 19.5787 8.35658 19.9793 8.42676C20.3965 8.49982 20.9327 8.54878 21.7293 8.62012C23.0218 8.73588 24.0877 8.82955 24.8738 8.99902C25.6269 9.16143 26.4625 9.45687 26.8884 10.252C27.0248 10.5065 27.1177 10.7822 27.1628 11.0674C27.3037 11.9558 26.8223 12.6926 26.323 13.2754C25.8037 13.8816 25.0181 14.5938 24.0681 15.458L23.5291 15.9492C22.563 16.8281 22.2818 17.1039 22.1218 17.418C22.014 17.6296 21.9418 17.8577 21.908 18.0928C21.8577 18.4416 21.9279 18.829 22.2107 20.1035L22.3064 20.5322C22.5407 21.5884 22.7311 22.4438 22.8201 23.0986C22.9018 23.6997 22.9474 24.4092 22.6189 24.9922C22.1827 25.7664 21.3786 26.2623 20.491 26.3047C19.8227 26.3364 19.2092 25.9775 18.7087 25.6348C18.1636 25.2614 17.4849 24.7068 16.6462 24.0234C16.0729 23.5562 15.6834 23.2403 15.3611 23.0146C15.0489 22.7961 14.8553 22.7033 14.6912 22.6562C14.3009 22.5444 13.8871 22.5443 13.4968 22.6562C13.3327 22.7033 13.139 22.7961 12.8269 23.0146C12.5046 23.2403 12.1151 23.5563 11.5418 24.0234C10.7031 24.7068 10.0244 25.2614 9.47926 25.6348C8.97882 25.9775 8.36527 26.3365 7.69703 26.3047C6.8094 26.2623 6.00534 25.7664 5.5691 24.9922C5.24066 24.4092 5.28624 23.6997 5.36793 23.0986C5.45693 22.4439 5.64727 21.5884 5.8816 20.5322L5.9773 20.1035C6.26008 18.829 6.33027 18.4416 6.28004 18.0928C6.24617 17.8577 6.17396 17.6296 6.06617 17.418C5.90616 17.1039 5.62492 16.8281 4.65894 15.9492L4.11988 15.458C3.16997 14.5938 2.38431 13.8815 1.865 13.2754C1.36569 12.6926 0.884358 11.9558 1.02515 11.0674L1.06812 10.8555C1.11965 10.6457 1.19734 10.4428 1.29957 10.252C1.72552 9.45683 2.56104 9.16144 3.31422 8.99902C4.10029 8.82953 5.16609 8.73589 6.45875 8.62012C7.25556 8.54876 7.79246 8.49985 8.20972 8.42676C8.61004 8.3566 8.82932 8.27441 8.99781 8.17285C9.11777 8.10054 9.23093 8.01691 9.33472 7.92285C9.48122 7.79004 9.62182 7.60415 9.8025 7.24512C9.99118 6.87016 10.1908 6.37575 10.4861 5.63965C10.9842 4.39782 11.3904 3.38021 11.783 2.66016C12.154 1.97959 12.6747 1.2443 13.5564 1.05664Z' fill='black'/%3E%3C/svg%3E") no-repeat center / contain;
+    }
+    .et-recap-score-row span {
+      font-family: var(--font); font-weight: 700; font-size: 22px;
+      color: var(--clr-darkest);
+    }
+    .et-recap-row {
+      display: flex; height: 81px; border-radius: 34px; overflow: hidden; flex-shrink: 0;
+      background:
+        linear-gradient(270deg, #f6eee6 30%, rgba(255,255,255,0) 100%),
+        linear-gradient(0deg, #ffbb37 0%, #ffd84f 100%);
+    }
+    .et-recap-row-left {
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 10px; flex-shrink: 0; gap: 2px; min-width: 60px;
+    }
+    .et-recap-row-left img { width: 22px; height: 22px; object-fit: contain; }
+    .et-recap-row-left span {
+      font-family: var(--font); font-weight: 700; font-size: 14px; color: white;
+    }
+    .et-recap-row-right {
+      flex: 1; background: white;
+      border-radius: 30px; margin: 4px 4px 4px 0;
+      display: flex; align-items: center; padding: 0 10px; overflow: hidden;
+    }
+    .et-recap-fb-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .et-recap-fb-pill {
+      display: flex; align-items: center; gap: 4px;
+      background: #f7f1ea; border-radius: 20px; padding: 2px 3px 2px 9px;
+    }
+    .et-recap-fb-pill-label {
+      font-family: var(--font); font-weight: 700; font-size: 10px; color: #ac6f36;
+    }
+    .et-recap-fb-pill-count {
+      background: #f59e4d; border-radius: 12px; min-width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font); font-weight: 700; font-size: 10px;
+      color: white; padding: 0 5px;
+    }
+    .et-recap-reward-items {
+      display: flex; align-items: center; justify-content: space-around; flex: 1;
+    }
+    .et-recap-reward-item {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .et-recap-reward-item img { width: 38px; height: 38px; object-fit: contain; }
+    .et-recap-reward-item span {
+      font-family: var(--font); font-weight: 700; font-size: 12px; color: var(--clr-darkest);
+    }
+    .et-recap-btns {
+      display: flex; gap: 10px; padding: 10px 0 16px; flex-shrink: 0;
+    }
+    .et-recap-btn-share {
+      flex: 1; height: 48px; border-radius: 32px; border: none;
+      background: var(--grad-teal-btn);
+      box-shadow: var(--shadow-btn-teal), var(--inset-teal);
+      font-family: var(--font); font-weight: 700; font-size: 15px; color: white;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .et-recap-btn-share img { width: 18px; height: 18px; }
+    .et-recap-btn-close {
+      flex: 1; height: 48px; border-radius: 32px; border: none;
+      background: var(--grad-gold-btn);
+      box-shadow: var(--shadow-btn-gold), var(--inset-gold);
+      font-family: var(--font); font-weight: 700; font-size: 15px; color: white;
+      cursor: pointer;
+    }
+
+    /* Panels inside the content area */
+    .et-ro-panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .et-ro-panel.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Feedback panel */
+    .et-fb-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--clr-coral-light);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .et-ro.fb1 .et-fb-title { opacity: 1; transform: translateY(0); }
+
+    .et-fb-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    .et-fb-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f7f1ea;
+      border-radius: 30px;
+        padding: 3px 4px 3px 16px; 
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .et-ro.fb2 .et-fb-pill:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0s; }
+    .et-ro.fb2 .et-fb-pill:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.12s; }
+    .et-ro.fb2 .et-fb-pill:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.24s; }
+    .et-fb-pill-label {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 13px;
+      color: #ac6f36;
+    }
+    .et-fb-pill-count {
+      background: #f59e4d;
+      border-radius: 20px;
+      min-width: 38px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      padding: 0 10px;
+    }
+    .et-fb-total {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--clr-darkest);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .et-ro.fb3 .et-fb-total { opacity: 1; }
+    .et-fb-next {
+      width: 100%;
+      height: 52px;
+      border-radius: 32px;
+      border: none;
+      background: var(--grad-gold-btn);
+      box-shadow: var(--shadow-btn-gold), var(--inset-gold);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .et-ro.fb4 .et-fb-next { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="phone et-phone">
+    <div class="et-layout">
+
+      <!-- ── Status Bar ── -->
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <a href="index.html" class="status-scenario-link">change scenario</a>
+        <div class="status-icons">
+          <img src="figma-assets/e025e31f-c0ad-4104-9ae8-7f8dfc275320.svg" alt="signal">
+          <img src="figma-assets/c8640fc1-aca5-43e9-8a51-31ecae87039b.svg" alt="wifi">
+          <div class="battery">
+            <div class="battery-body"></div>
+            <div class="battery-cap"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Currency Bar ── -->
+      <div class="currency-bar">
+        <div class="currency-sides">
+          <!-- Left: back + streak -->
+          <div style="display:flex;align-items:center;gap:2px;">
+            <div class="side-btn">
+              <a href="venue-landing.html" class="none" aria-label="back">
+                <img src="figma-assets/b5b22064-1eb8-41ef-a01e-02b91fa57d8c.svg" alt="back">
+              </a>
+            </div>
+            <div class="side-btn" style="border-radius:50%;overflow:hidden;">
+              <img src="figma-assets/cbaa452a-1efe-42dc-867f-490ebbf858e4.png" alt="streak" style="width:37px;height:37px;object-fit:cover;border-radius:50%;">
+            </div>
+          </div>
+          <!-- Right: inbox + settings -->
+          <div style="display:flex;align-items:center;gap:2px;">
+            <div class="side-btn">
+              <img src="figma-assets/9a50b230-b2bd-4eda-81cf-bad5504c3ea3.svg" alt="inbox" style="width: 65px;height: 59px;object-fit:contain;border-radius:0;">
+            </div>
+            <div class="side-btn settings-btn">
+              <img src="figma-assets/26ca4507-03dc-4f1c-945f-6c9e985e5dd3.svg" alt="settings" style="width: 25px;height: 24px;border-radius: 28px;">
+            </div>
+          </div>
+        </div>
+        <div class="currency-pill">
+          <div class="c-item">
+            <div class="brush-icon">
+              <img src="figma-assets/brush.png" alt="">
+            </div>
+            <span class="c-val">800</span>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/e842df92-1cd4-4d76-87ab-3c82c467b265.png" alt="coin">
+            <span class="c-val">12K</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/007d3ac0-a64e-4ade-bc38-d857f2c0c8db.png" alt="gem">
+            <span class="c-val">300</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Scrollable Content ── -->
+      <div class="et-scroll">
+
+        <!-- Event Results card -->
+        <div class="et-card">
+          <div class="et-card-title">Event Results</div>
+          <div class="et-results-row">
+
+            <!-- Left result: has Claim button -->
+            <div class="et-result-wrap">
+              <div class="et-result-thumb">
+                <img src="figma-assets/87969741-59b0-48ca-a58f-4d29d80c0f24.png" alt="result 1">
+                <div class="et-result-gradient"></div>
+              </div>
+              <button class="et-claim-btn" onclick="openResultOverlay()">Claim</button>
+            </div>
+
+            <!-- Right result: timer still counting -->
+            <div class="et-result-wrap">
+              <div class="et-result-thumb">
+                <img src="figma-assets/ef18b5f5-e4e2-41dc-a7ee-b538efcd1751.png" alt="result 2">
+                <div class="et-result-gradient" style="background:linear-gradient(0deg,#ffbcae 18%,rgba(255,190,174,0) 42%);"></div>
+                <div class="et-timer-bar">
+                  <img src="figma-assets/42d5d4c2-0cc7-4906-9437-ca0799a1204b.svg" alt="clock">
+                  <span>18h 24m</span>
+                </div>
+              </div>
+            </div>
+            <div class="et-result-wrap">
+              <div class="et-result-thumb awaiting-sub">
+                awaiting submission
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- In Voting card -->
+        <div class="et-card et-voting-card">
+          <div class="et-card-title">In Voting</div>
+
+          <!-- Room photo -->
+          <div class="et-voting-photo">
+            <img src="figma-assets/baf28291-c66c-439b-8fd1-dac10d6f6e34.jpg" alt="">
+          </div>
+
+          <!-- Content panel overlapping photo -->
+          <div class="et-voting-content">
+            <div>
+              <div class="et-room-name">Comfy Bedscape</div>
+              <div class="et-location">
+                <img src="figma-assets/ffd603f7-092e-4d4c-a000-f23fec722bd4.svg" alt="">
+                Wiltshire, UK
+              </div>
+            </div>
+            <div class="et-rewards-pill">
+              <div class="et-rewards-row2">
+                <span class="et-rewards-label">Rewards:</span>
+                <div class="et-reward-item">
+                  <img class="xp" src="figma-assets/89625274-438b-4f19-8273-e4bd250e9b06.png" alt="xp"> 50
+                </div>
+                <div class="et-reward-item">
+                  <img src="figma-assets/b131b6b4-eccd-43d9-9afc-491aca604ce8.png" alt="key"> 1
+                </div>
+              </div>
+              <div class="et-vote-wrap">
+                <button class="et-vote-btn" onclick="window.location.href='venue-voting-1.html'">Vote</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end scroll -->
+
+      <!-- ── Bottom Navigation ── -->
+      <div class="bottom-nav">
+        <div class="nav-item">
+          <img class="nav-icon" src="figma-assets/b351a0e1-d646-487f-ad43-18fcbf0315b0.svg" alt="shop">
+        </div>
+        <div class="nav-item nav-item-active">
+          <img class="nav-icon" src="figma-assets/c5651cff-9324-4d48-9450-083508537fd2.svg" alt="heart">
+          <div class="nav-badge">1</div>
+        </div>
+        <div class="nav-item">
+          <a href="venue-landing.html" aria-label="home">
+            <img class="nav-icon" src="figma-assets/fbb41cf2-8fed-4165-bd7d-2049feff2697.svg" alt="home">
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="studio-home.html" aria-label="studio">
+            <img class="nav-icon" src="figma-assets/f7b75e67-0d5d-4d21-aba6-83afc2adbd42.svg" alt="friends">
+          </a>
+        </div>
+        <div class="nav-item">
+          <div class="nav-avatar" onclick="window.location.href='beth-profile.html'" style="cursor:pointer;">
+            <img src="figma-assets/1fa52e0e-e05b-4ed5-98b5-fc2faf8715df.png" alt="profile">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══ Result Overlay (single, shared photo) ══ -->
+    <div id="etResultOverlay" class="et-ro">
+      <div class="bar-placeholder"></div>
+
+      <!-- Claim bar: slides in from top when Claim tapped -->
+      <div class="et-ro-claim-bar">
+        <div class="currency-pill">
+          <div class="c-item" id="etRwCoinTarget">
+            <img class="c-icon" src="figma-assets/e842df92-1cd4-4d76-87ab-3c82c467b265.png" alt="coin">
+            <span class="c-val" id="etRwCoinVal">12K</span>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item" id="etRwGemTarget">
+            <img class="c-icon" src="figma-assets/007d3ac0-a64e-4ade-bc38-d857f2c0c8db.png" alt="gem">
+            <span class="c-val" id="etRwGemVal">300</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key panel: slides in from left after coins/gems land -->
+      <div class="et-ro-key-panel" id="etRoKeyPanel">
+        <div class="et-kp-badge">
+          <img class="et-kp-starburst" src="figma-assets/e8a5bad8-110a-481e-9729-cad83e3590e8.svg" alt="">
+          <img class="et-kp-star" src="figma-assets/222dfe49-b571-45a6-a6d0-b759f64ced80.svg" alt="">
+        </div>
+        <div class="et-kp-panel">
+          <div class="et-kp-st-label">Casa Bloom</div>
+          <div class="et-kp-xp-row" id="etKpXpRow">
+            <div class="et-kp-xp-icon">
+              <img src="figma-assets/9240d369-b238-45be-98b2-5e46218cca99.png" alt="key">
+            </div>
+            <div class="et-kp-xp-bar">
+              <div class="et-kp-xp-fill" id="etKpXpFill"></div>
+              <div class="et-kp-xp-text" id="etKpXpText">13/20</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="et-ro-photo">
+        <img src="figma-assets/87969741-59b0-48ca-a58f-4d29d80c0f24.png" alt="">
+      </div>
+      <div class="et-ro-content">
+
+        <!-- Panel 1: Rating -->
+        <div class="et-ro-panel active" id="etPanelRating">
+          <div class="et-ro-inner">
+            <div class="et-ro-name">Coffee Corner</div>
+            <div class="et-ro-stars">
+              <i class="et-ro-star" id="etStar1"></i>
+              <i class="et-ro-star" id="etStar2"></i>
+              <i class="et-ro-star" id="etStar3"></i>
+              <i class="et-ro-star" id="etStar4"></i>
+              <div class="et-ro-star-partial">
+                <i class="et-ro-star"></i>
+                <div class="et-ro-star-partial-clip" id="etStarClip">
+                  <i class="et-ro-star gold"></i>
+                </div>
+              </div>
+            </div>
+            <div class="et-ro-score" id="etRoScore">4.52</div>
+          </div>
+          <button class="et-ro-next" onclick="switchToFeedback()">Next</button>
+        </div>
+
+        <!-- Panel 2: Feedbacks -->
+        <div class="et-ro-panel" id="etPanelFeedback">
+          <div class="et-ro-inner">
+            <div class="et-fb-title">Feedbacks</div>
+            <div class="et-fb-pills">
+              <div class="et-fb-pill">
+                <span class="et-fb-pill-label">Well-composed</span>
+                <span class="et-fb-pill-count">30</span>
+              </div>
+              <div class="et-fb-pill">
+                <span class="et-fb-pill-label">Lighting</span>
+                <span class="et-fb-pill-count">10</span>
+              </div>
+              <div class="et-fb-pill">
+                <span class="et-fb-pill-label">Storytelling</span>
+                <span class="et-fb-pill-count">10</span>
+              </div>
+            </div>
+            <div class="et-fb-total" id="etFbTotal">0</div>
+          </div>
+          <button class="et-fb-next" onclick="switchToRewards()">Next</button>
+        </div>
+
+        <!-- Panel 3: Rewards -->
+        <div class="et-ro-panel" id="etPanelRewards">
+          <div class="et-ro-inner">
+            <div class="et-rw-title">Rewards</div>
+            <div class="et-rw-rewards vr-rewards-row">
+              <div class="vr-reward-box" id="etRwCoinBox">
+                <img src="figma-assets/89cf21b0-2f78-4ac6-b8b2-cf6ff81ec794.png" alt="coin">
+                <span>600</span>
+              </div>
+              <div class="vr-reward-box" id="etRwGemBox">
+                <img src="figma-assets/0035388e-71ce-48f1-ad46-6ec18202d055.png" alt="gem">
+                <span>20</span>
+              </div>
+              <div class="vr-reward-box" id="etRwKeyBox">
+                <img src="figma-assets/345feb3a-1abd-49e4-a0bd-f9cbb78de980.png" alt="key">
+                <span>1</span>
+              </div>
+            </div>
+          </div>
+          <button class="et-rw-next" id="etRwClaimBtn" onclick="claimRewards(this)">Claim</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ Recap Screen ══ -->
+    <div id="etRecapScreen" class="et-recap">
+      <div class="et-recap-cbar">
+        <div class="currency-pill">
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/e842df92-1cd4-4d76-87ab-3c82c467b265.png" alt="coin">
+            <span class="c-val" id="etRecapCoinVal">12K</span>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/007d3ac0-a64e-4ade-bc38-d857f2c0c8db.png" alt="gem">
+            <span class="c-val" id="etRecapGemVal">300</span>
+          </div>
+        </div>
+      </div>
+      <div class="et-recap-photo">
+        <img src="figma-assets/a3206cf6-ce65-49f1-9ef4-37a73f9104f6.png" alt="room">
+      </div>
+      <div class="et-recap-content">
+        <div class="et-recap-title">Coffee Corner</div>
+        <div class="et-recap-sub">You received:</div>
+        <div class="et-recap-score-row">
+          <div class="et-recap-star"></div>
+          <span>4.52</span>
+        </div>
+        <!-- Feedbacks row -->
+        <div class="et-recap-row">
+          <div class="et-recap-row-left">
+            <img src="figma-assets/4b719e60-955d-4298-8489-02b8e98d87d5.svg" alt="heart">
+            <span>50</span>
+          </div>
+          <div class="et-recap-row-right">
+            <div class="et-recap-fb-pills">
+              <div class="et-recap-fb-pill">
+                <span class="et-recap-fb-pill-label">Well-composed</span>
+                <span class="et-recap-fb-pill-count">30</span>
+              </div>
+              <div class="et-recap-fb-pill">
+                <span class="et-recap-fb-pill-label">Lighting</span>
+                <span class="et-recap-fb-pill-count">10</span>
+              </div>
+              <div class="et-recap-fb-pill">
+                <span class="et-recap-fb-pill-label">Storytelling</span>
+                <span class="et-recap-fb-pill-count">10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Rewards row -->
+        <div class="et-recap-row">
+          <div class="et-recap-row-left">
+            <img src="figma-assets/5d313003-b5a8-4347-950b-62fd1ba75417.svg" alt="star">
+            <span>4.5</span>
+          </div>
+          <div class="et-recap-row-right">
+            <div class="et-recap-reward-items">
+              <div class="et-recap-reward-item">
+                <img src="figma-assets/68ff3084-ee12-43d4-9dfa-beb12fd8a258.png" alt="coin">
+                <span id="etRecapRewardCoin">600</span>
+              </div>
+              <div class="et-recap-reward-item">
+                <img src="figma-assets/10fba559-f911-4540-b7b8-2cb650a41488.png" alt="gem">
+                <span id="etRecapRewardGem">20</span>
+              </div>
+              <div class="et-recap-reward-item">
+                <img src="figma-assets/8d3e2b0f-91f7-4741-9cd9-22c9d2634ee9.png" alt="key">
+                <span>1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="et-recap-btns">
+          <button class="et-recap-btn-share">
+            <img src="figma-assets/722724b8-bc2b-4639-9a72-d24860449ad8.svg" alt="">
+            Share
+          </button>
+          <button class="et-recap-btn-close" onclick="closeRecap()">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script>
+  function switchToFeedback() {
+    const overlay = document.getElementById('etResultOverlay');
+    document.getElementById('etPanelRating').classList.remove('active');
+    document.getElementById('etPanelFeedback').classList.add('active');
+
+    // fb1 — title
+    setTimeout(() => overlay.classList.add('fb1'), 50);
+    // fb2 — pills stagger
+    setTimeout(() => overlay.classList.add('fb2'), 50);
+    // fb3 — total count up, hearts on finish
+    setTimeout(() => {
+      overlay.classList.add('fb3');
+      const el = document.getElementById('etFbTotal');
+      const target = 50, dur = 600;
+      let t0 = null;
+      requestAnimationFrame(function step(ts) {
+        if (!t0) t0 = ts;
+        const raw = Math.min((ts - t0) / dur, 1);
+        const ease = 1 - Math.pow(1 - raw, 3);
+        el.textContent = Math.round(target * ease);
+        if (raw < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = '50';
+          spawnHearts(el, overlay);
+        }
+      });
+    }, 900);
+    // fb4 — next button
+    setTimeout(() => overlay.classList.add('fb4'), 1500);
+  }
+
+  function switchToRewards() {
+    const overlay = document.getElementById('etResultOverlay');
+    document.getElementById('etPanelFeedback').classList.remove('active');
+    document.getElementById('etPanelRewards').classList.add('active');
+    // rw1 — title
+    setTimeout(() => overlay.classList.add('rw1'), 50);
+    // rw2 — rewards row
+    setTimeout(() => overlay.classList.add('rw2'), 450);
+    // rw3 — next button
+    setTimeout(() => overlay.classList.add('rw3'), 900);
+  }
+
+  function openResultOverlay() {
+    const overlay = document.getElementById('etResultOverlay');
+    overlay.className = 'et-ro';
+    document.getElementById('etPanelRating').classList.add('active');
+    document.getElementById('etPanelFeedback').classList.remove('active');
+    document.getElementById('etPanelRewards').classList.remove('active');
+    document.getElementById('etFbTotal').textContent = '0';
+    ['etStar1','etStar2','etStar3','etStar4'].forEach(id => document.getElementById(id).classList.remove('gold'));
+    document.getElementById('etStarClip').style.width = '0';
+    // Reset claim state
+    etClaimLocked = false;
+    document.getElementById('etRwClaimBtn').disabled = false;
+    ['etRwCoinBox','etRwGemBox','etRwKeyBox'].forEach(id => {
+      const el = document.getElementById(id);
+      el.style.transition = ''; el.style.opacity = '';
+    });
+    const kp = document.getElementById('etRoKeyPanel');
+    kp.classList.remove('visible'); kp.style.transition = '';
+    document.getElementById('etKpXpFill').style.transition = '';
+    document.getElementById('etKpXpFill').style.width = '65%';
+    document.getElementById('etKpXpText').textContent = '13/20';
+    document.getElementById('etRwCoinVal').textContent = etFormatVal(etCoinAmount);
+    document.getElementById('etRwGemVal').textContent  = etFormatVal(etGemAmount);
+    const recap = document.getElementById('etRecapScreen');
+    recap.classList.remove('open'); recap.style.display = 'none';
+    overlay.classList.add('open');
+
+    // Step 1 — photo + name
+    setTimeout(() => overlay.classList.add('s1'), 50);
+    // Step 2 — gray stars
+    setTimeout(() => overlay.classList.add('s2'), 700);
+    // Step 3 — gold fills star by star, then score
+    const stars = ['etStar1','etStar2','etStar3','etStar4'];
+    stars.forEach((id, i) => {
+      setTimeout(() => document.getElementById(id).classList.add('gold'), 800 + i * 80);
+    });
+    setTimeout(() => {
+      document.getElementById('etStarClip').style.width = '52%';
+    }, 800 + 4 * 140);
+    setTimeout(() => {
+      overlay.classList.add('s3');
+      const el = document.getElementById('etRoScore');
+      const target = 4.52, dur = 600;
+      let t0 = null;
+      requestAnimationFrame(function step(ts) {
+        if (!t0) t0 = ts;
+        const raw = Math.min((ts - t0) / dur, 1);
+        const ease = 1 - Math.pow(1 - raw, 3);
+        el.textContent = (target * ease).toFixed(2);
+        if (raw < 1) requestAnimationFrame(step);
+        else el.textContent = '4.52';
+      });
+    }, 1200 + 5 * 140);
+    // Step 4 — next button
+    setTimeout(() => overlay.classList.add('s4'), 1200 + 5 * 140 + 700);
+  }
+
+  // ── Claim animation ─────────────────────────────────────────────
+  const ET_COIN_SRC = 'figma-assets/76b55f31-52aa-4f98-b86e-4146fc080190.png';
+  const ET_GEM_SRC  = 'figma-assets/4af34520-eeb8-4bde-8af7-79e9b92be0f0.png';
+  const ET_KEY_SRC  = 'figma-assets/345feb3a-1abd-49e4-a0bd-f9cbb78de980.png';
+  let etCoinAmount = 12000, etGemAmount = 300;
+  let etClaimLocked = false;
+
+  function etFormatVal(n) { return n >= 1000 ? Math.round(n/1000)+'K' : String(n); }
+
+  function etBezier(t, p0, p1, p2) {
+    const u = 1 - t;
+    return u*u*p0 + 2*u*t*p1 + t*t*p2;
+  }
+
+  function etSpawnParticle(container, src, sx, sy, ex, ey, delay, size, onDone) {
+    const el = document.createElement('img');
+    el.src = src;
+    el.style.cssText = `position:absolute;width:${size}px;height:${size}px;` +
+      `pointer-events:none;opacity:0;object-fit:contain;border-radius:0;z-index:201;`;
+    container.appendChild(el);
+
+    const FLOAT_DUR  = 600;
+    const FLOAT_RISE = 18 + Math.random() * 10;
+    const startX = sx;
+    const startY = sy - FLOAT_RISE;
+    const cpx = sx + (ex - sx) * 0.3 + (Math.random() - 0.5) * 40;
+    const cpy = Math.min(startY, ey) - 60;
+    const FLY_DUR = 780;
+    let t0 = null;
+
+    setTimeout(() => {
+      requestAnimationFrame(function phase1(ts) {
+        if (!t0) t0 = ts;
+        const raw = Math.min((ts - t0) / FLOAT_DUR, 1);
+        const ease = 1 - Math.pow(1 - raw, 3);
+        const scale = raw < 0.4 ? raw / 0.4 * 1.25 : 1.25 - (raw - 0.4) / 0.6 * 0.25;
+        el.style.opacity   = String(Math.min(raw / 0.25, 1));
+        el.style.left      = (sx - size / 2) + 'px';
+        el.style.top       = (sy - ease * FLOAT_RISE - size / 2) + 'px';
+        el.style.transform = `scale(${scale})`;
+        if (raw < 1) {
+          requestAnimationFrame(phase1);
+        } else {
+          t0 = null;
+          requestAnimationFrame(phase2);
+        }
+      });
+    }, delay);
+
+    function phase2(ts) {
+      if (!t0) t0 = ts;
+      const raw = Math.min((ts - t0) / FLY_DUR, 1);
+      const t   = 1 - Math.pow(1 - raw, 3);
+      const x   = (1-t)*(1-t)*startX + 2*(1-t)*t*cpx + t*t*ex;
+      const y   = (1-t)*(1-t)*startY + 2*(1-t)*t*cpy + t*t*ey;
+      el.style.left      = (x - size / 2) + 'px';
+      el.style.top       = (y - size / 2) + 'px';
+      el.style.opacity   = raw < 0.7 ? '1' : String(1 - (raw - 0.7) / 0.3);
+      el.style.transform = `scale(${1 - raw * 0.4})`;
+      if (raw < 1) { requestAnimationFrame(phase2); }
+      else { el.remove(); onDone(); }
+    }
+  }
+
+  function etAnimateCount(el, from, to, dur) {
+    const t0 = performance.now();
+    requestAnimationFrame(function step(ts) {
+      const t = Math.min((ts-t0)/dur, 1);
+      const ease = 1 - Math.pow(1-t, 3);
+      el.textContent = etFormatVal(Math.round(from + (to-from)*ease));
+      if (t < 1) requestAnimationFrame(step);
+    });
+  }
+
+  function claimRewards(btn) {
+    if (etClaimLocked) return;
+    etClaimLocked = true;
+    btn.disabled = true;
+
+    const overlay = document.getElementById('etResultOverlay');
+    overlay.classList.add('claimed');
+
+    // Grab source rects immediately (claim bar is position:absolute, won't shift layout)
+    const oRect    = overlay.getBoundingClientRect();
+    const rel = r => ({ x: r.left-oRect.left+r.width/2, y: r.top-oRect.top+r.height/2 });
+    const cStart = rel(document.getElementById('etRwCoinBox').getBoundingClientRect());
+    const gStart = rel(document.getElementById('etRwGemBox').getBoundingClientRect());
+
+    // Wait for claim bar to slide fully into position, then get target rects
+    setTimeout(() => {
+      const cEnd = rel(document.getElementById('etRwCoinTarget').getBoundingClientRect());
+      const gEnd = rel(document.getElementById('etRwGemTarget').getBoundingClientRect());
+
+      const COIN_COUNT = 6, GEM_COUNT = 4;
+      let done = 0;
+
+      function onParticleDone() {
+        if (++done < COIN_COUNT + GEM_COUNT) return;
+        // All landed — tick up values
+        etAnimateCount(document.getElementById('etRwCoinVal'), etCoinAmount, etCoinAmount+600, 600);
+        etAnimateCount(document.getElementById('etRwGemVal'),  etGemAmount,  etGemAmount+20,  600);
+        etCoinAmount += 600; etGemAmount += 20;
+        // Dim coin + gem boxes
+        ['etRwCoinBox','etRwGemBox'].forEach(id => {
+          const el = document.getElementById(id);
+          el.style.transition = 'opacity 0.3s'; el.style.opacity = '0.25';
+        });
+        // Slide in key panel, then fly key
+        setTimeout(() => {
+          document.getElementById('etRoKeyPanel').classList.add('visible');
+          setTimeout(etFlyKey, 500);
+        }, 700);
+      }
+
+      for (let i = 0; i < COIN_COUNT; i++) {
+        const ox = (Math.random()-0.5)*24, oy = (Math.random()-0.5)*24;
+        etSpawnParticle(overlay, ET_COIN_SRC, cStart.x+ox, cStart.y+oy, cEnd.x, cEnd.y, i*80, 26, onParticleDone);
+      }
+      for (let i = 0; i < GEM_COUNT; i++) {
+        const ox = (Math.random()-0.5)*20, oy = (Math.random()-0.5)*20;
+        etSpawnParticle(overlay, ET_GEM_SRC, gStart.x+ox, gStart.y+oy, gEnd.x, gEnd.y, i*100+40, 24, onParticleDone);
+      }
+    }, 500);
+  }
+
+  function etFlyKey() {
+    const overlay = document.getElementById('etResultOverlay');
+    const oRect = overlay.getBoundingClientRect();
+    const rel = r => ({ x: r.left-oRect.left+r.width/2, y: r.top-oRect.top+r.height/2 });
+    const kStart = rel(document.getElementById('etRwKeyBox').getBoundingClientRect());
+    const kEnd   = rel(document.getElementById('etKpXpRow').getBoundingClientRect());
+    const keyBox = document.getElementById('etRwKeyBox');
+    keyBox.style.transition = 'opacity 0.3s'; keyBox.style.opacity = '0.25';
+    etSpawnParticle(overlay, ET_KEY_SRC, kStart.x, kStart.y, kEnd.x, kEnd.y, 0, 34, etAnimateXP);
+  }
+
+  function etAnimateXP() {
+    const fill  = document.getElementById('etKpXpFill');
+    const label = document.getElementById('etKpXpText');
+    fill.style.transition = 'width 0.45s ease-out';
+    fill.style.width = '70%';
+    label.textContent = '14/40';
+    setTimeout(() => {
+      const kp = document.getElementById('etRoKeyPanel');
+      kp.style.transition = 'transform 0.4s ease-in';
+      kp.classList.remove('visible');
+      setTimeout(openRecap, 420);
+    }, 650);
+  }
+
+  function openRecap() {
+    document.getElementById('etRecapCoinVal').textContent = etFormatVal(etCoinAmount);
+    document.getElementById('etRecapGemVal').textContent  = etFormatVal(etGemAmount);
+    const recap = document.getElementById('etRecapScreen');
+    recap.style.display = 'flex';
+    requestAnimationFrame(() => requestAnimationFrame(() => recap.classList.add('open')));
+  }
+
+  function closeRecap() {
+    const recap = document.getElementById('etRecapScreen');
+    recap.classList.remove('open');
+    setTimeout(() => {
+      recap.style.display = 'none';
+      document.getElementById('etResultOverlay').classList.remove('open');
+    }, 400);
+  }
+  // ────────────────────────────────────────────────────────────────
+
+  function spawnHearts(anchor, container) {
+    const aRect = anchor.getBoundingClientRect();
+    const cRect = container.getBoundingClientRect();
+    for (let i = 0; i < 12; i++) {
+      const el = document.createElement('span');
+      el.className = 'et-heart-particle';
+      el.textContent = '♥';
+      el.style.fontSize = (32 + Math.random() * 26) + 'px';
+      el.style.left = (aRect.left - cRect.left + Math.random() * aRect.width) + 'px';
+      el.style.top  = (aRect.top  - cRect.top  - Math.random() * 24) + 'px';
+      el.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      el.style.animationDelay = (Math.random() * 0.3) + 's';
+      container.appendChild(el);
+      el.addEventListener('animationend', () => el.remove());
+    }
+  }
+</script>
+</body>
+</html>

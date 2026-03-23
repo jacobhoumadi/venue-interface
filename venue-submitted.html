@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Submitted | Venue </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+    .vs-phone { background: #ffe4d6; }
+
+    /* ── Room preview square ── */
+    .vs-room {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 15px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .vs-room img {
+      position: absolute;
+      inset: -27% -1% -14% 0;
+      width: 102%;
+      height: 140%;
+      object-fit: cover;
+    }
+
+    /* ── Content below room ── */
+    .vs-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 16px 24px;
+    }
+    .vs-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--clr-coral);
+      text-align: center;
+    }
+    .vs-check {
+      width: 65px; height: 65px;
+    }
+    .vs-check img { width: 100%; height: 100%; object-fit: contain; }
+    .vs-countdown-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .vs-countdown-label {
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--clr-darkest);
+      white-space: nowrap;
+    }
+    .vs-countdown-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--clr-cream-light);
+      border-radius: 50px;
+      padding: 6px 12px;
+    }
+    .vs-countdown-pill img { width: 19px; height: 20px; object-fit: contain; }
+    .vs-countdown-pill span {
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--clr-brown-muted);
+    }
+
+    /* ── Bottom buttons ── */
+    .vs-buttons {
+      display: flex;
+      gap: 12px;
+      padding: 0 18px 20px;
+      flex-shrink: 0;
+    }
+    .vs-btn {
+      flex: 1;
+      height: 48px;
+      border-radius: 32px;
+      border: none;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--clr-white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .vs-btn-share {
+      background: var(--grad-teal-btn);
+      box-shadow: var(--shadow-btn-teal);
+      box-shadow: var(--shadow-btn-teal), var(--inset-teal);
+    }
+    .vs-btn-share img { width: 20px; height: 16px; object-fit: contain; }
+    .vs-btn-next {
+      background: var(--grad-gold-btn);
+      box-shadow: var(--shadow-btn-gold), var(--inset-gold);
+    }
+
+    /* layout scaffold */
+    .vs-layout {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone vs-phone">
+    <div class="vs-layout">
+
+      <!-- ── Status Bar ── -->
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <a href="index.html" class="status-scenario-link">change scenario</a>
+        <div class="status-icons">
+          <img src="figma-assets/87c49b72-df49-4282-baff-67cbeb0e4e0b.svg" alt="signal">
+          <img src="figma-assets/07bb639a-471d-4c18-969c-4015aa95ce14.svg" alt="wifi">
+          <div class="battery">
+            <div class="battery-body"></div>
+            <div class="battery-cap"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Currency Bar ── -->
+      <div class="currency-bar">
+        <div class="currency-sides">
+          <div class="side-btn">
+            <a href="venue-event.html" aria-label="back">
+              <img src="figma-assets/02fc2c77-50bf-487a-badc-640bf6189fad.svg" alt="back">
+            </a>
+          </div>
+          <div class="side-btn settings-btn">
+            <img src="figma-assets/0b9999ee-49a5-4ba5-80cf-f3176d9c2360.svg" alt="settings" style="width:20px;height:20px;border-radius:0;">
+          </div>
+        </div>
+        <div class="currency-pill">
+          <div class="c-item">
+            <div class="brush-icon">
+              <img src="figma-assets/6310cae2-80bb-4162-b5c8-d7dc59fe2044.svg" alt="">
+              <img src="figma-assets/db097a71-e2ed-4829-a0d9-0b8d651c7bdb.svg" alt="">
+              <img src="figma-assets/87a9e86c-6be8-406c-bc17-2699f65e5d84.svg" alt="">
+              <img src="figma-assets/44cb6bc2-83da-4919-a27d-2982065d8b4f.svg" alt="">
+            </div>
+            <span class="c-val">800</span>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/e0aaf1b6-ff71-4a5f-a871-1fdb100387bf.png" alt="coin">
+            <span class="c-val">12K</span>
+            <div class="c-add"><img src="figma-assets/853107a5-8734-4512-b09a-2d3aac65d487.svg" alt="+"></div>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/9ee63fda-ac75-4918-b188-5f6e1e28b1a8.png" alt="gem">
+            <span class="c-val">300</span>
+            <div class="c-add"><img src="figma-assets/853107a5-8734-4512-b09a-2d3aac65d487.svg" alt="+"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Room Preview ── -->
+      <div class="vs-room">
+        <img src="figma-assets/c60ae291-a293-4735-9a45-a9e779b884f5.jpg" alt="">
+      </div>
+
+      <!-- ── Content ── -->
+      <div class="vs-content">
+        <div class="vs-title">Design Sent To Voting!</div>
+        <div class="vs-check">
+          <img src="figma-assets/0e60163c-24a8-4227-ba5a-d8dc0cb0f083.svg" alt="✓">
+        </div>
+        <div class="vs-countdown-row">
+          <span class="vs-countdown-label">Result ready in:</span>
+          <div class="vs-countdown-pill">
+            <img src="figma-assets/00144753-043c-47cb-a9d0-5be988c166e5.svg" alt="">
+            <span>1h</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Buttons ── -->
+      <div class="vs-buttons">
+        <button class="vs-btn vs-btn-share">
+          <img src="figma-assets/fb08a3bc-6575-459b-a4a4-c6c99e018617.svg" alt="">
+          Share
+        </button>
+        <button class="vs-btn vs-btn-next" onclick="window.location.href='venue-rewards.html'">
+          Next
+        </button>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

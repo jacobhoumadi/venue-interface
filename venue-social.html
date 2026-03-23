@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social | Venue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+
+    /* ── Page background ── */
+    .social-page-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(179deg, #f5d4ca 1.7%, rgba(245,212,202,0) 5.7%),
+        #ffe4d6;
+    }
+
+    /* ── Weekly goal banner ── */
+    .social-goal-banner {
+      position: absolute;
+      left: 13px;
+      right: 13px;
+      top: 88px;
+      height: 54px;
+      border-radius: 100px;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .social-goal-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 100px;
+      background: linear-gradient(to bottom, #ffcb54 50%, #ffe7af);
+      box-shadow: inset 0 2px 0 rgba(0,0,0,0.25);
+      overflow: hidden;
+    }
+    .social-goal-starburst {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform:translate(-50%, -30%) rotate(90deg);
+            width: 400px;
+    height: 400px;
+    mask-image: radial-gradient(circle, black 40%, transparent 72%);
+    }
+    /* reuse spin keyframe from venue.css */
+    .social-goal-countdown {
+      position: absolute;
+      top: 0;
+      left: -2px;
+      /* transform: translateX(-50%); */
+      background: white;
+      border-radius: 0 0 16px 0px;
+      display: flex;
+      align-items: center;
+      gap: 4.5px;
+      padding: 0px 21px 1px;
+      z-index: 3;
+    }
+    .social-goal-cd-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffc236;
+      flex-shrink: 0;
+    }
+    .social-goal-cd-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+          font-size: 9px;
+      color: #654d4e;
+    }
+    .social-goal-title {
+      position: absolute;
+      top: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: #603a33;
+      z-index: 2;
+    }
+    .social-goal-prog-wrap {
+        position: absolute;
+        bottom: 8px;
+        left: 16%;
+        right: 26px;
+        width: 258px;
+        height: 18px;
+        z-index: 2;
+    }
+    .social-goal-prog-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 23px;
+      background: #7c6869;
+    }
+    .social-goal-prog-fill {
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 50%;
+      border-radius: 23px;
+      background: linear-gradient(to bottom, #ffc236, #f59e4d);
+    }
+    .social-goal-prog-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+          font-size: 13px;
+      color: #fbf8f5;
+      text-shadow: 0 0.5px 0.1px rgba(0,0,0,0.25);
+      z-index: 1;
+    }
+    .social-goal-xp {
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);   
+      width: 32px;
+    height: 32px;
+      object-fit: contain;
+      z-index: 2;
+    }
+
+    /* ── Scrollable social feed ── */
+    .social-scroll {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 143px;
+      bottom: 113px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      padding: 6px 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .social-scroll::-webkit-scrollbar { display: none; }
+
+    /* ── Post card base ── */
+    .social-post {
+      background: white;
+      border-radius: 38px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: linear-gradient(to bottom, white, rgba(255,255,255,0.9));
+    }
+
+    /* Post header (avatar + name + time) */
+    .sph {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px 0;
+    }
+    .sph-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sph-avatar {
+      width: 41px;
+      height: 41px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #f0ece8;
+      flex-shrink: 0;
+    }
+
+    .sph-name-time{
+          display: flex;
+    flex-direction: column;
+    }
+    .sph-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .sph-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: #000;
+    }
+    .sph-time {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 10px;
+      color: #000;
+    }
+
+    /* Post body text line */
+    .spb {
+      padding: 5px 0px 8px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      color: #000;
+      display: flex;
+      gap: 4px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .spb-event {
+      font-weight: 700;
+      font-size: 12px;
+      color: #ef9180;
+    }
+
+    /* ── Post type: spinner win ── */
+    .sp-win {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 18px 0 18px;
+      gap: 8px;
+    }
+    .sp-win-left {
+      flex: 1;
+    }
+    .sp-win-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sp-win-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      color: #000;
+    }
+    .sp-win-reward {
+      width: 56px;
+      height: 56px;
+      border-radius: 20px;
+      border: 1.4px solid #f6eee6;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .sp-win-reward img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .sp-win-reward.star img{
+      width: 26px;
+      height: 26px;
+      margin-bottom: 6px;
+    }
+    .sp-win-reward-val {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12.7px;
+      color: #654d4e;
+      line-height: 1;
+    }
+
+    /* ── Post type: card image ── */
+    .sp-card-img {
+      position: relative;
+      height: 342px;
+      overflow: hidden;
+      border-radius: 30px;
+    }
+    .sp-card-img > img.sp-card-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      padding: 0 4px;      
+      border-radius: 30px;
+
+    }
+    .sp-card-title {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 60px 16px 13px;
+      background: linear-gradient(to top, #f5d4ca 0%, rgba(246,238,230,0) 100%);
+    }
+    .sp-card-title span {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 15.25px;
+      color: #654d4e;
+    }
+
+    /* Card nav arrows */
+    .sp-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 37px;
+      padding: 5px 0 0 0;
+      background: white;
+    }
+    .sp-arrow.left  { left: 0; border-radius:0 30px 30px 0 ;padding-left: 4px;}
+    .sp-arrow.right { right: 0; border-radius:30px 0  0 30px;padding-left: 7px;}
+    .sp-arrow img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* Stars badge */
+    .sp-stars {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: white;
+      border-radius: 30px;
+      padding: 6px 9px 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .sp-stars img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+    .sp-stars span {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: #644229;
+    }
+
+    /* ── Reaction bar ── */
+    .sp-react {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 26px 12px;
+      background: rgba(255,255,255,0.95);
+    }
+    .sp-react-heart {
+      width: 29px;
+      height: 27px;
+      background: #f6eee6;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sp-react-heart>i{
+      display: block;
+      width: 16px;
+      height: 16px;
+      background-color: var(--clr-brown-dark);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' width='100%25' height='100%25' overflow='visible' viewBox='0 0 36 34' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M17.9991 34C-17.1168 13.7834 8.28011 -11.3511 17.9991 5.57646C27.7196 -11.3511 53.1182 13.7834 17.9991 34Z' fill='%23000000'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' width='100%25' height='100%25' overflow='visible' viewBox='0 0 36 34' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M17.9991 34C-17.1168 13.7834 8.28011 -11.3511 17.9991 5.57646C27.7196 -11.3511 53.1182 13.7834 17.9991 34Z' fill='%23000000'/%3E%3C/svg%3E") no-repeat center / contain;
+    }
+    .sp-react-follow {
+      width: 27px;
+      height: 27px;
+      background: #f6eee6;
+      border-radius: 79px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+          color: var(--clr-brown-dark);
+          font-weight: 900;
+    }
+    .sp-react-follow img {
+      width: 21px;
+      height: 17px;
+      object-fit: contain;
+    }
+
+    /* ── Bottom gradient fade ── */
+    .social-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 48px;
+      height: 143px;
+      background: linear-gradient(to bottom, rgba(255,225,209,0), #ffe1d1 45%);
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* ── Tab filter bar (My Studio / All) ── */
+    .social-tab-bar {
+      position: absolute;
+      left: 15px;
+      right: 15px;
+      bottom: 72px;
+      height: 52px;
+      background: white;
+      border-radius: 800px;
+      display: flex;
+      align-items: stretch;
+      padding: 5px;
+      z-index: 10;
+      box-shadow: 0 4px 24px rgba(239,167,154,0.18);
+    }
+    .social-tab-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 46px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .social-tab-btn.active {
+      background: #efa79a;
+      font-weight: 500;
+      color: white;
+    }
+    .social-tab-btn.inactive {
+      font-weight: 600;
+      color: #a3898c;
+    }
+
+    /* ── Feedback tags row (design posts) ── */
+    .sp-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 0 18px 10px;
+    }
+    .sp-tag {
+      border: 1.5px solid #ef9180;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      color: #ef9180;
+      white-space: nowrap;
+    }
+
+    /* ── Comment icon in reaction bar ── */
+    .sp-react-comment {
+      width: 29px;
+      height: 27px;
+      background: #f6eee6;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sp-react-comment img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    /* ── Clickable card image ── */
+    .sp-card-img { cursor: pointer; }
+
+   
+    .social-modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ── Modal popup card ── */
+    .social-modal-card {
+      position: relative;
+      width: calc(100% - 44px);
+      background: white;
+      border-radius: 40px;
+      box-shadow: 0 6px 0 #e7d9ce, 0 0 30px rgba(101,77,78,0.3);
+      overflow: hidden;
+      max-height: calc(100% - 32px);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(18px);
+      transition: transform 0.22s;
+    }
+    .social-modal-overlay.open .social-modal-card {
+      transform: translateY(0);
+    }
+
+    /* Modal image section */
+    .social-modal-img {
+      position: relative;
+      height: 200px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 40px 40px 0 0;
+    }
+    .social-modal-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .social-modal-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+    }
+    .social-modal-close svg {
+     background: white;
+    border-radius: 30px;
+    padding: 8px;
+    }
+
+    /* Modal content section */
+    .social-modal-content {
+      padding: 20px 26px 26px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, white 12%);
+    }
+    .social-modal-content::-webkit-scrollbar { display: none; }
+
+    /* Author row */
+    .smc-author {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .smc-author-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #a3898c;
+    }
+    .smc-location {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .smc-location img { width: 10px; height: 14px; object-fit: contain; }
+    .smc-location span {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      color: #a3898c;
+    }
+
+    /* Event title */
+    .smc-event {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #ef9180;
+      text-align: center;
+      margin: 6px 0;
+      line-height: 1.2;
+    }
+
+    /* Star rating */
+    .smc-rating {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .smc-rating img { width: 24px; height: 24px; }
+    .smc-rating span {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: #654d4e;
+    }
+
+    /* Feedback result rows */
+    
+    .smc-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f7f1ea;
+      border-radius: 20.5px;
+      padding: 0 2px 0 8px;
+      height: 30px;
+    }
+    .smc-tag-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ac6f36;
+      flex: 1;
+    }
+    .smc-tag-count {
+      background: #f59e4d;
+      border-radius: 12.5px;
+      min-width: 25px;
+      height: 23.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: white;
+      padding: 0 6px;
+    }
+
+    /* Give feedback / Send feedback button */
+    .smc-btn {
+      width: 100%;
+      height: 45px;
+      border-radius: 31.5px;
+      border: none;
+      background: linear-gradient(172deg, #ffc226 20%, #f59e4d 99%);
+      box-shadow: 0 3px 4px rgba(242,160,59,0.3), 0 3px 4px rgba(101,77,78,0.1), inset 0 -2px 0 rgba(225,127,54,0.3);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: white;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ── Feedback selection modal ── */
+    .smc-radio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    .smc-radio-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #f7f1ea;
+      border-radius: 20.5px;
+      padding: 0 8px;
+      height: 30px;
+      cursor: pointer;
+    }
+    .smc-radio-row .smc-radio-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #623f1f;
+      background: white;
+      flex-shrink: 0;
+      position: relative;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .smc-radio-row.selected .smc-radio-dot {
+      background: #623f1f;
+      border-color: #623f1f;
+    }
+    .smc-radio-row.selected .smc-radio-dot::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: white;
+    }
+    .smc-radio-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ac6f36;
+    }
+
+    /* ── All tab feed wrap ── */
+    .social-all-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 88px;
+      bottom: 113px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      padding: 10px 15px 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .social-all-wrap::-webkit-scrollbar { display: none; }
+
+    /* Daily Top Designs banner */
+    .sa-dtd-banner {
+      background: white;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      flex-shrink: 0;
+    }
+    .sa-dtd-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--clr-coral-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(245,158,77,0.4);
+    }
+    .sa-dtd-text { flex: 1; }
+    .sa-dtd-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #654d4e;
+      line-height: 1.2;
+    }
+    .sa-dtd-sub {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 10px;
+      color: #a3898c;
+      margin-top: 1px;
+    }
+    .sa-dtd-red-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e8404a;
+      flex-shrink: 0;
+    }
+    .sa-dtd-q {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid #d8cfc9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: #a3898c;
+      flex-shrink: 0;
+    }
+
+    /* All tab featured card */
+    .sa-card {
+      background: white;
+      border-radius: 30px;
+      flex-shrink: 0;
+      padding: 14px 14px 0;
+    }
+    .sa-card-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 10px;
+      color: #ef9180;
+      margin-bottom: 2px;
+      letter-spacing: 0.01em;
+    }
+    .sa-card-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      color: #654d4e;
+      margin-bottom: 10px;
+    }
+    .sa-card-img-wrap {
+      position: relative;
+      height: 230px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .sa-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .sa-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      backdrop-filter: blur(2px);
+    }
+    .sa-arrow-btn.left  { left: 8px; }
+    .sa-arrow-btn.right { right: 8px; }
+    .sa-arrow-btn svg { display: block; }
+    .sa-card-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 2px 12px;
+    }
+    .sa-card-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sa-card-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .sa-card-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .sa-card-name-wrap { display: flex; flex-direction: column; line-height: 1.2; }
+    .sa-card-you {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 9px;
+      color: #ef9180;
+    }
+    .sa-card-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: #654d4e;
+    }
+    .sa-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sa-card-share, .sa-card-like {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sa-card-like span {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: #a3898c;
+    }
+    .sa-card-like.liked span { color: #ef9180; }
+    .sa-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding-bottom: 14px;
+    }
+    .sa-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d8cfc9;
+      transition: all 0.2s;
+    }
+    .sa-dot.active {
+      background: #ef9180;
+      width: 14px;
+      border-radius: 5px;
+    }
+
+    /* ── Skeleton loader ── */
+    @keyframes shimmer {
+      0%   { background-position: -300px 0; }
+      100% { background-position: 300px 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #ede8e4 25%, #f7f3f0 50%, #ede8e4 75%);
+      background-size: 600px 100%;
+      animation: shimmer 1.4s infinite linear;
+      border-radius: 8px;
+    }
+    .sp-skel { padding: 14px 18px 14px; display:flex; flex-direction:column; gap:10px; }
+    .sp-skel-header { display:flex; align-items:center; gap:10px; }
+    .sp-skel-avatar { width:41px; height:41px; border-radius:50%; flex-shrink:0; }
+    .sp-skel-lines { flex:1; display:flex; flex-direction:column; gap:6px; }
+    .sp-skel-line { height:10px; border-radius:5px; }
+    .sp-skel-img { height:220px; border-radius:30px; }
+    .sp-skel-react { display:flex; justify-content:space-between; padding:2px 8px 0; }
+    .sp-skel-dot { width:27px; height:27px; border-radius:50%; }
+
+  </style>
+</head>
+<body>
+  <div class="phone">
+
+    <!-- Background -->
+    <div class="social-page-bg"></div>
+
+    <!-- ── Status Bar ── -->
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <a href="index.html" class="status-scenario-link">change scenario</a>
+      <div class="status-icons">
+        <img src="figma-assets/9e104698-167a-4f64-9475-2a0720f285b7.svg" alt="signal">
+        <img src="figma-assets/a6e144bf-caeb-4e71-8df3-ff52ba1c5e56.svg" alt="wifi">
+        <div class="battery">
+          <div class="battery-body"></div>
+          <div class="battery-cap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Currency Bar ── -->
+    <div class="currency-bar">
+      <div class="currency-sides">
+        <div style="display:flex;align-items:center;gap:2px;">
+          <div class="side-btn">
+            <a href="venue-landing.html" aria-label="back">
+              <img src="figma-assets/02b9d01a-a736-4d41-bf5b-77b438dfeb4b.svg" alt="back">
+            </a>
+          </div>
+          <div class="side-btn" style="border-radius:50%;overflow:hidden;">
+            <img src="figma-assets/cbaa452a-1efe-42dc-867f-490ebbf858e4.png" alt="streak" style="width:37px;height:37px;object-fit:cover;border-radius:50%;">
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:2px;">
+          <div class="side-btn">
+            <img src="figma-assets/9a50b230-b2bd-4eda-81cf-bad5504c3ea3.svg" alt="inbox" style="width:65px;height:59px;object-fit:contain;border-radius:0;">
+          </div>
+          <div class="side-btn settings-btn">
+            <img src="figma-assets/26ca4507-03dc-4f1c-945f-6c9e985e5dd3.svg" alt="settings" style="width:25px;height:24px;border-radius:28px;">
+          </div>
+        </div>
+      </div>
+      <div class="currency-pill">
+        <div class="c-item">
+          <div class="brush-icon"><img src="figma-assets/brush.png" alt=""></div>
+          <span class="c-val">200K</span>
+        </div>
+        <div class="c-divider"></div>
+        <div class="c-item">
+          <img class="c-icon" src="figma-assets/e842df92-1cd4-4d76-87ab-3c82c467b265.png" alt="coin">
+          <span class="c-val">150K</span>
+          <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+        </div>
+        <div class="c-divider"></div>
+        <div class="c-item">
+          <img class="c-icon" src="figma-assets/007d3ac0-a64e-4ade-bc38-d857f2c0c8db.png" alt="gem">
+          <span class="c-val">150K</span>
+          <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Weekly Goal Banner ── -->
+    <div class="social-goal-banner">
+      <a href="studio-home-active.html">
+      <div class="social-goal-inner">
+        <img class="social-goal-starburst" src="figma-assets/bf6a5f20-675c-4d9c-ad31-32a1c3b8ef58.svg" alt="">
+        <div class="social-goal-countdown">
+          <div class="et-timer-bar">
+              <img src="figma-assets/42d5d4c2-0cc7-4906-9437-ca0799a1204b.svg" alt="clock">
+            </div>
+          <span class="social-goal-cd-text">04d</span>
+        </div>
+        <div class="social-goal-title">Studio weekly goal</div>
+        <div class="social-goal-prog-wrap">
+          <div class="social-goal-prog-track"></div>
+          <div class="social-goal-prog-fill"></div>
+          <img class="social-goal-xp" src="figma-assets/social-xp.png" alt="xp">
+          <div class="social-goal-prog-text">5/10</div>
+        </div>
+      </div>
+      </a>
+    </div>
+
+    <!-- ── Social Feed ── -->
+    <div class="social-scroll">
+
+      <!-- Post 1: Spinner win -->
+      <div class="social-post" style="padding-bottom:0;">
+        <div class="sp-win">
+          <div class="sp-win-left">
+            <div class="sp-win-user">
+              <div class="sph-avatar" onclick="openProfileOverlay(this)" style="cursor:pointer;"><img src="avatar-14.jpg" alt="avatar"></div>
+              <div class="sph-name-time" onclick="openProfileOverlay(this)" style="cursor:pointer;">
+                <span class="sph-name">Maeva_S</span>
+                <span class="sph-time">moment ago</span>
+              </div>
+            </div>
+            <span class="sp-win-text">Won 2500 coins from spinner</span>
+          </div>
+          <div class="sp-win-reward">
+            <img src="figma-assets/social-coin-reward.png" alt="coin">
+            <span class="sp-win-reward-val">2500</span>
+          </div>
+        </div>
+        <div class="sp-react">
+          <div class="sp-react-heart"><i></i></div>
+          <div class="sp-react-follow">+</div>
+        </div>
+      </div>
+
+      <!-- Post 2: Beth — Artful Lounging -->
+      <div class="social-post" data-location="UK" style="padding-bottom:0;">
+        <div class="sp-win">
+          <div class="sp-win-left">
+            <div class="sp-win-user">
+              <a href="beth-profile.html" style="display:contents;text-decoration:none;color:inherit;">
+              <div class="sph-avatar" style="cursor:pointer;"><img src="avatar-beth.jpg" alt="Beth"></div>
+              <div class="sph-name-time" style="cursor:pointer;">
+                <span class="sph-name">Its_Beth 🐬</span>
+                <span class="sph-time">moment ago</span>
+              </div>
+              </a>
+            </div>
+            <div class="spb">
+              <span>Shared her design on</span>
+              <span class="spb-event">Artful Lounging</span>
+            </div>
+          </div>
+          <div class="sp-win-reward star">
+            <img src="figma-assets/social-star.svg" alt="star">
+            <span class="sp-win-reward-val">4.9</span>
+          </div>
+        </div>
+        <div class="sp-tags">
+          <span class="sp-tag">Well-composed</span>
+          <span class="sp-tag">Lighting</span>
+          <span class="sp-tag">Storytelling</span>
+        </div>
+        <div class="sp-card-img" onclick="openExpand(this)">
+          <img class="sp-card-photo" src="figma-assets/social-card-artful.jpg" alt="Artful Lounging">
+          <div class="sp-card-title"><span>Artful Lounging</span></div>
+        </div>
+        <div class="sp-react">
+          <div class="sp-react-heart"><i></i></div>
+          <div class="sp-react-comment" onclick="openFeedback(this)">
+            <img src="figma-assets/social-comment.svg" alt="comment">
+          </div>
+          <div class="sp-react-follow">+</div>
+        </div>
+      </div>
+
+      <!-- Post 3: Casa Bloom — interior event -->
+      <div class="social-post" data-location="France" style="padding-bottom:0;">
+        <div class="sp-win">
+          <div class="sp-win-left">
+            <div class="sp-win-user">
+              <div class="sph-avatar" onclick="openProfileOverlay(this)" style="cursor:pointer;"><img src="figma-assets/2bc6178d-bdcc-43dd-bee3-7b49e034aedf.jpg" alt="avatar"></div>
+              <div class="sph-name-time" onclick="openProfileOverlay(this)" style="cursor:pointer;">
+                <span class="sph-name">I_love 🥐</span>
+                <span class="sph-time">2 min ago</span>
+              </div>
+            </div>
+            <div class="spb">
+              <span>Shared her design on</span>
+              <span class="spb-event">Urban Retreat</span>
+            </div>
+          </div>
+          <div class="sp-win-reward star">
+            <img src="figma-assets/social-star.svg" alt="star">
+            <span class="sp-win-reward-val">4.7</span>
+          </div>
+        </div>
+        <div class="sp-tags">
+          <span class="sp-tag">Storytelling</span>
+          <span class="sp-tag">Lighting</span>
+        </div>
+        <div class="sp-card-img" onclick="openExpand(this)">
+          <img class="sp-card-photo" src="figma-assets/social-card-event.jpg" alt="Urban Retreat">
+          <div class="sp-card-title"><span>Urban Retreat</span></div>
+        </div>
+        <div class="sp-react">
+          <div class="sp-react-heart"><i></i></div>
+          <div class="sp-react-comment" onclick="openFeedback(this)">
+            <img src="figma-assets/social-comment.svg" alt="comment">
+          </div>
+          <div class="sp-react-follow">+</div>
+        </div>
+      </div>
+
+      <!-- Post 4: Spinner win -->
+      <div class="social-post" style="padding-bottom:0;">
+        <div class="sp-win">
+          <div class="sp-win-left">
+            <div class="sp-win-user">
+              <div class="sph-avatar" onclick="openProfileOverlay(this)" style="cursor:pointer;"><img src="avatar-7.jpg" alt="avatar"></div>
+              <div class="sph-name-time" onclick="openProfileOverlay(this)" style="cursor:pointer;">
+                <span class="sph-name">Cameron</span>
+                <span class="sph-time">5 min ago</span>
+              </div>
+            </div>
+            <span class="sp-win-text">Won an item from spinner</span>
+          </div>
+          <div class="sp-win-reward">
+            <img src="figma-assets/e010ee19-6ada-4ac5-9c5a-713695e2acd4.png" alt="cat">
+            <span class="sp-win-reward-val">1</span>
+          </div>
+        </div>
+        <div class="sp-react">
+          <div class="sp-react-heart"><i></i></div>
+          <div class="sp-react-follow">+</div>
+        </div>
+      </div>
+
+      <!-- Post 5: Sunshine  -->
+      <div class="social-post" data-location="Mauritius" style="padding-bottom:0;">
+        <div class="sp-win">
+          <div class="sp-win-left">
+            <div class="sp-win-user">
+              <div class="sph-avatar" onclick="openProfileOverlay(this)" style="cursor:pointer;"><img src="figma-assets/f0df92dd-2aed-4d18-8ce7-f9c2e8ebf85c.jpg" alt="Beth"></div>
+              <div class="sph-name-time" onclick="openProfileOverlay(this)" style="cursor:pointer;">
+                <span class="sph-name">Sunshine</span>
+                <span class="sph-time">8 min ago</span>
+              </div>
+            </div>
+            <div class="spb">
+              <span>Shared her design on</span>
+              <span class="spb-event">Wabi-Sabi</span>
+            </div>
+          </div>
+          <div class="sp-win-reward star">
+            <img src="figma-assets/social-star.svg" alt="star">
+            <span class="sp-win-reward-val">4.8</span>
+          </div>
+        </div>
+        <div class="sp-tags">
+          <span class="sp-tag">Well-composed</span>
+          <span class="sp-tag">Storytelling</span>
+        </div>
+        <div class="sp-card-img" onclick="openExpand(this)">
+          <img class="sp-card-photo" src="figma-assets/8e0cfb57-c9ed-499d-adc8-8363a8f6f4d3.png" alt="Wabi-Sabi">
+          <div class="sp-card-title"><span>Wabi-Sabi</span></div>
+        </div>
+        <div class="sp-react">
+          <div class="sp-react-heart"><i></i></div>
+          <div class="sp-react-comment" onclick="openFeedback(this)">
+            <img src="figma-assets/social-comment.svg" alt="comment">
+          </div>
+          <div class="sp-react-follow">+</div>
+        </div>
+      </div>
+
+      <!-- Post 6: Skeleton loader -->
+      <div class="social-post">
+        <div class="sp-skel">
+          <div class="sp-skel-header">
+            <div class="sp-skel-avatar skeleton"></div>
+            <div class="sp-skel-lines">
+              <div class="sp-skel-line skeleton" style="width:55%;"></div>
+              <div class="sp-skel-line skeleton" style="width:35%;"></div>
+            </div>
+          </div>
+          <div class="sp-skel-line skeleton" style="width:75%;"></div>
+          <div class="sp-skel-img skeleton"></div>
+          <div class="sp-skel-react">
+            <div class="sp-skel-dot skeleton"></div>
+            <div class="sp-skel-dot skeleton"></div>
+            <div class="sp-skel-dot skeleton"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── All Tab Feed ── -->
+    <div class="social-all-wrap">
+
+      <!-- Daily Top Designs banner -->
+      <div class="sa-dtd-banner">
+        <div class="sa-dtd-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 2.5L13.27 8.63L19.8 8.63L14.27 12.62L16.54 18.75L11 14.87L5.46 18.75L7.73 12.62L2.2 8.63L8.73 8.63L11 2.5Z" fill="white"/>
+          </svg>
+        </div>
+        <div class="sa-dtd-text">
+          <div class="sa-dtd-title">Daily Top Designs</div>
+          <div class="sa-dtd-sub">
+            <span>Refreshes in</span>
+            <div class="et-timer-bar">
+              <img src="figma-assets/42d5d4c2-0cc7-4906-9437-ca0799a1204b.svg" alt="clock">
+            </div>
+           
+            <span>00d 00h</span>
+          </div>
+        </div>
+        <div class="sa-dtd-q">?</div>
+      </div>
+
+      <!-- Featured card 1: Artful Lounging -->
+      <div class="sa-card">
+        <div class="sa-card-label">Featured 5-star designs</div>
+        <div class="sa-card-title">Artful Lounging</div>
+        <div class="sa-card-img-wrap">
+          <img src="figma-assets/social-card-artful.jpg" alt="Artful Lounging">
+          <div class="sa-arrow-btn left">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M7 1L1.5 6.5L7 12" stroke="#654d4e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="sa-arrow-btn right">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M1 1L6.5 6.5L1 12" stroke="#654d4e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="sa-card-info">
+          <div class="sa-card-user">
+            <a href="beth-profile.html" style="display:contents;text-decoration:none;color:inherit;">
+            <div class="sa-card-avatar" style="cursor:pointer;"><img src="avatar-beth.jpg" alt="Beth"></div>
+            <span class="sa-card-name" style="cursor:pointer;">Its_Beth 🐬</span>
+            </a>
+          </div>
+          <div class="sa-card-actions">
+            <div class="sa-card-share">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1V10M8 1L5 4M8 1L11 4" stroke="#a3898c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 8V13H13V8" stroke="#a3898c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="sa-card-like">
+              <svg width="17" height="16" viewBox="0 0 17 16" fill="none"><path d="M3 7H5V13H3V7Z" stroke="#a3898c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 7.5L7.5 2.5C7.5 2.5 9 2.5 9 4.5V6.5H13C13.8 6.5 14.3 7.4 14 8.1L12.5 12.1C12.3 12.7 11.7 13.1 11 13.1H5" stroke="#a3898c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>1</span>
+            </div>
+          </div>
+        </div>
+        <div class="sa-dots">
+          <span class="sa-dot active"></span>
+          <span class="sa-dot"></span>
+          <span class="sa-dot"></span>
+          <span class="sa-dot"></span>
+        </div>
+      </div>
+
+      <!-- Featured card 2: Coffee Corner (own design) -->
+      <div class="sa-card">
+        <div class="sa-card-label">Featured 5-star designs</div>
+        <div class="sa-card-title">Coffee Corner</div>
+        <div class="sa-card-img-wrap">
+          <img src="figma-assets/social-card-event.jpg" alt="Coffee Corner">
+          <div class="sa-arrow-btn left">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M7 1L1.5 6.5L7 12" stroke="#654d4e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="sa-arrow-btn right">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M1 1L6.5 6.5L1 12" stroke="#654d4e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="sa-card-info">
+          <div class="sa-card-user">
+            <div class="sa-card-avatar"><img src="avatar-1.jpg" alt="You"></div>
+            <div class="sa-card-name-wrap">
+              <span class="sa-card-you">You</span>
+              <span class="sa-card-name">Person Name</span>
+            </div>
+          </div>
+          <div class="sa-card-actions">
+            <div class="sa-card-share">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1V10M8 1L5 4M8 1L11 4" stroke="#a3898c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 8V13H13V8" stroke="#a3898c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="sa-card-like liked">
+              <svg width="17" height="16" viewBox="0 0 17 16" fill="none"><path d="M3 7H5V13H3V7Z" stroke="#ef9180" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="#ef9180"/><path d="M5 7.5L7.5 2.5C7.5 2.5 9 2.5 9 4.5V6.5H13C13.8 6.5 14.3 7.4 14 8.1L12.5 12.1C12.3 12.7 11.7 13.1 11 13.1H5" stroke="#ef9180" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="#ef9180"/></svg>
+              <span>1</span>
+            </div>
+          </div>
+        </div>
+        <div class="sa-dots">
+          <span class="sa-dot active"></span>
+          <span class="sa-dot"></span>
+          <span class="sa-dot"></span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom gradient fade -->
+    <div class="social-fade"></div>
+
+    <!-- ── Tab filter bar ── -->
+    <div class="social-tab-bar">
+      <div class="social-tab-btn active" onclick="switchTab('mystudio')">My Studio</div>
+      <div class="social-tab-btn inactive" onclick="switchTab('all')">All</div>
+    </div>
+
+    <!-- ── Bottom Navigation ── -->
+    <div class="bottom-nav">
+      <div class="nav-item">
+        <img class="nav-icon" src="figma-assets/e641b272-b140-4098-a594-4ff880951b45.svg" alt="shop">
+      </div>
+      <div class="nav-item" onclick="window.location.href='venue-event-tab.html'" style="cursor:pointer;">
+        <img class="nav-icon" src="figma-assets/c5651cff-9324-4d48-9450-083508537fd2.svg" alt="events">
+        <div class="nav-badge">1</div>
+      </div>
+      <div class="nav-item">
+        <a href="venue-landing.html" aria-label="home">
+          <img class="nav-icon" src="figma-assets/b71029eb-bab1-495c-ae30-bcde51e2e733.svg" alt="home">
+        </a>
+      </div>
+      <div class="nav-item" style="position:relative;">
+        <img class="nav-icon" src="figma-assets/d812f8fb-eea8-40f3-b859-88c9d3acde33.svg" alt="social" style="opacity:1;">
+      </div>
+      <div class="nav-item">
+        <div class="nav-avatar" onclick="window.location.href='beth-profile.html'" style="cursor:pointer;">
+          <img src="figma-assets/4b6b11af-a198-4155-b1c5-e29ad4f3e3b5.png" alt="profile">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Expand modal (tap on image) ── -->
+    <div class="social-modal-overlay" id="expandModal">
+      <div class="social-modal-card">
+        <div class="social-modal-img">
+          <img id="expandImg" src="" alt="">
+          <div class="social-modal-close" onclick="closeModal('expandModal')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"></path>
+          </svg>
+          </div>
+        </div>
+        <div class="social-modal-content">
+          <div class="smc-author">
+            <div class="smc-author-name" id="expandAuthor"></div>
+            <div class="smc-location" id="expandLocationRow">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="loc">
+              <span id="expandLocation"></span>
+            </div>
+          </div>
+          <div class="smc-event" id="expandTitle"></div>
+          <div class="smc-rating">
+            <img src="figma-assets/social-star.svg" alt="star">
+            <span id="expandRating"></span>
+          </div>
+          <div class="smc-tags" id="expandTags"></div>
+          <button class="smc-btn" onclick="openFeedbackFromExpand()">Give feedback</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Feedback modal (give feedback / comment) ── -->
+    <div class="social-modal-overlay" id="feedbackModal">
+      <div class="social-modal-card">
+        <div class="social-modal-img">
+          <img id="feedbackImg" src="" alt="">
+          <div class="social-modal-close" onclick="closeModal('feedbackModal')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"></path>
+          </svg>
+          </div>
+        </div>
+        <div class="social-modal-content">
+          <div class="smc-radio-list">
+            <div class="smc-radio-row" onclick="selectRadio(this)">
+              <div class="smc-radio-dot"></div>
+              <span class="smc-radio-label">Well-composed</span>
+            </div>
+            <div class="smc-radio-row selected" onclick="selectRadio(this)">
+              <div class="smc-radio-dot"></div>
+              <span class="smc-radio-label">Great use of colour</span>
+            </div>
+            <div class="smc-radio-row" onclick="selectRadio(this)">
+              <div class="smc-radio-dot"></div>
+              <span class="smc-radio-label">Lighting</span>
+            </div>
+            <div class="smc-radio-row" onclick="selectRadio(this)">
+              <div class="smc-radio-dot"></div>
+              <span class="smc-radio-label">Material mix</span>
+            </div>
+            <div class="smc-radio-row" onclick="selectRadio(this)">
+              <div class="smc-radio-dot"></div>
+              <span class="smc-radio-label">Storytelling</span>
+            </div>
+          </div>
+          <button class="smc-btn" onclick="closeModal('feedbackModal')">Send feedback</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Social Profile Overlay (non-Beth profiles) ── -->
+    <div class="social-overlay" id="vsOverlay">
+      <div class="social-avatar-badge">
+        <div class="social-avatar">
+          <img id="vsAvatarImg" src="" alt="">
+        </div>
+        <div class="social-level-badge">
+          <img src="figma-assets/f5da9d76-943b-40f9-9391-fe7bc3e72920.svg" alt="">
+          <span>10</span>
+        </div>
+      </div>
+      <div class="social-modal" id="vsModal">
+        <button class="modal-close social-close" id="vsClose" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 30 30" fill="none">
+            <path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/>
+          </svg>
+        </button>
+        <h2 class="social-name" id="vsName"></h2>
+        <div class="social-location" id="vsLocation">
+          <img src="figma-assets/37a3d003-1ec2-4a5e-a8d9-dfbf8ed66e12.svg" alt="">
+          <span id="vsLocationText"></span>
+        </div>
+        <div class="social-stats">
+          <div class="social-stat-box">
+            <img src="figma-assets/b7176f13-c83a-4351-90a3-fb0359a752f6.svg" alt="star">
+            <div class="social-stat-val">100</div>
+            <div class="social-stat-lbl">5-stars</div>
+          </div>
+          <div class="social-stat-box">
+            <img src="figma-assets/4fd7c9d1-ea21-4963-8e1b-8d0d98c7ab00.svg" alt="events">
+            <div class="social-stat-val">1.345</div>
+            <div class="social-stat-lbl">Events</div>
+          </div>
+          <div class="social-stat-box social-stat-follow" id="vsFollowBtn" role="button">
+            <img class="vs-follow-icon" src="figma-assets/8890caf9-4f32-4c0e-a397-46cd64907ce6.svg" alt="follow">
+            <div class="social-stat-lbl" id="vsFollowLabel">Follow</div>
+          </div>
+        </div>
+        <div class="social-designs">
+          <div class="social-designs-inner">
+            <div class="social-designs-title">Top Designs</div>
+            <div class="social-designs-grid">
+              <div class="social-tile" onclick="openVsTile(this)" data-tags="Well-composed,Lighting">
+                <img src="figma-assets/33582fa2-8cd5-468e-8026-80b2b3b1d23f.jpg" alt="">
+                <div class="social-tile-badge">
+                  <div class="social-rating five-star"><img src="figma-assets/3dcdba1f-bb71-4ecf-acde-3411d94bfe31.svg" alt=""><span>5</span></div>
+                  <div class="social-likes"><img src="figma-assets/a24451fa-1c94-4379-995c-cd50395696fe.svg" alt=""><span>150</span></div>
+                </div>
+              </div>
+              <div class="social-tile" onclick="openVsTile(this)" data-tags="Storytelling,Great use of colour">
+                <img src="figma-assets/4b25f8e1-c677-43ee-92e4-b875ddd09893.png" alt="">
+                <div class="social-tile-badge">
+                  <div class="social-rating five-star"><img src="figma-assets/8f2087c9-8860-4614-92fd-852b7b68c4f8.svg" alt=""><span>5</span></div>
+                  <div class="social-likes"><img src="figma-assets/a24451fa-1c94-4379-995c-cd50395696fe.svg" alt=""><span>60</span></div>
+                </div>
+              </div>
+              <div class="social-tile" onclick="openVsTile(this)" data-tags="Great use of colour">
+                <img src="figma-assets/63e4e81c-fcf3-4822-81e0-d7a29072ce36.jpg" alt="">
+                <div class="social-tile-badge">
+                  <div class="social-rating"><img src="figma-assets/5976a602-dd60-402e-af3c-fef0e289854c.svg" alt=""><span>4.9</span></div>
+                </div>
+              </div>
+              <div class="social-tile" onclick="openVsTile(this)" data-tags="Well-composed,Material mix">
+                <img src="figma-assets/baf28291-c66c-439b-8fd1-dac10d6f6e34.jpg" alt="">
+                <div class="social-tile-badge">
+                  <div class="social-rating"><img src="figma-assets/5976a602-dd60-402e-af3c-fef0e289854c.svg" alt=""><span>4.7</span></div>
+                </div>
+              </div>
+              <div class="social-tile" onclick="openVsTile(this)" data-tags="Lighting,Storytelling">
+                <img src="figma-assets/63e4e81c-fcf3-4822-81e0-d7a29072ce36.jpg" alt="">
+                <div class="social-tile-badge">
+                  <div class="social-rating"><img src="figma-assets/5976a602-dd60-402e-af3c-fef0e289854c.svg" alt=""><span>4.9</span></div>
+                </div>
+              </div>
+              <div class="social-tile" onclick="openVsTile(this)" data-tags="Material mix">
+                <img src="figma-assets/baf28291-c66c-439b-8fd1-dac10d6f6e34.jpg" alt="">
+                <div class="social-tile-badge">
+                  <div class="social-rating"><img src="figma-assets/5976a602-dd60-402e-af3c-fef0e289854c.svg" alt=""><span>4.7</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Tile expand modal -->
+      <div class="social-modal-overlay" id="vsExpandModal">
+        <div class="social-modal-card">
+          <div class="social-modal-img">
+            <img id="vsExpandImg" src="" alt="">
+            <div class="social-modal-close" onclick="closeVsModal('vsExpandModal')"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/></svg></div>
+          </div>
+          <div class="social-modal-content">
+            <div class="smc-author">
+              <div class="smc-author-name" id="vsExpandAuthor"></div>
+              <div class="smc-location" id="vsExpandLocationRow">
+                <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="loc">
+                <span id="vsExpandLocation"></span>
+              </div>
+            </div>
+            <div class="smc-rating">
+              <img src="figma-assets/social-star.svg" alt="star">
+              <span id="vsExpandRating"></span>
+            </div>
+            <div class="smc-tags" id="vsExpandTags"></div>
+            <button class="smc-btn" onclick="openVsFeedback()">Give feedback</button>
+          </div>
+        </div>
+      </div>
+      <!-- Tile feedback modal -->
+      <div class="social-modal-overlay" id="vsFeedbackModal">
+        <div class="social-modal-card">
+          <div class="social-modal-img">
+            <img id="vsFeedbackImg" src="" alt="">
+            <div class="social-modal-close" onclick="closeVsModal('vsFeedbackModal')"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/></svg></div>
+          </div>
+          <div class="social-modal-content">
+            <div class="smc-radio-list">
+              <div class="smc-radio-row" onclick="selectVsRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Well-composed</span></div>
+              <div class="smc-radio-row" onclick="selectVsRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Great use of colour</span></div>
+              <div class="smc-radio-row" onclick="selectVsRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Lighting</span></div>
+              <div class="smc-radio-row" onclick="selectVsRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Material mix</span></div>
+              <div class="smc-radio-row" onclick="selectVsRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Storytelling</span></div>
+            </div>
+            <button class="smc-btn" onclick="closeVsModal('vsFeedbackModal')">Send feedback</button>
+          </div>
+        </div>
+      </div>
+    <!-- Unfollow confirmation modal -->
+    <div class="modal-overlay" id="vsUnfollowModal" style="z-index:110;">
+      <div class="modal-card unfollow-card">
+        <div class="unfollow-avatar-wrap">
+          <img id="vsUnfollowAvatarImg" src="" alt="" class="unfollow-avatar">
+        </div>
+        <div class="unfollow-body">
+          <p class="unfollow-question">Unfollow <strong id="vsUnfollowName"></strong>?</p>
+          <p class="unfollow-sub">They won't be notified that you unfollowed them.</p>
+        </div>
+        <div class="unfollow-actions">
+          <button class="unfollow-btn-cancel" id="vsUnfollowCancel">Cancel</button>
+          <button class="unfollow-btn-confirm" id="vsUnfollowConfirm">Unfollow</button>
+        </div>
+      </div>
+    </div>
+    </div><!-- end vsOverlay -->
+
+    <script>
+      function getPost(el) {
+        return el.closest('.social-post');
+      }
+      function openExpand(el) {
+        const post = getPost(el);
+        const photo = post.querySelector('.sp-card-photo');
+        const name  = post.querySelector('.sph-name').textContent;
+        const loc   = post.dataset.location || '';
+        const title = (post.querySelector('.spb-event') || post.querySelector('.sp-card-title span') || {}).textContent || '';
+        const rating = (post.querySelector('.sp-win-reward-val') || {}).textContent || '';
+        const tags  = [...post.querySelectorAll('.sp-tag')].map(t => t.textContent);
+
+        document.getElementById('expandImg').src = photo.src;
+        document.getElementById('expandAuthor').textContent = name;
+        document.getElementById('expandLocation').textContent = loc;
+        document.getElementById('expandLocationRow').style.display = loc ? 'flex' : 'none';
+        document.getElementById('expandTitle').textContent = title;
+        document.getElementById('expandRating').textContent = rating;
+
+        const tagsEl = document.getElementById('expandTags');
+        tagsEl.innerHTML = tags.map(tag =>
+          `<div class="smc-tag-pill"><span class="smc-tag-label">${tag}</span></div>`
+        ).join('');
+
+        document.getElementById('expandModal').classList.add('open');
+      }
+      function openFeedback(el) {
+        const post = getPost(el);
+        const photo = post.querySelector('.sp-card-photo');
+        document.getElementById('feedbackImg').src = photo.src;
+        document.getElementById('feedbackModal').classList.add('open');
+      }
+      function openFeedbackFromExpand() {
+        const src = document.getElementById('expandImg').src;
+        closeModal('expandModal');
+        setTimeout(() => {
+          document.getElementById('feedbackImg').src = src;
+          document.getElementById('feedbackModal').classList.add('open');
+        }, 200);
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+      function selectRadio(row) {
+        row.closest('.smc-radio-list').querySelectorAll('.smc-radio-row')
+          .forEach(r => r.classList.remove('selected'));
+        row.classList.add('selected');
+      }
+      // ── Profile overlay (non-Beth) ──
+      function openProfileOverlay(el) {
+        var user = el.closest('.sp-win-user');
+        var name = user.querySelector('.sph-name').textContent;
+        var avatar = user.querySelector('.sph-avatar img').src;
+        var loc = el.closest('.social-post').dataset.location || '';
+        document.getElementById('vsAvatarImg').src = avatar;
+        document.getElementById('vsName').textContent = name;
+        document.getElementById('vsLocationText').textContent = loc;
+        document.getElementById('vsLocation').style.display = loc ? 'flex' : 'none';
+        document.getElementById('vsOverlay').classList.add('open');
+        vsApplyFollowState(name);
+      }
+      const vsFollowedMembers = new Set();
+      function vsApplyFollowState(name) {
+        const isFollowing = vsFollowedMembers.has(name);
+        document.getElementById('vsFollowBtn').classList.toggle('following', isFollowing);
+        document.getElementById('vsFollowLabel').textContent = isFollowing ? 'Following' : 'Follow';
+      }
+      document.getElementById('vsClose').addEventListener('click', function() {
+        document.getElementById('vsOverlay').classList.remove('open');
+      });
+      document.getElementById('vsOverlay').addEventListener('click', function(e) {
+        if (e.target === document.getElementById('vsOverlay')) document.getElementById('vsOverlay').classList.remove('open');
+      });
+      document.getElementById('vsFollowBtn').addEventListener('click', function() {
+        var name = document.getElementById('vsName').textContent;
+        if (vsFollowedMembers.has(name)) {
+          document.getElementById('vsUnfollowName').textContent = name;
+          document.getElementById('vsUnfollowAvatarImg').src = document.getElementById('vsAvatarImg').src;
+          document.getElementById('vsUnfollowModal').classList.add('open');
+        } else {
+          vsFollowedMembers.add(name);
+          vsApplyFollowState(name);
+        }
+      });
+      document.getElementById('vsUnfollowCancel').addEventListener('click', function() {
+        document.getElementById('vsUnfollowModal').classList.remove('open');
+      });
+      document.getElementById('vsUnfollowConfirm').addEventListener('click', function() {
+        var name = document.getElementById('vsName').textContent;
+        vsFollowedMembers.delete(name);
+        vsApplyFollowState(name);
+        document.getElementById('vsUnfollowModal').classList.remove('open');
+      });
+      function openVsTile(tile) {
+        var img = tile.querySelector('img');
+        var name = document.getElementById('vsName').textContent || '';
+        var loc = document.getElementById('vsLocationText').textContent || '';
+        var rating = (tile.querySelector('.social-rating span') || {}).textContent || '';
+        var tags = (tile.dataset.tags || '').split(',').map(function(t){ return t.trim(); }).filter(Boolean);
+        document.getElementById('vsExpandImg').src = img.src;
+        document.getElementById('vsExpandAuthor').textContent = name;
+        document.getElementById('vsExpandLocation').textContent = loc;
+        document.getElementById('vsExpandLocationRow').style.display = loc ? 'flex' : 'none';
+        document.getElementById('vsExpandRating').textContent = rating;
+        var tagsEl = document.getElementById('vsExpandTags');
+        tagsEl.innerHTML = tags.map(function(t){ return '<span class="smc-tag-pill">' + t + '</span>'; }).join('');
+        document.getElementById('vsExpandModal').classList.add('open');
+      }
+      function openVsFeedback() {
+        var src = document.getElementById('vsExpandImg').src;
+        document.getElementById('vsExpandModal').classList.remove('open');
+        setTimeout(function(){
+          document.getElementById('vsFeedbackImg').src = src;
+          document.querySelectorAll('#vsFeedbackModal .smc-radio-row').forEach(function(r){ r.classList.remove('selected'); });
+          document.getElementById('vsFeedbackModal').classList.add('open');
+        }, 200);
+      }
+      function closeVsModal(id) { document.getElementById(id).classList.remove('open'); }
+      function selectVsRadio(row) {
+        document.querySelectorAll('#vsFeedbackModal .smc-radio-row').forEach(function(r){ r.classList.remove('selected'); });
+        row.classList.add('selected');
+      }
+
+      function switchTab(tab) {
+        const mystudioFeed = document.querySelector('.social-scroll');
+        const allFeed      = document.querySelector('.social-all-wrap');
+        const goalBanner   = document.querySelector('.social-goal-banner');
+        const tabs         = document.querySelectorAll('.social-tab-btn');
+        tabs.forEach(t => { t.classList.remove('active'); t.classList.add('inactive'); });
+        if (tab === 'all') {
+          tabs[1].classList.add('active'); tabs[1].classList.remove('inactive');
+          mystudioFeed.style.display = 'none';
+          goalBanner.style.display   = 'none';
+          allFeed.style.display      = 'flex';
+        } else {
+          tabs[0].classList.add('active'); tabs[0].classList.remove('inactive');
+          allFeed.style.display      = 'none';
+          mystudioFeed.style.display = 'flex';
+          goalBanner.style.display   = '';
+        }
+      }
+    </script>
+
+  </div>
+</body>
+</html>

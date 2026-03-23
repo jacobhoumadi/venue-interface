@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venue — Scenarios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+    .scenario-phone {
+      position: relative;
+      width: var(--phone-width);
+      height: var(--phone-height);
+      border-radius: var(--phone-radius);
+      overflow: hidden;
+      background: #f5d4ca;
+    }
+    .sc-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    .sc-top-grad {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 55%;
+      background: linear-gradient(to bottom, #f5d4ca 0%, rgba(245,212,202,0) 100%);
+      pointer-events: none;
+    }
+    .sc-bottom-grad {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 70%;
+      background: linear-gradient(to top, #654d4e 0%, rgba(101,77,78,0) 100%);
+      pointer-events: none;
+    }
+    .sc-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px 28px;
+    }
+    .sc-logo {
+      width: 220px;
+      margin-top: 28px;
+      position: relative;
+    }
+    .sc-test-version {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: white;
+      text-shadow: 0 -1px 0 rgba(193,124,75,0.5);
+      margin-top: 6px;
+      position: relative;
+    }
+    .sc-scenarios-label {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 16px;
+      color: white;
+      text-shadow: 0 -1px 0 rgba(193,124,75,0.5);
+      margin-top: auto;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .sc-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      position: relative;
+    }
+    .sc-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 50px;
+      border-radius: 100px;
+      background: linear-gradient(to bottom, #ffc226, #f59e4d);
+      box-shadow: inset 0 -3px 0 rgba(203,126,79,0.4), 0 2px 8px rgba(242,160,59,0.4);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 13px;
+      color: white;
+      text-shadow: 0 -1px 0 rgba(193,124,75,0.5);
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .sc-btn:active { opacity: 0.85; }
+    .sc-credit {
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 11px;
+      color: white;
+      opacity: 0.75;
+      margin-top: 14px;
+      position: relative;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="scenario-phone">
+    <img class="sc-art" src="https://www.figma.com/api/mcp/asset/c9387c83-d48d-4aa2-b000-352148c0a0e6" alt="">
+    <div class="sc-top-grad"></div>
+    <div class="sc-bottom-grad"></div>
+    <div class="sc-content">
+      <img class="sc-logo" src="https://www.figma.com/api/mcp/asset/4a681c70-dcd0-47e6-a3f4-ae82bf3e72c1" alt="Venue">
+      <div class="sc-test-version">Test version</div>
+      <div class="sc-scenarios-label">Scenarios test :</div>
+      <div class="sc-buttons">
+        <a href="studio-home.html" class="sc-btn">Play normal</a>
+        <a href="venue-voting-5.html" class="sc-btn">Voting rewards (5th/5 vote)</a>
+        <a href="venue-landing-active.html" class="sc-btn">Active members animation</a>
+        <a href="venue-landing-claim.html" class="sc-btn">Weekly challenge over (7th day)</a>
+      </div>
+      <div class="sc-credit">Designed with care by jacob houmadi</div>
+    </div>
+  </div>
+</body>
+</html>

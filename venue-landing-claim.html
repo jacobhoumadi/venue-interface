@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Claim | Venue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+    /* ── Claim studio card — same position as .studio-card ── */
+    .studio-card-claim {
+      position: absolute;
+      left: 11px;
+      top: 566px;
+      width: 349px;
+      height: 93px;
+      border-radius: 34px;
+      padding: 8px;
+      background:var(--grad-gold-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    /* Title row */
+    .scc-title-row {
+      position: relative;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 44px 0 16px;
+      overflow: hidden;
+    }
+    .scc-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .scc-notif {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e8826b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      font-weight: 900;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    /* White inner panel */
+    .scc-inner {
+      background: #fff;
+      border-radius: 26px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px 0 20px;
+      gap: 10px;
+    }
+
+    /* Left: days + challenge name */
+    .scc-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      flex: 1;
+      min-width: 0;
+    }
+    .scc-days {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 11px;
+      color: #87572a;
+    }
+    .scc-days img {
+      width: 13px;
+      height: 13px;
+      object-fit: contain;
+    }
+    .feat-starburst{
+      animation: spin 4.8s linear infinite;
+    }
+    
+    .scc-challenge {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 12px;
+      color: #603a33;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Claim button */
+    .scc-claim-btn {
+      flex-shrink: 0;
+      height: 37px;
+      padding: 0 26px;
+      border-radius: 63px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(157.91deg, #77dbd2 11.44%, #69bfcc 79.12%);
+      box-shadow:
+        0 3px 4px rgba(88,173,185,0.3),
+        0 3px 4px rgba(101,77,78,0.1),
+        inset 0 -4px 0 rgba(88,173,185,0.8);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .scc-claim-btn:active {
+      box-shadow: inset 0 -1px 0 rgba(88,173,185,0.8);
+      transform: translateY(2px);
+    }
+
+    /* ── Celebration feat-card overrides ── */
+    .feat-celebration .feat-title {
+      font-size: 13px;
+      bottom: 8px;
+    }
+    .feat-celebration .feat-badge-exclaim {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #e8826b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      font-weight: 900;
+      font-size: 13px;
+      color: #fff;
+      z-index: 6;
+    }
+    .feat-celebration .feat-star {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -58%);
+      width: 44px;
+      height: 44px;
+      z-index: 4;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+
+    <!-- Background -->
+    <img class="bg-img" src="figma-assets/8e0cfb57-c9ed-499d-adc8-8363a8f6f4d3.png" alt="">
+
+    <!-- Side hardware button -->
+    <div class="side-button">
+      <img src="figma-assets/291078b7-9680-45b2-9071-7d125f317c7b.png" alt="">
+    </div>
+
+    <!-- ── Status Bar ── -->
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <a href="index.html" class="status-scenario-link">change scenario</a>
+      <div class="status-icons">
+        <img src="figma-assets/881a5d42-d770-4cf2-84f9-bbd76b522310.svg" alt="signal">
+        <img src="figma-assets/0ab936d7-84c1-4ace-9773-1da4bcd47cf9.svg" alt="wifi">
+        <div class="battery">
+          <div class="battery-body"></div>
+          <div class="battery-cap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Currency Bar ── -->
+      <div class="currency-bar">
+        <div class="currency-sides">
+          <!-- Left: back + streak -->
+          <div style="display:flex;align-items:center;gap:2px;">
+            <div class="side-btn">
+              <a href="venue-landing.html" class="none" aria-label="back">
+                <img src="figma-assets/b5b22064-1eb8-41ef-a01e-02b91fa57d8c.svg" alt="back">
+              </a>
+            </div>
+            <div class="side-btn" style="border-radius:50%;overflow:hidden;">
+              <img src="figma-assets/cbaa452a-1efe-42dc-867f-490ebbf858e4.png" alt="streak" style="width:37px;height:37px;object-fit:cover;border-radius:50%;">
+            </div>
+          </div>
+          <!-- Right: inbox + settings -->
+          <div style="display:flex;align-items:center;gap:2px;">
+            <div class="side-btn">
+              <img src="figma-assets/9a50b230-b2bd-4eda-81cf-bad5504c3ea3.svg" alt="inbox" style="width: 65px;height: 59px;object-fit:contain;border-radius:0;">
+            </div>
+            <div class="side-btn settings-btn">
+              <img src="figma-assets/26ca4507-03dc-4f1c-945f-6c9e985e5dd3.svg" alt="settings" style="width: 25px;height: 24px;border-radius: 28px;">
+            </div>
+          </div>
+        </div>
+        <div class="currency-pill">
+          <div class="c-item">
+            <div class="brush-icon">
+              <img src="figma-assets/brush.png" alt="">
+            </div>
+            <span class="c-val">800</span>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/e842df92-1cd4-4d76-87ab-3c82c467b265.png" alt="coin">
+            <span class="c-val">12K</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/007d3ac0-a64e-4ade-bc38-d857f2c0c8db.png" alt="gem">
+            <span class="c-val">300</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+        </div>
+      </div>
+
+    <!-- ── Offers Strip ── -->
+    <div class="offers-wrap">
+      <div class="offers-row">
+
+        <div class="offer-sm">
+          <img class="card-img" src="figma-assets/37b08542-2191-4ca4-a1b9-e4034d0b5d91.png" alt="VIP">
+          <div class="badge tr">1</div>
+        </div>
+
+        <!-- Featured — Celebration state -->
+        <div class="offer-featured feat-celebration">
+          <div class="feat-bg">
+            <div class="feat-starburst prog-spark-starburst">
+              <img src="figma-assets/0dfe4511-7dfb-471c-99f8-355fb5e5a1b6.svg" alt="">
+            </div>
+          </div>
+          <div class="feat-border"></div>
+          <div class="feat-countdown">
+            <img src="figma-assets/a499ee9e-ab2b-431c-b1b1-d5090e2ed15f.svg" alt="">
+            <span>00d</span>
+          </div>
+          <!-- Sparkle star -->
+          <img class="feat-star" src="figma-assets/bb3111fa-cc84-4c38-ac29-2b6a49b18772.svg" alt="">
+          <!-- Celebration title -->
+          <div class="feat-title">It glowed</div>
+          <!-- Coral ! badge -->
+          <div class="feat-badge-exclaim">!</div>
+        </div>
+
+        <div class="offer-sm">
+          <img class="card-img" src="figma-assets/16a6f3e6-8f4c-48c6-a429-329e88e2bd83.png" alt="Design Pass">
+          <div class="badge tl">1</div>
+        </div>
+
+        <div class="offer-sm">
+          <img class="card-img" src="figma-assets/5d997db4-6040-49a7-bb59-0933ce18a44b.png" alt="Mission">
+          <div class="badge badge-green tr">
+            <img src="figma-assets/3ca507a6-db77-4f7a-8a45-12285d565c77.svg" alt="">
+          </div>
+        </div>
+
+        <div class="offer-sm" style="margin-right:0;">
+          <img class="card-img" src="figma-assets/3d5df7ab-602d-4d03-9175-e10a2e37db56.png" alt="">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Studio Claim Card ── -->
+    <div class="studio-card-claim">
+      <div class="scc-title-row">
+        <span class="scc-title">The studio is glowing</span>
+        <div class="scc-notif">!</div>
+      </div>
+      <div class="scc-inner">
+        <div class="scc-left">
+          <div class="scc-days">
+            <img src="figma-assets/602e888f-d661-4370-83d0-2f541f46716b.svg" alt="">
+            <span>00 D</span>
+          </div>
+          <div class="scc-challenge">Japanese Minimalist</div>
+        </div>
+        <button class="sh-claim-btn scc-claim-btn" onclick="window.location.href='studio-home-celebrate.html'">Claim</button>
+      </div>
+    </div>
+
+    <!-- ── Action Buttons ── -->
+    <div class="action-buttons">
+      <button class="btn-studio" onclick="window.location.href='studio-interior.html';">
+        <span class="btn-studio-label">Studio</span>
+        <div class="btn-studio-prog">
+          <div class="btn-studio-prog-bg">
+            <div class="btn-studio-prog-fill"></div>
+          </div>
+          <div class="btn-studio-arrow">
+            <img src="figma-assets/67c9ce25-3b58-42f3-a367-3c9cafcbc341.svg" alt="">
+          </div>
+        </div>
+      </button>
+      <button class="btn-play" onclick="window.location.href='venue-play.html'">
+        <span>Play</span>
+      </button>
+    </div>
+
+    <!-- ── Bottom Navigation ── -->
+    <div class="bottom-nav">
+      <div class="nav-item">
+        <img class="nav-icon" src="figma-assets/e641b272-b140-4098-a594-4ff880951b45.svg" alt="shop">
+      </div>
+      <div class="nav-item" onclick="window.location.href='venue-event-tab.html'" style="cursor:pointer;">
+        <img class="nav-icon" src="figma-assets/b626c79d-57b3-43b1-8ebc-7d6c7bcab46a.svg" alt="heart">
+        <div class="nav-badge">1</div>
+      </div>
+      <div class="nav-item">
+        <a href="#" title="home" aria-label="home">
+          <img class="nav-icon" src="figma-assets/b71029eb-bab1-495c-ae30-bcde51e2e733.svg" alt="home">
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="venue-social.html" title="Social" aria-label="social">
+        <img class="nav-icon" src="figma-assets/d812f8fb-eea8-40f3-b859-88c9d3acde33.svg" alt="friends">
+        </a>
+      </div>
+      <div class="nav-item">
+        <div class="nav-avatar" onclick="window.location.href='beth-profile.html'" style="cursor:pointer;">
+          <img src="figma-assets/4b6b11af-a198-4155-b1c5-e29ad4f3e3b5.png" alt="profile">
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+
+     // ── Claim button random shine ──
+    (function shineLoop() {
+      const btn = document.querySelector('.sh-claim-btn');
+      if (!btn) return;
+      function trigger() {
+        btn.classList.remove('shining');
+        void btn.offsetWidth;
+        btn.classList.add('shining');
+        setTimeout(() => {
+          btn.classList.remove('shining');
+          setTimeout(trigger, 800 + Math.random() * 2400);
+        }, 550);
+      }
+      setTimeout(trigger, 400 + Math.random() * 1000);
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Interior | Venue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+    /* ── Studio Interior page-specific ── */
+    .si-phone {
+      background: #1a1208;
+    }
+
+    /* Full-bleed room photo */
+    .si-room-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Cream border frame that wraps the room content */
+    .si-frame {
+      position: absolute;
+    inset: 96px 5px 5px 5px;
+    border: 2.5px solid #fbf8f5;
+    border-radius: 30px 30px 30px 30px;
+    pointer-events: none;
+    height: 86%;
+    }
+
+    /* Title + progress pill centered at top of frame */
+    .si-title-pill {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 198px;
+      background: #fff;
+      border-radius: 0 0 28px 28px;
+      padding: 8px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .si-room-name {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--clr-darkest);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Progress bar */
+    .si-progress {
+      width: 100%;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .si-prog-bg {
+      flex: 1;
+      height: 12px;
+      background: var(--clr-teal-dark);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .si-prog-fill {
+      position: absolute;
+      inset: 0 47% 0 0;
+      background: linear-gradient(to bottom, var(--clr-gold), var(--clr-gold-orange));
+      border-radius: 8px;
+    }
+    .si-prog-text {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font);
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--clr-white);
+      white-space: nowrap;
+    }
+    .si-prog-arrow {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      margin-left: 4px;
+    }
+    .si-prog-arrow img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Bottom-left gold list button */
+    .si-list-btn {
+      position: absolute;
+      bottom: 36px;
+      left: 14px;
+      width: 46px;
+      height: 46px;
+      border-radius: 22px;
+      background: linear-gradient(140deg, var(--clr-gold) 20%, var(--clr-gold-orange) 99%);
+      box-shadow: var(--shadow-btn-gold), var(--inset-gold);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .si-list-btn img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone si-phone">
+
+    <!-- Room background photo -->
+    <img class="si-room-bg" src="figma-assets/370dbe66-1b40-406b-963d-0a8242d8fb90.png" alt="">
+
+    <!-- ── Status Bar ── -->
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <a href="index.html" class="status-scenario-link">change scenario</a>
+      <div class="status-icons">
+        <img src="figma-assets/9e104698-167a-4f64-9475-2a0720f285b7.svg" alt="signal">
+        <img src="figma-assets/a6e144bf-caeb-4e71-8df3-ff52ba1c5e56.svg" alt="wifi">
+        <div class="battery">
+          <div class="battery-body"></div>
+          <div class="battery-cap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Currency Bar ── -->
+    <div class="currency-bar">
+      <div class="currency-sides">
+        <div class="side-btn">
+          <a href="venue-landing.html" title="back" aria-label="back">
+            <img src="figma-assets/02b9d01a-a736-4d41-bf5b-77b438dfeb4b.svg" alt="back">
+          </a>
+        </div>
+        <div class="side-btn settings-btn">
+          <img src="figma-assets/b9e7f015-2531-4d92-9006-339dc8fc67c8.svg" alt="settings" style="width:20px;height:20px;border-radius:0;">
+        </div>
+      </div>
+      <div class="currency-pill">
+          <div class="c-item">
+            <div class="brush-icon">
+              <img src="figma-assets/brush.png" alt="">
+            </div>
+            <span class="c-val">800</span>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/e842df92-1cd4-4d76-87ab-3c82c467b265.png" alt="coin">
+            <span class="c-val">12K</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/007d3ac0-a64e-4ade-bc38-d857f2c0c8db.png" alt="gem">
+            <span class="c-val">300</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+        </div>
+    </div>
+
+    <!-- Cream border frame -->
+    <div class="si-frame"></div>
+
+    <!-- Room name + progress pill -->
+    <div class="si-title-pill">
+      <span class="si-room-name">Casa bloom shared space : <br/> Scandi Dining Room</span>
+      <div class="si-progress">
+        <div class="si-prog-bg">
+          <div class="si-prog-fill"></div>
+          <span class="si-prog-text">3/5</span>
+        </div>
+        <div class="si-prog-arrow">
+          <img src="figma-assets/9b41a293-12da-479a-bd6e-0d4c6b6b48a0.svg" alt="up">
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom list button -->
+    <button class="si-list-btn" onclick="window.location.href='studio-room.html'">
+      <img src="figma-assets/464e62f7-6853-4c23-9f08-43ab673cbc91.svg" alt="list">
+    </button>
+
+  </div><!-- end phone -->
+</body>
+</html>

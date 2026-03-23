@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Its_Beth | Venue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+    /* ── Page background ── */
+    .bp-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f5d4ca 1.7%, rgba(245,212,202,0) 5.7%), #ffe4d6;
+    }
+
+    /* ── Scrollable content ── */
+    .bp-scroll {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 106px;
+      bottom: 103px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      display: flex;
+      flex-direction: column;
+      border-radius: 45px 45px 0 0;
+      gap: 10px;
+      padding: 183px 15px 20px;
+    }
+    .bp-scroll::-webkit-scrollbar { display: none; }
+
+    /* ── Profile card ── */
+    .bp-card {
+      position: absolute;
+      top: 94px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 347px;
+      z-index: 10;
+      background: white;
+      border-radius: 30px;
+      padding: 9px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .bp-header {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .bp-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .bp-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .bp-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .bp-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .bp-name {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 15px;
+      color: #ef9180;
+    }
+    .bp-name-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .bp-discover-btn {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(165deg, #ffc226 20%, #f59e4d 99%);
+      border-radius: 20px;
+      padding: 5px 10px 5px 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 3px 4px rgba(242,160,59,0.3), inset 0 -2px 0 rgba(225,127,54,0.3);
+    }
+    .bp-discover-btn svg { width: 14px; height: 14px; }
+    .bp-discover-btn span {
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 11px;
+      color: white;
+    }
+    .bp-discover-wrap {
+      position: relative;
+    }
+    .bp-discover-hint {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(50, 30, 30, 0.88);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.4;
+      text-align: center;
+      white-space: nowrap;
+      padding: 6px 10px;
+      border-radius: 8px;
+      pointer-events: none;
+      z-index: 300;
+    }
+    .bp-discover-hint::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-bottom-color: rgba(50, 30, 30, 0.88);
+    }
+    .bp-discover-btn:focus + .bp-discover-hint,
+    .bp-discover-wrap:hover .bp-discover-hint,
+    .bp-discover-wrap:active .bp-discover-hint {
+      display: block;
+    }
+    .bp-edit-btn {
+      width: 28px; height: 28px;
+      background: linear-gradient(165deg, #ffc226 20%, #f59e4d 99%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 4px rgba(242,160,59,0.3);
+    }
+    .bp-edit-btn svg { width: 14px; height: 14px; }
+    .bp-location {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .bp-location svg { width: 10px; height: 13px; flex-shrink: 0; }
+    .bp-location span {
+      font-family: var(--font);
+      font-weight: 500;
+      font-size: 12px;
+      color: #a3898c;
+    }
+
+    /* ── Level bar ── */
+    .bp-level-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .bp-level-badge {
+      width: 38px;
+      height: 38px;
+      display:flex;
+      justify-content:center;
+      position:absolute;
+      bottom: -9px;
+      left: -16px;
+      z-index: 1;
+    }
+    .bp-level-badge svg {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+    }
+    .bp-level-num {
+    font-family: var(--font);
+    font-weight: 600;
+    font-size: 14px;
+    top:4px;
+    color: white;
+    position: absolute;
+    z-index: 1;
+    }
+    .bp-xp-bar-track {
+      flex: 0 52%;
+      height: 22px;
+      background: #f6eee6;
+      border-radius: 20px;
+      margin-left: -10px;
+      position: relative;
+      padding-left: 14px;
+      display: flex;
+      align-items: center;
+    }
+    .bp-xp-bar-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 30%;
+      background: linear-gradient(90deg, #84c9c9, #95c1e8);
+      border-radius: 20px;
+    }
+    .bp-xp-label {
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 11px;
+      color: #a3898c;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .bp-xp-gift {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      margin-left: -10px;
+      position: relative;
+      z-index: 2;
+    }
+    .bp-xp-gift svg { width: 100%; height: 100%; object-fit: contain; }
+
+    /* ── Stats row ── */
+    .bp-stats {
+      display: flex;
+      gap: 8px;
+    }
+    .bp-stat {
+      flex: 1;
+      border: 2px solid #f6eee6;
+      border-radius: 20px;
+      padding: 5px 5px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bp-stat-icon, .bp-stat svg { width: 26px; height: 26px; object-fit: contain; }
+    .bp-stat-val {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: #654d4e;
+    }
+    .bp-stat-lbl {
+      font-family: var(--font);
+      font-weight: 500;
+      font-size: 11px;
+      color: #a3898c;
+    }
+
+    /* ── Portfolio grid ── */
+    .bp-grid-row {
+      display: flex;
+      gap: 8px;
+    }
+    .bp-grid-cell {
+      flex: 1;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      height: 165px;
+    }
+    .bp-grid-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .bp-grid-cell::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(152deg, rgba(214,179,174,0) 75%, rgba(136,96,89,0.6) 95%);
+      border-radius: 20px;
+    }
+    .bp-grid-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .bp-star-part {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 7px 4px 6px;
+      border-radius: 20px;
+    }
+    .bp-star-part.gold {
+      background: linear-gradient(-47deg, #f09645 32%, #ffc236 50%);
+    }
+    .bp-star-part svg { width: 16px; height: 16px; }
+    .bp-star-val {
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .bp-star-part.gold .bp-star-val { color: #c15d16; }
+    .bp-star-part:not(.gold) .bp-star-val { color: #644229; }
+    .bp-likes-part {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 8px 4px 4px;
+    }
+    .bp-likes-part svg { width: 13px; height: 13px; }
+    .bp-likes-val {
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 11px;
+      color: #644229;
+    }
+    .bp-photo-count {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 11px;
+      color: #654d4e;
+      background: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Item reward cards ── */
+    .bp-items-row {
+      display: flex;
+      gap: 8px;
+    }
+    .bp-item-card {
+      flex: 1;
+      background: white;
+      border-radius: 18px;
+      height: 120px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .bp-item-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bp-item-img img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+    .bp-item-num {
+      position: absolute;
+      top: 6px;
+      right: 0;
+      background: #f6eee6;
+      width: 26px;
+      height: 26px;
+      border-radius: 0 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      font-weight: 800;
+      font-size: 14px;
+      color: #654d4e;
+    }
+    .bp-item-name {
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 10px;
+      color: #a3898c;
+      text-align: center;
+      padding-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Fade gradient at bottom of grid ── */
+    .bp-fade {
+      height: 40px;
+      margin-top: -40px;
+      background: linear-gradient(to bottom, rgba(255,225,209,0), #ffe1d1);
+      pointer-events: none;
+      position: sticky;
+      bottom: 0;
+    }
+
+    /* ── Tab bar ── */
+    .bp-tabs {
+      position: absolute;
+      left: 15px;
+      right: 15px;
+      bottom: 72px;
+      background: white;
+      border-radius: 40px;
+      padding: 5px;
+      display: flex;
+      box-shadow: 0 0 20px rgba(239,167,154,0.5);
+      height: 50px;
+          z-index: 20;
+    }
+    .bp-tab {
+      flex: 1;
+      border-radius: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .bp-tab.active {
+      background: #efa79a;
+      color: white;
+    }
+    .bp-tab.inactive {
+      color: #a3898c;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+
+    <div class="bp-bg"></div>
+
+    <!-- ── Status Bar ── -->
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <a href="index.html" class="status-scenario-link">change scenario</a>
+      <div class="status-icons">
+        <img src="figma-assets/881a5d42-d770-4cf2-84f9-bbd76b522310.svg" alt="signal">
+        <img src="figma-assets/0ab936d7-84c1-4ace-9773-1da4bcd47cf9.svg" alt="wifi">
+        <div class="battery"><div class="battery-body"></div><div class="battery-cap"></div></div>
+      </div>
+    </div>
+
+    <!-- ── Currency Bar ── -->
+    <div class="currency-bar">
+      <div class="currency-sides">
+        <div style="display:flex;align-items:center;gap:2px;">
+          <div class="side-btn">
+            <a href="venue-social.html" aria-label="back">
+              <img src="figma-assets/b5b22064-1eb8-41ef-a01e-02b91fa57d8c.svg" alt="back">
+            </a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:2px;">
+          <div class="side-btn">
+            <img src="figma-assets/9a50b230-b2bd-4eda-81cf-bad5504c3ea3.svg" alt="inbox" style="width:65px;height:59px;object-fit:contain;border-radius:0;">
+          </div>
+          <div class="side-btn settings-btn">
+            <img src="figma-assets/26ca4507-03dc-4f1c-945f-6c9e985e5dd3.svg" alt="settings" style="width:25px;height:24px;border-radius:28px;">
+          </div>
+        </div>
+      </div>
+      <div class="currency-pill">
+        <div class="c-item">
+          <div class="brush-icon"><img src="figma-assets/brush.png" alt=""></div>
+          <span class="c-val">200K</span>
+        </div>
+        <div class="c-divider"></div>
+        <div class="c-item">
+          <img class="c-icon" src="figma-assets/e842df92-1cd4-4d76-87ab-3c82c467b265.png" alt="coin">
+          <span class="c-val">150K</span>
+          <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+        </div>
+        <div class="c-divider"></div>
+        <div class="c-item">
+          <img class="c-icon" src="figma-assets/007d3ac0-a64e-4ade-bc38-d857f2c0c8db.png" alt="gem">
+          <span class="c-val">150K</span>
+          <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Profile card (fixed) ── -->
+    <div class="bp-card">
+        <div class="bp-header">
+          <div class="bp-avatar">
+            <img src="figma-assets/4b6b11af-a198-4155-b1c5-e29ad4f3e3b5.png" alt="Beth">
+          </div>
+          <div class="bp-info">
+            <div class="bp-name-row">
+              <span class="bp-name">Its_Beth 🐬</span>
+              <div class="bp-name-actions">
+                <div class="bp-discover-wrap">
+                  <button class="bp-discover-btn">
+                    <img src="figma-assets/4b4cb5ab-60a7-45a1-aca3-7bb7db4af108.svg" alt="discover" style="width:16px;height:16px;object-fit:contain;">
+                    <span>Discover</span>
+                  </button>
+                  <div class="bp-discover-hint">Discover studios<br>(not covered by this test)</div>
+                </div>
+                <div class="bp-edit-btn">
+                  <svg viewBox="0 0 24 24" fill="white"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="bp-location">
+              <svg viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 0C2.24 0 0 2.24 0 5C0 8.75 5 14 5 14C5 14 10 8.75 10 5C10 2.24 7.76 0 5 0ZM5 6.5C4.17 6.5 3.5 5.83 3.5 5C3.5 4.17 4.17 3.5 5 3.5C5.83 3.5 6.5 4.17 6.5 5C6.5 5.83 5.83 6.5 5 6.5Z" fill="#a3898c"/>
+              </svg>
+              <span>UK</span>
+            </div>
+            <!-- Level bar -->
+            <div class="bp-level-wrap">
+              <div class="bp-level-badge">
+                  <img src="figma-assets/8b35b33e-8839-4350-b61e-7a637905b9a3.svg" alt="xp" style="width:28px;height:28px;object-fit:contain;">
+                <span class="bp-level-num">12</span>
+              </div>
+              <div class="bp-xp-bar-track">
+                <div class="bp-xp-bar-fill"></div>
+                <span class="bp-xp-label">10/100</span>
+              </div>
+              <div class="bp-xp-gift">
+                <svg width="35" height="35" viewBox="0 0 55 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M43.0861 50.4288H11.3429C9.25167 50.4288 7.57159 48.8875 7.57159 46.9692V25.5563L26.995 20.4821L46.8573 25.5563V46.9692C46.8573 48.8711 45.1773 50.4288 43.0861 50.4288Z" fill="#FDCD15"/>
+                      <path d="M46.8573 10.3793C46.8573 4.76753 39.6336 1.91182 35.31 5.79692L27.2145 13.0856L19.1189 5.79692C14.7954 1.89521 7.57159 4.76753 7.57159 10.3793C7.57159 12.3551 9.27972 13.949 11.397 13.949L27.2145 17.5466L43.032 13.949C45.1493 13.9324 46.8573 12.3385 46.8573 10.3793Z" fill="#FF646D"/>
+                      <path d="M48.0384 13.9487H6.39009C5.07018 13.9487 4 14.945 4 16.1738V23.3308C4 24.5595 5.07018 25.5559 6.39009 25.5559H48.0384C49.3584 25.5559 50.4286 24.5595 50.4286 23.3308V16.1738C50.4286 14.945 49.3584 13.9487 48.0384 13.9487Z" fill="#FFB63F"/>
+                      <path d="M27.2235 5.65862C24.2582 5.65862 21.8576 7.92885 21.8576 10.7333V50.4291H32.5718V10.7333C32.5894 7.92885 30.1889 5.65862 27.2235 5.65862Z" fill="#FB5569"/>
+                      <path d="M10.9854 2.66211C13.9489 1.48515 17.6622 1.78967 20.457 4.31055L22.0234 5.7207C23.3722 4.43608 25.2267 3.6582 27.2236 3.6582C29.214 3.65823 31.0661 4.43233 32.4131 5.71289L33.9717 4.31055L33.9736 4.30957C36.768 1.79868 40.4787 1.4932 43.4414 2.66699C46.4101 3.84337 48.8572 6.61215 48.8574 10.3789C48.8574 10.9442 48.7692 11.4824 48.6113 11.9863C50.6651 12.2509 52.4287 13.9158 52.4287 16.1738V23.3311C52.4286 25.498 50.8039 27.1187 48.8574 27.4795V46.9688C48.8574 50.1282 46.1223 52.4287 43.0859 52.4287H11.3428C8.31292 52.4287 5.57129 50.1505 5.57129 46.9688V27.4795C3.6248 27.1187 2.00014 25.4981 2 23.3311V16.1738C2 13.9169 3.76188 12.2521 5.81445 11.9863C5.65786 11.4823 5.57129 10.9437 5.57129 10.3789C5.57147 6.61366 8.01671 3.84125 10.9854 2.66211Z" stroke="#F6EEE6" stroke-width="4"/>
+                      </svg>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="bp-stats">
+          <div class="bp-stat">
+            <img class="bp-stat-icon" src="figma-assets/social-star.svg" alt="">
+            <span class="bp-stat-val">100</span>
+            <span class="bp-stat-lbl">5-stars</span>
+          </div>
+          <div class="bp-stat">
+            <img class="bp-stat-icon" src="figma-assets/4fd7c9d1-ea21-4963-8e1b-8d0d98c7ab00.svg" alt="furnitures">
+            <span class="bp-stat-val">1.345</span>
+            <span class="bp-stat-lbl">Designs</span>
+          </div>
+          <div class="bp-stat">
+            <svg viewBox="0 0 24 24" fill="#84c9c9" ><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"></path></svg>
+            <span class="bp-stat-val">10</span>
+            <span class="bp-stat-lbl">Followers</span>
+          </div>
+        </div>
+      </div>
+
+    <!-- ── Scrollable content ── -->
+    <div class="bp-scroll">
+
+      <!-- Portfolio tab -->
+      <div class="social-designs-grid" id="bp-portfolio">
+
+ 
+        <div class="bp-grid-cell" onclick="openBpCell(this)" data-tags="Well-composed,Lighting">
+          <img src="figma-assets/social-card-artful.jpg" alt="">
+          <div class="bp-grid-badge">
+            <div class="bp-star-part gold">
+              <svg viewBox="0 0 16 16" fill="#c15d16"><path d="M8 1l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 10.7l-3.8 2.1.7-4.3-3.1-3 4.3-.6z"/></svg>
+              <span class="bp-star-val">5</span>
+            </div>
+            <div class="bp-likes-part">
+              <svg viewBox="0 0 24 24" fill="#644229"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+              <span class="bp-likes-val">2k</span>
+            </div>
+          </div>
+          <div class="bp-photo-count">3</div>
+        </div>
+        <div class="bp-grid-cell" onclick="openBpCell(this)" data-tags="Storytelling,Great use of colour">
+          <img src="figma-assets/social-card-event.jpg" alt="">
+          <div class="bp-grid-badge">
+            <div class="bp-star-part gold">
+              <svg viewBox="0 0 16 16" fill="#c15d16"><path d="M8 1l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 10.7l-3.8 2.1.7-4.3-3.1-3 4.3-.6z"/></svg>
+              <span class="bp-star-val">5</span>
+            </div>
+            <div class="bp-likes-part">
+              <svg viewBox="0 0 24 24" fill="#644229"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+              <span class="bp-likes-val">1</span>
+            </div>
+          </div>
+          <div class="bp-photo-count">2</div>
+        </div>
+
+      <!-- Row 2 -->
+        <div class="bp-grid-cell" onclick="openBpCell(this)" data-tags="Well-composed,Lighting">
+          <img src="figma-assets/33582fa2-8cd5-468e-8026-80b2b3b1d23f.jpg" alt="">
+          <div class="bp-grid-badge">
+            <div class="bp-star-part">
+              <svg viewBox="0 0 16 16" fill="#f5a623"><path d="M8 1l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 10.7l-3.8 2.1.7-4.3-3.1-3 4.3-.6z"/></svg>
+              <span class="bp-star-val">4.9</span>
+            </div>
+          </div>
+        </div>
+        <div class="bp-grid-cell" onclick="openBpCell(this)" data-tags="Storytelling,Great use of colour">
+          <img src="figma-assets/4b25f8e1-c677-43ee-92e4-b875ddd09893.png" alt="">
+          <div class="bp-grid-badge">
+            <div class="bp-star-part">
+              <svg viewBox="0 0 16 16" fill="#f5a623"><path d="M8 1l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 10.7l-3.8 2.1.7-4.3-3.1-3 4.3-.6z"/></svg>
+              <span class="bp-star-val">4.9</span>
+            </div>
+          </div>
+        </div>
+
+      <!-- Row 3 -->
+        <div class="bp-grid-cell" onclick="openBpCell(this)" data-tags="Great use of colour">
+          <img src="figma-assets/63e4e81c-fcf3-4822-81e0-d7a29072ce36.jpg" alt="">
+          <div class="bp-grid-badge">
+            <div class="bp-star-part">
+              <svg viewBox="0 0 16 16" fill="#f5a623"><path d="M8 1l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 10.7l-3.8 2.1.7-4.3-3.1-3 4.3-.6z"/></svg>
+              <span class="bp-star-val">4.9</span>
+            </div>
+          </div>
+        </div>
+        <div class="bp-grid-cell" onclick="openBpCell(this)" data-tags="Well-composed,Material mix">
+          <img src="figma-assets/baf28291-c66c-439b-8fd1-dac10d6f6e34.jpg" alt="">
+          <div class="bp-grid-badge">
+            <div class="bp-star-part">
+              <svg viewBox="0 0 16 16" fill="#f5a623"><path d="M8 1l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 10.7l-3.8 2.1.7-4.3-3.1-3 4.3-.6z"/></svg>
+              <span class="bp-star-val">4.8</span>
+            </div>
+          </div>
+        </div>
+
+      <!-- Row 4 -->
+        <div class="bp-grid-cell" onclick="openBpCell(this)" data-tags="Lighting,Storytelling">
+          <img src="figma-assets/63e4e81c-fcf3-4822-81e0-d7a29072ce36.jpg" alt="">
+          <div class="bp-grid-badge">
+            <div class="bp-star-part">
+              <svg viewBox="0 0 16 16" fill="#f5a623"><path d="M8 1l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 10.7l-3.8 2.1.7-4.3-3.1-3 4.3-.6z"/></svg>
+              <span class="bp-star-val">4.9</span>
+            </div>
+          </div>
+        </div>
+        <div class="bp-grid-cell" onclick="openBpCell(this)" data-tags="Material mix">
+          <img src="figma-assets/baf28291-c66c-439b-8fd1-dac10d6f6e34.jpg" alt="">
+          <div class="bp-grid-badge">
+            <div class="bp-star-part">
+              <svg viewBox="0 0 16 16" fill="#f5a623"><path d="M8 1l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 10.7l-3.8 2.1.7-4.3-3.1-3 4.3-.6z"/></svg>
+              <span class="bp-star-val">4.8</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end bp-portfolio -->
+
+      <!-- Inventory tab -->
+      <div id="bp-inventory" style="display:none;">
+        <div class="bp-items-row">
+          <div class="bp-item-card">
+            <div class="bp-item-img"><img src="figma-assets/e010ee19-6ada-4ac5-9c5a-713695e2acd4.png" alt=""></div>
+            <div class="bp-item-num">1</div>
+            <span class="bp-item-name">Item name</span>
+          </div>
+          <div class="bp-item-card">
+            <div class="bp-item-img"><img src="figma-assets/e010ee19-6ada-4ac5-9c5a-713695e2acd4.png" alt=""></div>
+            <div class="bp-item-num">1</div>
+            <span class="bp-item-name">Item name</span>
+          </div>
+          <div class="bp-item-card">
+            <div class="bp-item-img"><img src="figma-assets/e010ee19-6ada-4ac5-9c5a-713695e2acd4.png" alt=""></div>
+            <div class="bp-item-num">1</div>
+            <span class="bp-item-name">Item name</span>
+          </div>
+        </div>
+      </div><!-- end bp-inventory -->
+
+    </div>
+
+    <!-- ── Tab bar ── -->
+    <div class="bp-tabs">
+      <div class="bp-tab active" onclick="switchBpTab('portfolio')">Portfolio</div>
+      <div class="bp-tab inactive" onclick="switchBpTab('inventory')">Inventory</div>
+    </div>
+
+    <!-- ── Bottom Navigation ── -->
+    <div class="bottom-nav">
+      <div class="nav-item">
+        <img class="nav-icon" src="figma-assets/e641b272-b140-4098-a594-4ff880951b45.svg" alt="shop">
+      </div>
+      <div class="nav-item" onclick="window.location.href='venue-event-tab.html'" style="cursor:pointer;">
+        <img class="nav-icon" src="figma-assets/c5651cff-9324-4d48-9450-083508537fd2.svg" alt="events">
+        <div class="nav-badge">1</div>
+      </div>
+      <div class="nav-item">
+        <a href="venue-landing.html" aria-label="home">
+          <img class="nav-icon" src="figma-assets/b71029eb-bab1-495c-ae30-bcde51e2e733.svg" alt="home">
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="venue-social.html" aria-label="social">
+          <img class="nav-icon" src="figma-assets/d812f8fb-eea8-40f3-b859-88c9d3acde33.svg" alt="friends">
+        </a>
+      </div>
+      <div class="nav-item">
+        <div class="nav-avatar">
+          <img src="figma-assets/4b6b11af-a198-4155-b1c5-e29ad4f3e3b5.png" alt="profile">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Grid Cell Expand Modal ── -->
+    <div class="social-modal-overlay" id="bpExpandModal">
+      <div class="social-modal-card">
+        <div class="social-modal-img">
+          <img id="bpExpandImg" src="" alt="">
+          <div class="social-modal-close" onclick="closeBpModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/></svg>
+          </div>
+        </div>
+        <div class="social-modal-content">
+          <div class="smc-author">
+            <div class="smc-author-name">Its_Beth 🐬</div>
+            <div class="smc-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="loc">
+              <span>UK</span>
+            </div>
+          </div>
+          <div class="smc-rating">
+            <img src="figma-assets/social-star.svg" alt="star">
+            <span id="bpExpandRating"></span>
+          </div>
+          <div class="smc-tags" id="bpExpandTags"></div>
+          <button class="smc-btn" style="background:var(--grad-teal-btn)">Share</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function openBpCell(cell) {
+        const img    = cell.querySelector('img');
+        const rating = (cell.querySelector('.bp-star-val') || {}).textContent || '';
+        const tags   = (cell.dataset.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+        document.getElementById('bpExpandImg').src = img.src;
+        document.getElementById('bpExpandRating').textContent = rating;
+        document.getElementById('bpExpandTags').innerHTML = tags.map(t => `<span class="smc-tag-pill">${t}</span>`).join('');
+        document.getElementById('bpExpandModal').classList.add('open');
+      }
+      function closeBpModal() {
+        document.getElementById('bpExpandModal').classList.remove('open');
+      }
+      function switchBpTab(tab) {
+        const tabs = document.querySelectorAll('.bp-tab');
+        tabs[0].classList.toggle('active', tab === 'portfolio');
+        tabs[0].classList.toggle('inactive', tab !== 'portfolio');
+        tabs[1].classList.toggle('active', tab === 'inventory');
+        tabs[1].classList.toggle('inactive', tab !== 'inventory');
+        document.getElementById('bp-portfolio').style.display = tab === 'portfolio' ? '' : 'none';
+        document.getElementById('bp-inventory').style.display = tab === 'inventory' ? '' : 'none';
+      }
+    </script>
+
+  </div>
+</body>
+</html>

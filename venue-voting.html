@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voting | Venue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+    .vv-phone { background: #654d4e; }
+
+    .vv-layout {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Status bar: white on dark ── */
+    .vv-layout .status-bar .status-time { color: #fff; }
+    .vv-layout .status-bar .battery-body::after { background: #fff; }
+    .vv-layout .status-bar .battery-cap { background: rgba(255,255,255,0.6); }
+
+    /* ── Top bar ── */
+    .vv-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      height: 37px;
+      flex-shrink: 0;
+      padding: 0 16px;
+    }
+    .vv-back {
+      position: absolute;
+      left: 16px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .vv-back img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+    .vv-counter {
+      font-family: var(--font);
+      font-weight: 500;
+      font-size: 13px;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+
+    /* ── Subtitle ── */
+    .vv-subtitle {
+      text-align: center;
+      font-family: var(--font);
+      font-weight: 500;
+      font-size: 13px;
+      color: #fff;
+      padding: 0 24px 12px;
+      flex-shrink: 0;
+      line-height: 1.4;
+    }
+    .vv-subtitle strong {
+      font-weight: 700;
+      color: var(--clr-coral-light);
+    }
+
+    /* ── Scroll area ── */
+    .vv-scroll {
+      flex: 1;
+      overflow-y: unset;
+      scrollbar-width: none;
+      padding: 5px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    /* ══════════════════════════════════
+       CARD WRAP
+       ══════════════════════════════════ */
+    .vv-wrap {
+      width: 95%;
+      margin: 0 auto;
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    /* ── The photo card ── */
+    .vv-card {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 -2px 16px rgba(92,68,69,0.5);
+      transition: box-shadow 0.4s ease;
+    }
+    .vv-wrap.selected .vv-card {
+      box-shadow: 0 0 0 4px #f5b324, 0 4px 20px rgba(92,68,69,0.5);
+    }
+
+    .vv-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── Overlay (step 2: revealed) ── */
+    .vv-card-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(214,179,174,0) 0%, rgba(245,212,202,0.5) 100%),
+        linear-gradient(90deg, rgba(101,77,78,0.6) 0%, rgba(101,77,78,0.6) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 18%;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .vv-wrap.revealed .vv-card-overlay { opacity: 1; }
+    .vv-wrap.selected .vv-card-overlay { opacity: 0; transition: opacity 0.2s ease; }
+
+    .vv-ov-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .vv-ov-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .vv-ov-name {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* ── Star fill bar ── */
+    .vv-stars-bar {
+      position: relative;
+      display: inline-flex;
+      margin-top: 8px;
+      height: 22px;
+    }
+    .vv-stars-empty,
+    .vv-stars-filled {
+      display: flex;
+      gap: 3px;
+    }
+    .vv-stars-empty i,
+    .vv-stars-filled i {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' width='100%25' height='100%25' overflow='visible' viewBox='0 0 44.2473 43.2528' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.3956 0.057647C21.9584 -0.0325328 22.5342 -0.0166668 23.0929 0.103545C24.7238 0.454639 25.6512 1.82165 26.2696 2.96976C26.9334 4.20218 27.6168 5.93697 28.4425 8.02054C28.9355 9.26455 29.2626 10.083 29.5694 10.7002C29.8609 11.2866 30.0746 11.563 30.2784 11.75C30.4353 11.8939 30.6057 12.0217 30.7862 12.1319C31.0171 12.2727 31.337 12.3999 31.9786 12.5137C32.6546 12.6335 33.5299 12.7143 34.8614 12.835C37.0021 13.029 38.8029 13.1882 40.1378 13.4795C41.3322 13.7402 42.7452 14.2205 43.5597 15.4932L43.7149 15.7578L43.8018 15.9317C43.9972 16.3411 44.132 16.7771 44.2022 17.2256C44.4579 18.8581 43.5788 20.1912 42.7354 21.1875C41.8551 22.2275 40.5298 23.4435 38.9561 24.8926L38.0587 25.7188C36.4336 27.2152 36.0207 27.6367 35.7862 28.1026C35.622 28.4289 35.5119 28.7816 35.4601 29.1455C35.3858 29.6677 35.4846 30.2586 35.9601 32.4278L36.1173 33.1485C36.5059 34.9215 36.8265 36.3764 36.9767 37.4942C37.1124 38.5052 37.2064 39.7913 36.6065 40.8692C35.8292 42.2654 34.3896 43.1715 32.7862 43.2491C31.5428 43.309 30.4335 42.6349 29.6036 42.0596C28.6821 41.4208 27.5399 40.4759 26.1495 39.3291C25.1917 38.5391 24.5543 38.0159 24.0304 37.6446C23.5265 37.2876 23.2395 37.155 23.0186 37.0909C22.4338 36.9213 21.8134 36.9211 21.2286 37.0909C21.0078 37.155 20.7212 37.2879 20.2179 37.6446C19.6939 38.0159 19.0565 38.5392 18.0987 39.3291C16.7082 40.476 15.5661 41.4208 14.6446 42.0596C13.8146 42.6349 12.7055 43.3091 11.462 43.2491C9.85874 43.1714 8.41895 42.2654 7.64169 40.8692C7.04189 39.7913 7.13484 38.5051 7.2706 37.4942C7.42075 36.3763 7.74129 34.9216 8.12997 33.1485L8.28818 32.4278C8.76368 30.2585 8.86243 29.6677 8.78818 29.1455C8.73636 28.7816 8.62618 28.4289 8.46201 28.1026C8.2275 27.6368 7.81445 27.2151 6.18955 25.7188L5.29208 24.8926C3.71832 23.4434 2.39211 22.2275 1.51181 21.1875C0.668561 20.1912 -0.210572 18.858 0.0450137 17.2256L0.0791934 17.0342C0.167805 16.5896 0.320842 16.1594 0.533295 15.7578C1.31291 14.2847 2.83645 13.7576 4.11044 13.4795C5.44529 13.1882 7.24604 13.029 9.38681 12.835C10.7183 12.7143 11.5937 12.6335 12.2696 12.5137C12.911 12.4 13.2302 12.2726 13.461 12.1319C13.6417 12.0216 13.8128 11.894 13.9698 11.75C14.1737 11.5631 14.3872 11.2868 14.6788 10.7002C14.9856 10.0831 15.3118 9.26449 15.8048 8.02054C16.6306 5.93684 17.3148 4.20223 17.9786 2.96976C18.597 1.82167 19.5245 0.454774 21.1554 0.103545L21.3956 0.057647Z' fill='%23000'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' width='100%25' height='100%25' overflow='visible' viewBox='0 0 44.2473 43.2528' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.3956 0.057647C21.9584 -0.0325328 22.5342 -0.0166668 23.0929 0.103545C24.7238 0.454639 25.6512 1.82165 26.2696 2.96976C26.9334 4.20218 27.6168 5.93697 28.4425 8.02054C28.9355 9.26455 29.2626 10.083 29.5694 10.7002C29.8609 11.2866 30.0746 11.563 30.2784 11.75C30.4353 11.8939 30.6057 12.0217 30.7862 12.1319C31.0171 12.2727 31.337 12.3999 31.9786 12.5137C32.6546 12.6335 33.5299 12.7143 34.8614 12.835C37.0021 13.029 38.8029 13.1882 40.1378 13.4795C41.3322 13.7402 42.7452 14.2205 43.5597 15.4932L43.7149 15.7578L43.8018 15.9317C43.9972 16.3411 44.132 16.7771 44.2022 17.2256C44.4579 18.8581 43.5788 20.1912 42.7354 21.1875C41.8551 22.2275 40.5298 23.4435 38.9561 24.8926L38.0587 25.7188C36.4336 27.2152 36.0207 27.6367 35.7862 28.1026C35.622 28.4289 35.5119 28.7816 35.4601 29.1455C35.3858 29.6677 35.4846 30.2586 35.9601 32.4278L36.1173 33.1485C36.5059 34.9215 36.8265 36.3764 36.9767 37.4942C37.1124 38.5052 37.2064 39.7913 36.6065 40.8692C35.8292 42.2654 34.3896 43.1715 32.7862 43.2491C31.5428 43.309 30.4335 42.6349 29.6036 42.0596C28.6821 41.4208 27.5399 40.4759 26.1495 39.3291C25.1917 38.5391 24.5543 38.0159 24.0304 37.6446C23.5265 37.2876 23.2395 37.155 23.0186 37.0909C22.4338 36.9213 21.8134 36.9211 21.2286 37.0909C21.0078 37.155 20.7212 37.2879 20.2179 37.6446C19.6939 38.0159 19.0565 38.5392 18.0987 39.3291C16.7082 40.476 15.5661 41.4208 14.6446 42.0596C13.8146 42.6349 12.7055 43.3091 11.462 43.2491C9.85874 43.1714 8.41895 42.2654 7.64169 40.8692C7.04189 39.7913 7.13484 38.5051 7.2706 37.4942C7.42075 36.3763 7.74129 34.9216 8.12997 33.1485L8.28818 32.4278C8.76368 30.2585 8.86243 29.6677 8.78818 29.1455C8.73636 28.7816 8.62618 28.4289 8.46201 28.1026C8.2275 27.6368 7.81445 27.2151 6.18955 25.7188L5.29208 24.8926C3.71832 23.4434 2.39211 22.2275 1.51181 21.1875C0.668561 20.1912 -0.210572 18.858 0.0450137 17.2256L0.0791934 17.0342C0.167805 16.5896 0.320842 16.1594 0.533295 15.7578C1.31291 14.2847 2.83645 13.7576 4.11044 13.4795C5.44529 13.1882 7.24604 13.029 9.38681 12.835C10.7183 12.7143 11.5937 12.6335 12.2696 12.5137C12.911 12.4 13.2302 12.2726 13.461 12.1319C13.6417 12.0216 13.8128 11.894 13.9698 11.75C14.1737 11.5631 14.3872 11.2868 14.6788 10.7002C14.9856 10.0831 15.3118 9.26449 15.8048 8.02054C16.6306 5.93684 17.3148 4.20223 17.9786 2.96976C18.597 1.82167 19.5245 0.454774 21.1554 0.103545L21.3956 0.057647Z' fill='%23000'/%3E%3C/svg%3E") no-repeat center / contain;
+    }
+    .vv-stars-empty i {
+      background: #fff;
+      opacity: 0.28;
+    }
+    .vv-stars-filled {
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+    }
+    .vv-stars-filled i {
+      background: var(--grad-gold-btn);
+    }
+
+    .vv-ov-score {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 36px;
+      color: #fff;
+      margin-top: 6px;
+      line-height: 1;
+    }
+
+
+
+    /* ══════════════════════════════════
+       CARD FOOTER (step 3: avatar under photo + info)
+       ══════════════════════════════════ */
+    .vv-card-footer {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      position: relative;
+      z-index: 5;        /* behind the card (z-index: 2) */
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.35s ease 0.25s, max-height 0.45s ease 0.15s;
+    }
+    .vv-wrap.selected .vv-card-footer {
+      opacity: 1;
+      max-height: 90px;
+    }
+
+    .vv-footer-avatar {
+      width: 65px;
+    height: 65px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      margin-left: 10px;
+    }
+    .vv-footer-avatar img {
+      width: 100%;
+      height: 100%;
+          padding: 6px;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .vv-footer-meta {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 12px 0 10px;
+    }
+    .vv-footer-name {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+    }
+    .vv-footer-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+    }
+    .vv-footer-rating i {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      background: var(--grad-gold-btn);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' width='100%25' height='100%25' overflow='visible' viewBox='0 0 44.2473 43.2528' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.3956 0.057647C21.9584 -0.0325328 22.5342 -0.0166668 23.0929 0.103545C24.7238 0.454639 25.6512 1.82165 26.2696 2.96976C26.9334 4.20218 27.6168 5.93697 28.4425 8.02054C28.9355 9.26455 29.2626 10.083 29.5694 10.7002C29.8609 11.2866 30.0746 11.563 30.2784 11.75C30.4353 11.8939 30.6057 12.0217 30.7862 12.1319C31.0171 12.2727 31.337 12.3999 31.9786 12.5137C32.6546 12.6335 33.5299 12.7143 34.8614 12.835C37.0021 13.029 38.8029 13.1882 40.1378 13.4795C41.3322 13.7402 42.7452 14.2205 43.5597 15.4932L43.7149 15.7578L43.8018 15.9317C43.9972 16.3411 44.132 16.7771 44.2022 17.2256C44.4579 18.8581 43.5788 20.1912 42.7354 21.1875C41.8551 22.2275 40.5298 23.4435 38.9561 24.8926L38.0587 25.7188C36.4336 27.2152 36.0207 27.6367 35.7862 28.1026C35.622 28.4289 35.5119 28.7816 35.4601 29.1455C35.3858 29.6677 35.4846 30.2586 35.9601 32.4278L36.1173 33.1485C36.5059 34.9215 36.8265 36.3764 36.9767 37.4942C37.1124 38.5052 37.2064 39.7913 36.6065 40.8692C35.8292 42.2654 34.3896 43.1715 32.7862 43.2491C31.5428 43.309 30.4335 42.6349 29.6036 42.0596C28.6821 41.4208 27.5399 40.4759 26.1495 39.3291C25.1917 38.5391 24.5543 38.0159 24.0304 37.6446C23.5265 37.2876 23.2395 37.155 23.0186 37.0909C22.4338 36.9213 21.8134 36.9211 21.2286 37.0909C21.0078 37.155 20.7212 37.2879 20.2179 37.6446C19.6939 38.0159 19.0565 38.5392 18.0987 39.3291C16.7082 40.476 15.5661 41.4208 14.6446 42.0596C13.8146 42.6349 12.7055 43.3091 11.462 43.2491C9.85874 43.1714 8.41895 42.2654 7.64169 40.8692C7.04189 39.7913 7.13484 38.5051 7.2706 37.4942C7.42075 36.3763 7.74129 34.9216 8.12997 33.1485L8.28818 32.4278C8.76368 30.2585 8.86243 29.6677 8.78818 29.1455C8.73636 28.7816 8.62618 28.4289 8.46201 28.1026C8.2275 27.6368 7.81445 27.2151 6.18955 25.7188L5.29208 24.8926C3.71832 23.4434 2.39211 22.2275 1.51181 21.1875C0.668561 20.1912 -0.210572 18.858 0.0450137 17.2256L0.0791934 17.0342C0.167805 16.5896 0.320842 16.1594 0.533295 15.7578C1.31291 14.2847 2.83645 13.7576 4.11044 13.4795C5.44529 13.1882 7.24604 13.029 9.38681 12.835C10.7183 12.7143 11.5937 12.6335 12.2696 12.5137C12.911 12.4 13.2302 12.2726 13.461 12.1319C13.6417 12.0216 13.8128 11.894 13.9698 11.75C14.1737 11.5631 14.3872 11.2868 14.6788 10.7002C14.9856 10.0831 15.3118 9.26449 15.8048 8.02054C16.6306 5.93684 17.3148 4.20223 17.9786 2.96976C18.597 1.82167 19.5245 0.454774 21.1554 0.103545L21.3956 0.057647Z' fill='%23000'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' width='100%25' height='100%25' overflow='visible' viewBox='0 0 44.2473 43.2528' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.3956 0.057647C21.9584 -0.0325328 22.5342 -0.0166668 23.0929 0.103545C24.7238 0.454639 25.6512 1.82165 26.2696 2.96976C26.9334 4.20218 27.6168 5.93697 28.4425 8.02054C28.9355 9.26455 29.2626 10.083 29.5694 10.7002C29.8609 11.2866 30.0746 11.563 30.2784 11.75C30.4353 11.8939 30.6057 12.0217 30.7862 12.1319C31.0171 12.2727 31.337 12.3999 31.9786 12.5137C32.6546 12.6335 33.5299 12.7143 34.8614 12.835C37.0021 13.029 38.8029 13.1882 40.1378 13.4795C41.3322 13.7402 42.7452 14.2205 43.5597 15.4932L43.7149 15.7578L43.8018 15.9317C43.9972 16.3411 44.132 16.7771 44.2022 17.2256C44.4579 18.8581 43.5788 20.1912 42.7354 21.1875C41.8551 22.2275 40.5298 23.4435 38.9561 24.8926L38.0587 25.7188C36.4336 27.2152 36.0207 27.6367 35.7862 28.1026C35.622 28.4289 35.5119 28.7816 35.4601 29.1455C35.3858 29.6677 35.4846 30.2586 35.9601 32.4278L36.1173 33.1485C36.5059 34.9215 36.8265 36.3764 36.9767 37.4942C37.1124 38.5052 37.2064 39.7913 36.6065 40.8692C35.8292 42.2654 34.3896 43.1715 32.7862 43.2491C31.5428 43.309 30.4335 42.6349 29.6036 42.0596C28.6821 41.4208 27.5399 40.4759 26.1495 39.3291C25.1917 38.5391 24.5543 38.0159 24.0304 37.6446C23.5265 37.2876 23.2395 37.155 23.0186 37.0909C22.4338 36.9213 21.8134 36.9211 21.2286 37.0909C21.0078 37.155 20.7212 37.2879 20.2179 37.6446C19.6939 38.0159 19.0565 38.5392 18.0987 39.3291C16.7082 40.476 15.5661 41.4208 14.6446 42.0596C13.8146 42.6349 12.7055 43.3091 11.462 43.2491C9.85874 43.1714 8.41895 42.2654 7.64169 40.8692C7.04189 39.7913 7.13484 38.5051 7.2706 37.4942C7.42075 36.3763 7.74129 34.9216 8.12997 33.1485L8.28818 32.4278C8.76368 30.2585 8.86243 29.6677 8.78818 29.1455C8.73636 28.7816 8.62618 28.4289 8.46201 28.1026C8.2275 27.6368 7.81445 27.2151 6.18955 25.7188L5.29208 24.8926C3.71832 23.4434 2.39211 22.2275 1.51181 21.1875C0.668561 20.1912 -0.210572 18.858 0.0450137 17.2256L0.0791934 17.0342C0.167805 16.5896 0.320842 16.1594 0.533295 15.7578C1.31291 14.2847 2.83645 13.7576 4.11044 13.4795C5.44529 13.1882 7.24604 13.029 9.38681 12.835C10.7183 12.7143 11.5937 12.6335 12.2696 12.5137C12.911 12.4 13.2302 12.2726 13.461 12.1319C13.6417 12.0216 13.8128 11.894 13.9698 11.75C14.1737 11.5631 14.3872 11.2868 14.6788 10.7002C14.9856 10.0831 15.3118 9.26449 15.8048 8.02054C16.6306 5.93684 17.3148 4.20223 17.9786 2.96976C18.597 1.82167 19.5245 0.454774 21.1554 0.103545L21.3956 0.057647Z' fill='%23000'/%3E%3C/svg%3E") no-repeat center / contain;
+    }
+
+    /* ══════════════════════════════════
+       FEEDBACK SECTION (step 3)
+       ══════════════════════════════════ */
+    .vv-feedback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 0 0 24px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.4s ease 0.5s, transform 0.4s ease 0.5s;
+      pointer-events: none;
+    }
+    .vv-feedback.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .vv-feedback-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      text-align: center;
+    }
+
+    /* ── Radio list ── */
+    .vv-radio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 61%;
+    }
+   
+    .vv-radio-item {    
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--clr-cream-light);
+    border-radius: 30px;
+    padding: 6px 6px 6px 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.15s;
+    }
+
+    .vv-radio-item.checked { border-color: var(--clr-gold); }
+
+    .vv-radio-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 3px solid var(--clr-brown-deep);
+      background: var(--clr-cream-light);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .vv-radio-item.checked .vv-radio-dot {
+    background: var(--clr-coral-light);;
+    }
+    .vv-radio-dot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: none;
+    }
+    .vv-radio-item.icon .vv-radio-dot {
+      border: none;
+      background: transparent;
+    }
+    .vv-radio-item.icon .vv-radio-dot img { display: block; }
+
+    .vv-radio-label {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--clr-brown-700);
+      white-space: nowrap;
+    }
+
+
+    /* ══ Currency Bar ══════════════════════════════════════════ */
+    .vv-currency-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-bottom: 8px;
+      height: 76px;
+      transform: translateY(-100%);
+      transition: transform 0.5s cubic-bezier(0.34,1.3,0.64,1);
+      pointer-events: none;
+    }
+    .vv-currency-bar.open { transform: translateY(0); }
+    .vv-cb-inner {
+      background: #fff;
+      border-radius: 40px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 28px rgba(232,130,107,0.45);
+    }
+    .vv-cb-item {
+      display: flex; align-items: center; gap: 5px;
+      position: relative;
+    }
+    .vv-cb-divider { width: 1px; height: 22px; background: rgba(101,77,78,0.12); }
+    .vv-cb-item img { width: 28px; height: 28px; object-fit: contain; }
+    .vv-cb-item span {
+      font-family: var(--font); font-weight: 600; font-size: 13px;
+      color: var(--clr-darkest);
+    }
+    .vv-cb-shop {
+      position: absolute; bottom: -5px; right: -5px;
+      width: 14px; height: 14px;
+      background: var(--clr-teal);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: #fff; font-weight: 900; line-height: 1;
+    }
+
+    /* ══ Side Panels — badge + panel structure (mirrors venue-rewards.html) ══ */
+
+    /* ── Design Pass panel ── */
+    .vv-panel-pass {
+      position: absolute;
+      top: 70px; left: 0;
+      width: 108px; height: 78px;
+      transform: translateX(-114px);
+      transition: transform 0.45s cubic-bezier(0.34, 1.2, 0.64, 1) 0s;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .vv-panel-pass.open { transform: translateX(0); pointer-events: auto; }
+
+    .vv-pp-badge {
+      position: absolute;
+      left: 50%; top: 0;
+      transform: translateX(-50%);
+      width: 40px; height: 38px;
+      background: #7d81c9;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 2;
+    }
+    .vv-pp-badge .vv-pp-starburst {
+      position: absolute;
+      width: 58px; height: 58px;
+      object-fit: contain;
+      animation: spin 10s linear infinite;
+      opacity: 0.5;
+    }
+    .vv-pp-badge .vv-pp-icon {
+      position: relative; width: 22px; height: 22px;
+      object-fit: contain; z-index: 1;
+    }
+    .vv-pp-panel {
+      position: absolute;
+      left: 0; top: 11px;
+      width: 108px; height: 62px;
+      background: linear-gradient(to bottom, #7d81c9, white);
+      border-radius: 0 15px 15px 0;
+      border-top: 2px solid white; border-right: 2px solid white; border-bottom: 2px solid white;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 6px 8px;
+    }
+    .vv-pp-panel-starburst {
+      position: absolute;
+      width: 200px; height: 200px;
+      left: 50%; top: 100%;
+      transform: translate(-50%, -20%) rotate(90deg);
+      opacity: 0.12; pointer-events: none;
+    }
+    .vv-pp-label {
+      position: relative; z-index: 1;
+      font-family: var(--font); font-weight: 700;
+      font-size: 11px; color: #282e92;
+      text-align: center;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.08);
+    }
+
+    /* ── Studio Progress panel (exact mirror of venue-rewards .studio-modal) ── */
+    .vv-panel-studio {
+      position: absolute;
+      top: 158px; left: 0;
+      width: 108px; height: 78px;
+      transform: translateX(-114px);
+      transition: transform 0.45s cubic-bezier(0.34, 1.2, 0.64, 1) 0.14s;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .vv-panel-studio.open { transform: translateX(0); pointer-events: auto; }
+
+    /* Orange star badge */
+    .vv-sm-badge {
+      position: absolute;
+      left: 50%; top: 0;
+      transform: translateX(-50%);
+      width: 40px; height: 38px;
+      background: #f6ad68;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 2;
+    }
+    .vv-sm-badge .vv-sm-starburst {
+      position: absolute;
+      width: 58px; height: 58px;
+      object-fit: contain;
+      animation: spin 10s linear infinite;
+    }
+    .vv-sm-badge .vv-sm-star {
+      position: relative; width: 22px; height: 22px;
+      object-fit: contain; z-index: 1;
+    }
+    /* Gold→white progress panel */
+    .vv-sm-panel {
+      position: absolute;
+      left: 0; top: 11px;
+      width: 108px; height: 82px;
+      background: linear-gradient(to bottom, #ffc236, white);
+      border-radius: 0 15px 15px 0;
+      border-top: 2px solid white; border-right: 2px solid white; border-bottom: 2px solid white;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 6px 6px;
+    }
+
+    .vv-sm-panel-st-label{
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    text-align: center;
+    color: var(--clr-brown-dark);
+    }
+    .vv-sm-panel-starburst {
+      position: absolute;
+      width: 200px; height: 200px;
+      left: 50%; top: 100%;
+      transform: translate(-50%, -20%) rotate(90deg);
+      opacity: 0.15; pointer-events: none;
+    }
+    .vv-sm-xp-row {
+      position: relative;
+      width: 100%; height: 20px;
+      display: flex; align-items: center; gap: 4px;
+      z-index: 1;
+    }
+    .vv-sm-xp-icon {
+      width: 20px; height: 20px;
+      background: #fff6df;
+      border-radius: 6px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .vv-sm-xp-icon img { width: 15px; height: 15px; object-fit: contain; }
+    .vv-sm-xp-bar {
+      flex: 1; height: 20px;
+      background: #7c6869;
+      border-radius: 10px; overflow: hidden; position: relative;
+    }
+    .vv-sm-xp-fill {
+      position: absolute; top: 0; left: 0; bottom: 0;
+      width: 65%;
+      background: #f59e4d;
+      border-radius: 10px;
+      transition: width 1.2s ease;
+    }
+    .vv-sm-xp-fill.go { width: 70%; }
+    .vv-sm-xp-text {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font); font-weight: 700;
+      font-size: 9px; color: white;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+    }
+
+    /* ══ Reward Modal ══════════════════════════════════════════ */
+    .vv-reward-overlay {
+      position: absolute; inset: 0; z-index: 50;
+      background: rgba(101,77,78,0.82);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .vv-reward-overlay.open { opacity: 1; pointer-events: auto; }
+    .vv-tap-continue {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      text-decoration: none;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    .vv-tap-continue.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .vv-reward-modal {
+      background: #fff;
+      border-radius: 40px;
+      width: 308px;
+      padding: 74px 20px 32px;
+      position: relative;
+      margin-top: 72px;
+      transform: scale(0.82) translateY(24px);
+      transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .vv-reward-overlay.open .vv-reward-modal { transform: scale(1) translateY(0); }
+    .vv-rm-av-wrap {
+    position: absolute;
+    top: -58px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0px 0px 0px 7px rgba(255, 255, 255, 1);
+    border-radius: 50%;
+    }
+    .vv-rm-av-frame {
+      width: 112px; height: 112px; border-radius: 50%;
+       overflow: hidden; flex-shrink: 0;
+    }
+    .vv-rm-av-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .vv-rm-av-fill {
+      position: absolute;
+      width: 120px; height: 120px;
+      top: -4px; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+    .vv-rm-av-fill .av-track {
+      fill: none;
+      stroke: rgba(178, 166, 166, 1);
+      stroke-width: 7;
+    }
+    .vv-rm-av-fill .av-arc {
+      fill: none;
+      stroke: #7ab5cf;
+      stroke-width: 7;
+      stroke-linecap: round;
+      transform: rotate(90deg);
+      transform-origin: 50% 50%;
+      /* circumference = 2π×55 ≈ 345.6 */
+      stroke-dasharray: 345.6;
+      stroke-dashoffset: 276.5; /* 100% − 20% = 80% × 345.6 */
+      transition: stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .vv-rm-level {
+    background: #7ab5cf;
+    color: #fff;
+    font-family: var(--font);
+    font-weight: 900;
+    font-size: 13px;
+    min-width: 32px;
+    height: 27px;
+    border-radius: 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 10px;
+    z-index: 6;
+    bottom: -14px;
+    position: absolute;
+
+    }
+    .vv-rm-title {
+      font-family: var(--font); font-weight: 700; font-size: 22px;
+      color: var(--clr-coral-light); text-align: center; margin-bottom: 10px;
+    }
+    .vv-rm-items {
+      display: flex; align-items: flex-end; justify-content: center; gap: 4px;
+    }
+    .vv-rm-item { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+    .vv-rm-item img { width: 52px; height: 52px; object-fit: contain; }
+    .vv-rm-item:first-child img { width: 60px; height: 60px; }
+    .vv-rm-item span {
+      font-family: var(--font); font-weight: 700; font-size: 17px; color: var(--clr-darkest);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone vv-phone">
+    <div class="vv-layout">
+
+      <!-- ── Status Bar ── -->
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <a href="index.html" class="status-scenario-link">change scenario</a>
+        <div class="status-icons">
+          <img src="figma-assets/e025e31f-c0ad-4104-9ae8-7f8dfc275320.svg" alt="signal" style="filter:brightness(0) invert(1)">
+          <img src="figma-assets/c8640fc1-aca5-43e9-8a51-31ecae87039b.svg" alt="wifi" style="filter:brightness(0) invert(1)">
+          <div class="battery">
+            <div class="battery-body" style="border-color:rgba(255,255,255,0.6);">
+              <div style="position:absolute;inset:1.5px;background:#fff;border-radius:1px;"></div>
+            </div>
+            <div class="battery-cap" style="background:rgba(255,255,255,0.6);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Top Bar ── -->
+      <div class="vv-top">
+        <a class="vv-back" href="venue-event-tab.html" aria-label="back">
+          <img src="figma-assets/6b749a28-1f0c-4bcb-bca0-4a8619a23c37.svg" alt="back">
+        </a>
+        <span class="vv-counter">4/5</span>
+      </div>
+
+      <!-- ── Subtitle ── -->
+      <div class="vv-subtitle">
+        Vote for your favorite <strong>Comfy Bedscape</strong>
+      </div>
+
+      <!-- ── Cards + Feedback ── -->
+      <div class="vv-scroll" id="vvScroll">
+
+        <!-- Card 1 — rating 4.00 -->
+        <div class="vv-wrap" id="card1" onclick="tapCard(this)">
+          <div class="vv-card">
+            <img class="vv-photo" src="figma-assets/1dcce490-8695-4726-975e-f9dad0ce63bb.jpg" alt="design 1">
+            <div class="vv-card-overlay">
+              <div class="vv-ov-avatar">
+                <img src="avatar-12.jpg" alt="">
+              </div>
+              <div class="vv-ov-name">Maggy</div>
+              <div class="vv-stars-bar">
+                <div class="vv-stars-empty">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+                <div class="vv-stars-filled" style="width:80%">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+              </div>
+              <div class="vv-ov-score">4.00</div>
+            </div>
+          </div>
+          <!-- Footer: avatar tucks under photo, info to the right -->
+          <div class="vv-card-footer">
+            <div class="vv-footer-avatar">
+              <img src="avatar-12.jpg" alt="">
+            </div>
+            <div class="vv-footer-meta">
+              <span class="vv-footer-name">Maggy</span>
+              <div class="vv-footer-rating">
+                <i></i>
+                4.00
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 — rating 4.56 -->
+        <div class="vv-wrap" id="card2" onclick="tapCard(this)">
+          <div class="vv-card">
+            <img class="vv-photo" src="figma-assets/1dcce490-8695-4726-975e-f9dad0ce63bb.jpg" alt="design 2">
+            <div class="vv-card-overlay">
+              <div class="vv-ov-avatar">
+                <img src="avatar-6.jpg" alt="">
+              </div>
+              <div class="vv-ov-name">Mel</div>
+              <div class="vv-stars-bar">
+                <div class="vv-stars-empty">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+                <div class="vv-stars-filled" style="width:91.2%">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+              </div>
+              <div class="vv-ov-score">4.56</div>
+            </div>
+          </div>
+          <div class="vv-card-footer">
+            <div class="vv-footer-avatar">
+              <img src="avatar-6.jpg" alt="">
+            </div>
+            <div class="vv-footer-meta">
+              <span class="vv-footer-name">Maggy</span>
+              <div class="vv-footer-rating">
+                <i></i>
+                4.56
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Feedback section (step 3) ── -->
+        <div class="vv-feedback" id="vvFeedback">
+          <div class="vv-feedback-title">What did you enjoyed?</div>
+          <div class="vv-radio-list">
+
+            <div class="vv-radio-item" onclick="selectRadio(this)">
+              <div class="vv-radio-dot"></div>
+              <span class="vv-radio-label">Well-composed</span>
+            </div>
+
+            <div class="vv-radio-item" onclick="selectRadio(this)">
+              <div class="vv-radio-dot"></div>
+              <span class="vv-radio-label">Great use of colour</span>
+            </div>
+
+            <div class="vv-radio-item" onclick="selectRadio(this)">
+              <div class="vv-radio-dot"></div>
+              <span class="vv-radio-label">Lighting</span>
+            </div>
+
+            <div class="vv-radio-item" onclick="selectRadio(this)">
+              <div class="vv-radio-dot"></div>
+              <span class="vv-radio-label">Material mix</span>
+            </div>
+
+            <div class="vv-radio-item" onclick="selectRadio(this)">
+              <div class="vv-radio-dot"></div>
+              <span class="vv-radio-label">Storytelling</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- end scroll -->
+
+    </div><!-- end vv-layout -->
+
+    <!-- ── Currency Bar ── -->
+    <div id="vvCurrencyBar" class="vv-currency-bar">
+      <div class="vv-cb-inner">
+        <div class="vv-cb-item">
+          <img src="figma-assets/657014b2-18c2-467f-bf99-3b4ee2860869.png" alt="coins">
+          <span id="vvCoinCount">150K</span>
+          <div class="vv-cb-shop">+</div>
+        </div>
+        <div class="vv-cb-divider"></div>
+        <div class="vv-cb-item">
+          <img src="figma-assets/a225e0df-78c3-4665-b34d-43badac6fae1.png" alt="gems">
+          <span>150K</span>
+          <div class="vv-cb-shop">+</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Design Pass Side Panel ── -->
+    <div id="vvPanelPass" class="vv-panel-pass">
+      <!-- Purple badge -->
+      <div class="vv-pp-badge">
+        <img class="vv-pp-starburst" src="figma-assets/a16c8e6e-5188-423d-87bc-494f3335a5b5.svg" alt="">
+        <img class="vv-pp-icon" src="figma-assets/91cdb47a-246d-4dab-9583-0bfb6dde2e35.svg" alt="">
+      </div>
+      <!-- Purple→white panel -->
+      <div class="vv-pp-panel">
+        <img class="vv-pp-panel-starburst" src="figma-assets/a16c8e6e-5188-423d-87bc-494f3335a5b5.svg" alt="">
+        <span class="vv-pp-label">13D 14h</span>
+      </div>
+    </div>
+
+    <!-- ── Studio Progress Side Panel ── -->
+    <div id="vvPanelStudio" class="vv-panel-studio">
+      <!-- Orange star badge -->
+      <div class="vv-sm-badge">
+        <img class="vv-sm-starburst" src="figma-assets/e8a5bad8-110a-481e-9729-cad83e3590e8.svg" alt="">
+        <img class="vv-sm-star" src="figma-assets/222dfe49-b571-45a6-a6d0-b759f64ced80.svg" alt="">
+      </div>
+      <!-- Gold→white progress panel -->
+      <div class="vv-sm-panel">
+        
+          <div class="vv-sm-panel-st-label">Casa Bloom</div>
+        <img class="vv-sm-panel-starburst" src="figma-assets/e00e9ff0-429c-4783-a987-3d54763ccc47.svg" alt="">
+        <div class="vv-sm-xp-row">
+          <div class="vv-sm-xp-icon">
+            <img src="figma-assets/9240d369-b238-45be-98b2-5e46218cca99.png" alt="">
+          </div>
+          <div class="vv-sm-xp-bar">
+            <div class="vv-sm-xp-fill" id="vvSmXpFill"></div>
+            <div class="vv-sm-xp-text">13/20</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Reward Modal ── -->
+    <div id="vvRewardOverlay" class="vv-reward-overlay">
+      <div class="vv-reward-modal">
+        <div class="vv-rm-av-wrap">
+          <div class="vv-rm-av-frame">
+            <img id="vvRmAvatar" src="avatar-beth.jpg" alt="">
+          </div>
+          <svg class="vv-rm-av-fill" viewBox="0 0 120 120">
+            <circle class="av-track" cx="60" cy="60" r="55"/>
+            <circle class="av-arc" id="vvAvFillArc" cx="60" cy="60" r="55"/>
+          </svg>
+          <div class="vv-rm-level" id="vvRmLevel">12</div>
+        </div>
+        <div class="vv-rm-title">Voting reward:</div>
+        <div class="vv-rm-items">
+          <div class="vv-rm-item" id="vvRmXp">
+            <img src="figma-assets/89625274-438b-4f19-8273-e4bd250e9b06.png" alt="">
+            <span>50</span>
+          </div>
+          <div class="vv-rm-item" id="vvRmKey">
+            <img src="figma-assets/fb5a3571-ad8a-4ad4-b71e-12fea3cddb6c.png" alt="">
+            <span>1</span>
+          </div>
+          <div class="vv-rm-item" id="vvRmPass">
+            <img src="figma-assets/3c732fdc-8322-4fa5-8222-cd573bca98c7.png" alt="">
+            <span>3</span>
+          </div>
+        </div>
+      </div>
+      <a id="vvTapContinue" class="vv-tap-continue" href="venue-event-tab.html">Tap to continue</a>
+    </div>
+
+  </div><!-- end vv-phone -->
+
+  <script>
+    let selectedWrap = null;
+    let locked = false;
+
+    function tapCard(wrap) {
+      if (locked) return;
+      const all = document.querySelectorAll('.vv-wrap');
+      const anyRevealed = [...all].some(w => w.classList.contains('revealed'));
+
+      if (!anyRevealed) {
+        // Step 2: reveal both overlays simultaneously
+        locked = true;
+        selectedWrap = wrap;
+        all.forEach(w => w.classList.add('revealed'));
+
+        // Step 3 after delay
+        setTimeout(transitionToStep3, 1400);
+      }
+    }
+
+    function transitionToStep3() {
+      const all = document.querySelectorAll('.vv-wrap');
+
+      all.forEach(w => {
+        if (w === selectedWrap) {
+          w.classList.add('selected');
+          w.onclick = null;
+        } else {
+          // Animate height collapse
+          const h = w.offsetHeight;
+          w.style.maxHeight = h + 'px';
+          w.offsetHeight; // force reflow
+          w.style.transition = 'max-height 0.5s ease, opacity 0.35s ease, margin-bottom 0.5s ease';
+          w.style.maxHeight = '0';
+          w.style.opacity = '0';
+          w.style.marginBottom = '-16px';
+          w.style.overflow = 'hidden';
+          w.onclick = null;
+        }
+      });
+
+      // Enable scroll and reveal feedback
+      const scroll = document.getElementById('vvScroll');
+      scroll.classList.add('scrollable');
+
+      setTimeout(() => {
+        document.getElementById('vvFeedback').classList.add('visible');
+        scroll.scrollTo({ top: scroll.scrollHeight, behavior: 'smooth' });
+        locked = false;
+      }, 300);
+    }
+
+    function selectRadio(el) {
+      document.querySelectorAll('.vv-radio-item').forEach(r => r.classList.remove('checked'));
+      el.classList.add('checked');
+
+      const dot    = el.querySelector('.vv-radio-dot');
+      const avatar = selectedWrap ? selectedWrap.querySelector('.vv-footer-avatar') : null;
+      if (dot && avatar) launchHeart(dot, avatar);
+    }
+
+    function launchHeart(fromEl, toEl) {
+      const heart = document.createElement('div');
+      heart.textContent = '♥';
+      heart.style.cssText = [
+        'position:fixed',
+        'font-size:35px',
+        'color:var(--clr-coral-light)',
+        'pointer-events:none',
+        'z-index:9999',
+        'line-height:1',
+        'will-change:transform,opacity',
+      ].join(';');
+      document.body.appendChild(heart);
+
+      const fr = fromEl.getBoundingClientRect();
+      const to = toEl.getBoundingClientRect();
+      const sx = fr.left + fr.width  / 2;
+      const sy = fr.top  + fr.height / 2;
+      const ex = to.left + to.width  / 2;
+      const ey = to.top  + to.height / 2;
+
+      const cpx = sx - 50;
+      const cpy = Math.min(sy, ey) - 70;
+
+      const duration = 620;
+      let t0 = null;
+
+      function step(ts) {
+        if (!t0) t0 = ts;
+        const raw = Math.min((ts - t0) / duration, 1);
+        const t   = 1 - Math.pow(1 - raw, 3);
+
+        const x = (1-t)*(1-t)*sx + 2*(1-t)*t*cpx + t*t*ex;
+        const y = (1-t)*(1-t)*sy + 2*(1-t)*t*cpy + t*t*ey;
+
+        heart.style.left      = (x - 10) + 'px';
+        heart.style.top       = (y - 10) + 'px';
+        heart.style.opacity   = raw < 0.75 ? 1 : 1 - (raw - 0.75) / 0.25;
+        heart.style.transform = `scale(${1.2 - raw * 0.5})`;
+
+        if (raw < 1) {
+          requestAnimationFrame(step);
+        } else {
+          heart.remove();
+          burstHearts(toEl);
+          setTimeout(collapseUnselectedRadios, 180);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function burstHearts(avatarEl) {
+      const rect = avatarEl.getBoundingClientRect();
+      const cx = rect.left + rect.width  / 2;
+      const cy = rect.top  + rect.height / 2;
+      const count = 7;
+
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.textContent = '♥';
+        const size = 8 + Math.random() * 10;
+        const angle = (i / count) * Math.PI * 2 + Math.random() * 0.4;
+        const dist  = 28 + Math.random() * 22;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 10;
+        const delay = i * 30;
+
+        p.style.cssText = [
+          'position:fixed',
+          `font-size:${size}px`,
+          'color:var(--clr-coral-light)',
+          'pointer-events:none',
+          'z-index:9998',
+          'line-height:1',
+          `left:${cx - size / 2}px`,
+          `top:${cy - size / 2}px`,
+          'opacity:0',
+          'will-change:transform,opacity',
+        ].join(';');
+        document.body.appendChild(p);
+
+        const duration = 520 + Math.random() * 160;
+        let t0 = null;
+
+        setTimeout(() => {
+          requestAnimationFrame(function step(ts) {
+            if (!t0) t0 = ts;
+            const raw = Math.min((ts - t0) / duration, 1);
+            const ease = 1 - Math.pow(1 - raw, 2);
+            p.style.transform = `translate(${dx * ease}px, ${dy * ease}px) scale(${1 - raw * 0.4})`;
+            p.style.opacity   = raw < 0.4 ? raw / 0.4 : 1 - (raw - 0.4) / 0.6;
+            if (raw < 1) requestAnimationFrame(step);
+            else p.remove();
+          });
+        }, delay);
+      }
+    }
+
+    function collapseUnselectedRadios() {
+      const checked = document.querySelector('.vv-radio-item.checked');
+      if (!checked) return;
+      const checkedRect = checked.getBoundingClientRect();
+      const others = [...document.querySelectorAll('.vv-radio-item:not(.checked)')];
+
+      others.forEach(item => {
+        const r = item.getBoundingClientRect();
+        const dy = checkedRect.top - r.top;
+        const dx = checkedRect.left - r.left;
+        item.style.transition = 'transform 0.38s cubic-bezier(0.4,0,0.2,1), opacity 0.32s ease';
+        item.style.transformOrigin = 'center center';
+        requestAnimationFrame(() => {
+          item.style.transform = `translate(${dx * 0.6}px, ${dy * 0.6}px) scale(0.7)`;
+          item.style.opacity   = '0';
+        });
+        setTimeout(() => { item.style.display = 'none'; }, 400);
+      });
+
+      setTimeout(showRewardModal, 750);
+    }
+
+    /* ── Reward modal ── */
+    function showRewardModal() {
+      document.getElementById('vvRewardOverlay').classList.add('open');
+      setTimeout(startAutoClaim, 1500);
+    }
+
+    /* ── Icon constants ── */
+    const ICON_PASS = 'figma-assets/3c732fdc-8322-4fa5-8222-cd573bca98c7.png';
+    const ICON_KEY  = 'figma-assets/fb5a3571-ad8a-4ad4-b71e-12fea3cddb6c.png';
+
+    /* ── Two-phase: pop at source → float → fly to dest ── */
+    function flyIconFloatThenFly(fromEl, toEl, iconSrc, spawnDelay, onDone) {
+      setTimeout(() => {
+        const SIZE = 28;
+        const img  = document.createElement('img');
+        img.src = iconSrc;
+        img.style.cssText = [
+          'position:fixed',
+          `width:${SIZE}px`, `height:${SIZE}px`,
+          'object-fit:contain',
+          'pointer-events:none',
+          'z-index:9999',
+          'opacity:0',
+          'will-change:transform,opacity',
+        ].join(';');
+        document.body.appendChild(img);
+
+        const fr = fromEl.getBoundingClientRect();
+        // slight random scatter around source
+        const scatter = () => (Math.random() - 0.5) * 24;
+        const sx = fr.left + fr.width  / 2 + scatter();
+        const sy = fr.top  + fr.height / 2 + scatter();
+
+        // place at source
+        img.style.left = (sx - SIZE / 2) + 'px';
+        img.style.top  = (sy - SIZE / 2) + 'px';
+
+        // Phase 1: pop in + float up
+        const FLOAT_DUR  = 600;
+        const FLOAT_RISE = 18 + Math.random() * 10;
+        let t0 = null;
+
+        function phase1(ts) {
+          if (!t0) t0 = ts;
+          const raw = Math.min((ts - t0) / FLOAT_DUR, 1);
+          const ease = 1 - Math.pow(1 - raw, 3);
+          const scale = raw < 0.4
+            ? raw / 0.4 * 1.25                      // overshoot to 1.25
+            : 1.25 - (raw - 0.4) / 0.6 * 0.25;     // settle to 1.0
+          img.style.opacity   = Math.min(raw / 0.25, 1);
+          img.style.transform = `translate(-50%,-50%) translateY(${-ease * FLOAT_RISE}px) scale(${scale})`;
+          img.style.left = (sx) + 'px';
+          img.style.top  = (sy) + 'px';
+          if (raw < 1) {
+            requestAnimationFrame(phase1);
+          } else {
+            t0 = null;
+            requestAnimationFrame(phase2);
+          }
+        }
+
+        // Phase 2: fly to destination
+        const tor  = toEl.getBoundingClientRect();
+        const ex   = tor.left + tor.width  / 2;
+        const ey   = tor.top  + tor.height / 2;
+        // current visual position after float
+        const startX = sx;
+        const startY = sy - FLOAT_RISE;
+        const cpx = (startX + ex) / 2 - 40;
+        const cpy = Math.min(startY, ey) - 60;
+        const FLY_DUR = 780;
+
+        function phase2(ts) {
+          if (!t0) t0 = ts;
+          const raw = Math.min((ts - t0) / FLY_DUR, 1);
+          const t   = 1 - Math.pow(1 - raw, 3);
+          const x   = (1-t)*(1-t)*startX + 2*(1-t)*t*cpx + t*t*ex;
+          const y   = (1-t)*(1-t)*startY + 2*(1-t)*t*cpy + t*t*ey;
+          img.style.left      = (x) + 'px';
+          img.style.top       = (y) + 'px';
+          img.style.opacity   = raw < 0.7 ? 1 : 1 - (raw - 0.7) / 0.3;
+          img.style.transform = `translate(-50%,-50%) scale(${1 - raw * 0.4})`;
+          if (raw < 1) {
+            requestAnimationFrame(phase2);
+          } else {
+            img.remove();
+            if (onDone) onDone();
+          }
+        }
+
+        requestAnimationFrame(phase1);
+      }, spawnDelay);
+    }
+
+    /* ── Core fly: identical to launchHeart ── */
+    function flyIcon(fromEl, toEl, iconSrc, onDone) {
+      const SIZE = 24;
+      const img  = document.createElement('img');
+      img.src = iconSrc;
+      img.style.cssText = [
+        'position:fixed',
+        `width:${SIZE}px`, `height:${SIZE}px`,
+        'object-fit:contain',
+        'pointer-events:none',
+        'z-index:9999',
+        'will-change:transform,opacity',
+      ].join(';');
+      document.body.appendChild(img);
+
+      const fr  = fromEl.getBoundingClientRect();
+      const tor = toEl.getBoundingClientRect();
+      const sx  = fr.left  + fr.width  / 2;
+      const sy  = fr.top   + fr.height / 2;
+      const ex  = tor.left + tor.width  / 2;
+      const ey  = tor.top  + tor.height / 2;
+      const cpx = sx - 50;
+      const cpy = Math.min(sy, ey) - 70;
+
+      const duration = 620;
+      let t0 = null;
+
+      function step(ts) {
+        if (!t0) t0 = ts;
+        const raw = Math.min((ts - t0) / duration, 1);
+        const t   = 1 - Math.pow(1 - raw, 3);
+        const x   = (1-t)*(1-t)*sx + 2*(1-t)*t*cpx + t*t*ex;
+        const y   = (1-t)*(1-t)*sy + 2*(1-t)*t*cpy + t*t*ey;
+        img.style.left      = (x - SIZE / 2) + 'px';
+        img.style.top       = (y - SIZE / 2) + 'px';
+        img.style.opacity   = raw < 0.75 ? 1 : 1 - (raw - 0.75) / 0.25; 
+        img.style.transform = `scale(${1.2 - raw * 0.5})`;
+        if (raw < 1) {
+          requestAnimationFrame(step);
+        } else {
+          img.remove();
+          if (onDone) onDone();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* ── Auto-claim: XP flies → pass panel → key → studio ── */
+    function startAutoClaim() {
+      document.getElementById('vvAvFillArc').style.strokeDashoffset = '224.6'; /* 35% */
+
+      // XP: pop at source, float, then fly to level badge
+      const XP_TOTAL = 4;
+      const xpSrc  = document.getElementById('vvRmXp');
+      const xpDest = document.getElementById('vvRmLevel');
+      for (let i = 0; i < XP_TOTAL; i++) {
+        flyIconFloatThenFly(
+          xpSrc, xpDest,
+          'figma-assets/89625274-438b-4f19-8273-e4bd250e9b06.png',
+          i * 110,
+          i === XP_TOTAL - 1 ? onXpIconsLanded : null
+        );
+      }
+    }
+
+    function onXpIconsLanded() {
+      setTimeout(() => {
+        document.getElementById('vvPanelPass').classList.add('open');
+        setTimeout(() => {
+          const src  = document.getElementById('vvRmPass');
+          const dest = document.querySelector('#vvPanelPass .vv-pp-badge');
+          flyIconFloatThenFly(src, dest, ICON_PASS, 0, onPassIconLanded);
+        }, 500);
+      }, 260);
+    }
+
+    function onPassIconLanded() {
+      // Open studio panel, then wait for its slide-in before measuring
+      setTimeout(() => {
+        document.getElementById('vvPanelStudio').classList.add('open');
+        setTimeout(() => {
+          const src  = document.getElementById('vvRmKey');
+          const dest = document.querySelector('#vvPanelStudio .vv-sm-badge');
+          flyIconFloatThenFly(src, dest, ICON_KEY, 0, onStudioIconLanded);
+        }, 500);
+      }, 260);
+    }
+
+    function onStudioIconLanded() {
+      const fill = document.getElementById('vvSmXpFill');
+      fill.classList.add('go');
+      fill.addEventListener('transitionend', () => {
+        fill.closest('.vv-sm-xp-bar').querySelector('.vv-sm-xp-text').textContent = '14/20';
+      }, { once: true });
+      setTimeout(() => {
+        document.getElementById('vvTapContinue').classList.add('show');
+      }, 800);
+    }
+
+  </script>
+</body>
+</html>

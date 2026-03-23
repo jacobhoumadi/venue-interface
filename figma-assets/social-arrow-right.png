@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 47.6972 73.5498" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 1042">
+<path id="Exclude" d="M0 0C1.96655e-05 8.4295 6.83321 15.2626 15.2627 15.2627H0V0Z" fill="var(--fill-0, #FFFDFC)"/>
+<path id="Union" d="M8.72168 15.2627C20.7639 15.2628 30.5264 25.0252 30.5264 37.0674C30.5263 49.1095 20.7638 58.872 8.72168 58.8721H0V15.2627H8.72168Z" fill="var(--fill-0, #FFFDFC)"/>
+<path id="Exclude_2" d="M14.6777 58.8721C6.57141 58.8722 0.000170301 65.4435 0 73.5498V58.8721H14.6777Z" fill="var(--fill-0, #FFFDFC)"/>
+</g>
+</svg>

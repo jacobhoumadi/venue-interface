@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 218.491 229.327" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Starburst" opacity="0.3">
+<mask id="mask0_0_371" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-11" y="0" width="230" height="230">
+<circle id="Ellipse 1" cx="103.828" cy="114.663" r="64.7916" stroke="var(--stroke-0, black)" stroke-width="99.7436" stroke-dasharray="16.69 16.69"/>
+</mask>
+<g mask="url(#mask0_0_371)">
+<g id="Rectangle 1">
+<rect y="-71.7402" width="228.899" height="369.759" fill="var(--fill-0, white)" style="mix-blend-mode:overlay"/>
+</g>
+</g>
+</g>
+</svg>

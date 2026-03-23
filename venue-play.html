@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play | Venue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+  <style>
+    /* ── Play page background ── */
+    .play-phone { background: #fedecf; }
+
+    /* ── Play content container (225:8832) ── */
+    .play-content {
+      position: absolute;
+      top: 202px;
+      left: 14px; right: 14px;
+      bottom: 136px;
+      background: linear-gradient(to bottom, #fff 30%, #fae5da 100%);
+      border-radius: 49px;
+      padding: 18px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Chapter header */
+    .play-chapter-header {
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .play-chapter-num {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 12px;
+      color: #ef9180;
+      line-height: 1.2;
+    }
+    .play-chapter-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--clr-darkest);
+      line-height: 1.3;
+    }
+
+    /* Progress nodes row */
+    .play-nodes-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 23px;
+      flex-shrink: 0;
+    }
+    .play-nodes-line {
+      position: absolute;
+       width: 200px;
+      height: 10px;
+      background: linear-gradient(90deg, #84c9c9 0%, rgb(132 201 201) 30%, #e7d7d4 0%, #e7d7d4 100%);
+      border-radius: 8px;
+      z-index: 0;
+    }
+    .play-node-slot {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Checked node — uses Figma image */
+    .play-node-check {
+      position: relative;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play-node-check img{
+      width: 32px; height: 32px;
+      object-fit: contain;
+    }
+    .play-node-check-line {
+      position: absolute;
+      right: 0; 
+      transform: rotate(90deg);
+      width: 18px; height: 10px;
+      object-fit: contain;
+    }
+    /* Active node — image + number overlay */
+    .play-node-active-wrap {
+      position: relative;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play-node-active-wrap img {
+      position: absolute;
+      inset: 0; width: 100%; height: 100%;
+      object-fit: contain;
+    }
+    .play-node-active-wrap span {
+      position: relative; z-index: 1;
+      font-family: var(--font); font-weight: 700; font-size: 16px;
+      color: var(--clr-darkest);
+    }
+    /* Inactive node */
+    .play-node-inactive-wrap {
+      position: relative;
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play-node-inactive-wrap img {
+      position: absolute;
+      inset: 0; width: 100%; height: 100%;
+      object-fit: contain;
+    }
+    .play-node-inactive-wrap span {
+      position: relative; z-index: 1;
+      font-family: var(--font); font-weight: 700; font-size: 13px;
+      color: var(--clr-darkest);
+    }
+    /* Gift node */
+    .play-node-gift-wrap {
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play-node-gift-wrap img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+    }
+
+    /* ── Event card ── */
+    .play-card {
+      flex: 1;
+      position: relative;
+      border-radius: 30px;
+      overflow: visible;
+      background: var(--clr-white);
+      box-shadow: 0 2px 16px rgba(239,167,154,0.3);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    /* Room image layers */
+    .play-card-img {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 30px 30px;
+    }
+    .play-card-img img {
+      position: absolute;
+      top: -90px;width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .play-card-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(43deg, rgba(0,0,0,0) 81%, rgba(0,0,0,0.5) 100%);
+    }
+    /* Footer with avatar hanging above */
+    .play-card-footer {
+      position: absolute;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8) 0%, #fff 30%);
+      border-radius: 30px;
+      padding: 44px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      bottom: 0;
+    }
+    /* Avatar positioned above the footer */
+    .play-card-avatar {
+      position: absolute;
+      top: -34px;
+      left: 50%; transform: translateX(-50%);
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+    .play-card-avatar img {
+      position: absolute;
+      inset: 0; width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .play-card-name-lbl {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 12px;
+      color: #ef9180;
+    }
+    .play-card-event-title {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--clr-darkest);
+      text-align: center;
+    }
+    .play-card-desc {
+      font-family: var(--font);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--clr-brown-muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+    .play-card-btn {
+      width: 100%;
+      height: 38px;
+      border-radius: 32px;
+      border: none;
+      background: linear-gradient(174deg, var(--clr-gold) 20%, var(--clr-gold-orange) 99%);
+      box-shadow: var(--shadow-btn-gold), var(--inset-gold);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--clr-white);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    /* ── Chapters / Live tab ── */
+    .play-tabs {
+      position: absolute;
+      left: 16px; right: 16px;
+      bottom: 72px;
+      background: var(--clr-white);
+      border-radius: 52px;
+      padding: 5px;
+      display: flex;
+      box-shadow: 0 0 20px rgba(239,167,154,0.3);
+      z-index: 5;
+    }
+    .play-tab {
+      flex: 1;
+      height: 42px;
+      border-radius: 42px;
+      border: none;
+      background: none;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--clr-brown-muted);
+      cursor: pointer;
+    }
+    .play-tab.active {
+      background: var(--clr-coral-mid);
+      color: var(--clr-white);
+      font-weight: 600;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="phone play-phone">
+
+    <!-- ── Status Bar ── -->
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <a href="index.html" class="status-scenario-link">change scenario</a>
+      <div class="status-icons">
+        <img src="figma-assets/881a5d42-d770-4cf2-84f9-bbd76b522310.svg" alt="signal">
+        <img src="figma-assets/0ab936d7-84c1-4ace-9773-1da4bcd47cf9.svg" alt="wifi">
+        <div class="battery">
+          <div class="battery-body"></div>
+          <div class="battery-cap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Currency Bar (same as landing) ── -->
+    <div class="currency-bar">
+      <div class="currency-sides">
+        <div class="side-group">
+          <div class="side-btn">
+            <a href="venue-landing.html" aria-label="back">
+              <img src="figma-assets/bc06974a-096f-4417-9e1b-6d3646cb548c.svg" alt="back">
+            </a>
+          </div>
+          <div class="side-btn">
+            <img src="figma-assets/bf4674c1-83b2-4d88-b38c-4c7ba465fb0f.png" alt="streak">
+          </div>
+        </div>
+        <div class="side-group">
+          <div class="side-btn">
+            <img src="figma-assets/87273d6b-658f-40c9-8c18-c36a94621319.svg" alt="inbox">
+          </div>
+          <div class="side-btn">
+            <img src="figma-assets/13a5c211-ae7f-46aa-87c2-09390f185d10.svg" alt="settings">
+          </div>
+        </div>
+      </div>
+      <div class="currency-pill">
+        <div class="c-item">
+          <div class="brush-icon">
+            <img src="figma-assets/6310cae2-80bb-4162-b5c8-d7dc59fe2044.svg" alt="">
+            <img src="figma-assets/db097a71-e2ed-4829-a0d9-0b8d651c7bdb.svg" alt="">
+            <img src="figma-assets/87a9e86c-6be8-406c-bc17-2699f65e5d84.svg" alt="">
+            <img src="figma-assets/44cb6bc2-83da-4919-a27d-2982065d8b4f.svg" alt="">
+          </div>
+          <span class="c-val">800</span>
+        </div>
+        <div class="c-divider"></div>
+        <div class="c-item">
+          <img class="c-icon" src="figma-assets/4693df43-7bb0-4ee9-b786-ea71167301a8.png" alt="coin">
+          <span class="c-val">12K</span>
+          <div class="c-add"><img src="figma-assets/853107a5-8734-4512-b09a-2d3aac65d487.svg" alt="+"></div>
+        </div>
+        <div class="c-divider"></div>
+        <div class="c-item">
+          <img class="c-icon" src="figma-assets/3444df4f-b045-4269-8f70-84a70eed52cb.png" alt="gem">
+          <span class="c-val">300</span>
+          <div class="c-add"><img src="figma-assets/853107a5-8734-4512-b09a-2d3aac65d487.svg" alt="+"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Offers Strip (unchanged from landing) ── -->
+    <div class="offers-wrap">
+      <div class="offers-row">
+        <div class="offer-sm">
+          <img class="card-img" src="figma-assets/37b08542-2191-4ca4-a1b9-e4034d0b5d91.png" alt="VIP">
+          <div class="badge tr">1</div>
+        </div>
+        <div class="offer-featured">
+          <a href="studio-home.html" title="Studio" aria-label="home">
+            <div class="feat-bg">
+              <div class="feat-starburst">
+                <img src="figma-assets/0e9f1a04-a950-4f56-8e37-cbba4c4dae6a.svg" alt="">
+              </div>
+            </div>
+            <div class="feat-border"></div>
+            <div class="feat-countdown">
+              <img src="figma-assets/a499ee9e-ab2b-431c-b1b1-d5090e2ed15f.svg" alt="">
+              <span>04d</span>
+            </div>
+            <div style="position:absolute;bottom:6px;left:15%;transform:translateX(-50%);z-index:5;">
+              <div style="width:20px;height:20px;background:#fff6df;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                <img src="figma-assets/66ba9cc6-0f3b-4684-b1d2-aa2cd2c0101e.png" alt="" style="width:24px;height:24px;object-fit:contain;position:absolute;">
+              </div>
+            </div>
+            <div class="feat-title">Studio weekly goal</div>
+            <div class="feat-progress">
+              <div class="feat-progress-bg">
+                <div class="feat-progress-fill"></div>
+              </div>
+              <span class="feat-progress-label">5/10</span>
+            </div>
+          </a>
+        </div>
+        <div class="offer-sm">
+          <img class="card-img" src="figma-assets/16a6f3e6-8f4c-48c6-a429-329e88e2bd83.png" alt="Design Pass">
+          <div class="badge tl">1</div>
+        </div>
+        <div class="offer-sm">
+          <img class="card-img" src="figma-assets/5d997db4-6040-49a7-bb59-0933ce18a44b.png" alt="Mission">
+          <div class="badge badge-green tr">
+            <img src="figma-assets/3ca507a6-db77-4f7a-8a45-12285d565c77.svg" alt="">
+          </div>
+        </div>
+        <div class="offer-sm" style="margin-right:0;">
+          <img class="card-img" src="figma-assets/3d5df7ab-602d-4d03-9175-e10a2e37db56.png" alt="">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Chapter title + progress nodes ── -->
+    <!-- ── Chapter + Card (225:8832) ── -->
+    <div class="play-content">
+
+      <!-- Chapter title -->
+      <div class="play-chapter-header">
+        <div class="play-chapter-num">Chapter 3</div>
+        <div class="play-chapter-title">More than a Sidehustle</div>
+      </div>
+
+      <!-- Progress nodes -->
+      <div class="play-nodes-row">
+        <!-- Connecting line sits behind nodes -->
+        <div class="play-nodes-line"></div>
+        <!-- Node 1: completed -->
+        <div class="play-node-slot">
+          <div class="play-node-check">
+            <img src="figma-assets/59179510-9a64-4cd4-8bdd-5adc4b91e0be.svg" alt="">
+          </div>
+        </div>
+        <!-- Node 2: active -->
+        <div class="play-node-slot">
+          <div class="play-node-active-wrap">
+            <img src="figma-assets/7fe22d0f-f228-4c4a-bc06-e0a28b8cb787.svg" alt="">
+            <span>2</span>
+          </div>
+        </div>
+        <!-- Node 3: inactive -->
+        <div class="play-node-slot">
+          <div class="play-node-inactive-wrap">
+            <img src="figma-assets/024a6220-9879-44b7-89bc-14386fd6fe92.svg" alt="">
+            <span>3</span>
+          </div>
+        </div>
+        <!-- Node 4: gift -->
+        <div class="play-node-slot">
+          <div class="play-node-gift-wrap">
+            <img src="figma-assets/28f62faa-5bf3-416f-9cc3-6729f845bc67.svg" alt="gift">
+          </div>
+        </div>
+      </div>
+
+      <!-- Event card -->
+      <div class="play-card">
+        <!-- Room image layers -->
+        <div class="play-card-img">
+          <img src="figma-assets/c60ae291-a293-4735-9a45-a9e779b884f5.jpg" alt="">
+          <div class="play-card-img-overlay"></div>
+        </div>
+        <!-- Footer with avatar overlapping from above -->
+        <div class="play-card-footer">
+          <div class="play-card-avatar">
+            <img src="figma-assets/56d635d3-8138-4e96-abb9-46f2fb35f1b1.png" alt="">
+          </div>
+          <div class="play-card-name-lbl">Name</div>
+          <div class="play-card-event-title">A Graduation Feast</div>
+          <div class="play-card-desc">Help us throw a graduation dinner for our brilliant daughter! We can also catch up!</div>
+          <button class="play-card-btn" onclick="window.location.href='venue-event.html'">Play</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Chapters / Live Tab ── -->
+    <div class="play-tabs">
+      <button class="play-tab active">Chapters</button>
+      <button class="play-tab">Live</button>
+    </div>
+
+    <!-- ── Bottom Navigation ── -->
+    <div class="bottom-nav">
+      <div class="nav-item">
+        <img class="nav-icon" src="figma-assets/e641b272-b140-4098-a594-4ff880951b45.svg" alt="shop">
+      </div>
+      <div class="nav-item" onclick="window.location.href='venue-event-tab.html'" style="cursor:pointer;">
+        <img class="nav-icon" src="figma-assets/c5651cff-9324-4d48-9450-083508537fd2.svg" alt="heart">
+        <div class="nav-badge">1</div>
+      </div>
+      <div class="nav-item">
+        <a href="venue-landing.html" aria-label="home">
+          <img class="nav-icon" src="figma-assets/b71029eb-bab1-495c-ae30-bcde51e2e733.svg" alt="home">
+        </a>
+      </div>
+      <div class="nav-item" onclick="window.location.href='venue-social.html'" style="cursor:pointer;">
+        <img class="nav-icon" src="figma-assets/d812f8fb-eea8-40f3-b859-88c9d3acde33.svg" alt="friends">
+      </div>
+      <div class="nav-item">
+        <div class="nav-avatar" onclick="window.location.href='beth-profile.html'" style="cursor:pointer;">
+          <img src="figma-assets/4b6b11af-a198-4155-b1c5-e29ad4f3e3b5.png" alt="profile">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── VIP side button ── -->
+    <div class="side-button">
+      <img src="figma-assets/e16cc6af-0bbc-4d61-a152-d53781089934.png" alt="VIP">
+    </div>
+
+  </div><!-- end phone -->
+</body>
+</html>

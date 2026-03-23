@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio | Venue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+</head>
+<body>
+  <div class="phone">
+
+    <!-- Background (top strip) -->
+    <img class="bg-img" src="figma-assets/2e31d1f1-bff2-420e-a11c-b5e9b2de1464.png" alt="">
+
+    <!-- ── Status Bar ── -->
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <a href="index.html" class="status-scenario-link">change scenario</a>
+      <div class="status-icons">
+        <img src="figma-assets/9e104698-167a-4f64-9475-2a0720f285b7.svg" alt="signal">
+        <img src="figma-assets/a6e144bf-caeb-4e71-8df3-ff52ba1c5e56.svg" alt="wifi">
+        <div class="battery">
+          <div class="battery-body"></div>
+          <div class="battery-cap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Currency Bar ── -->
+    <div class="currency-bar">
+      <div class="currency-sides">
+        <!-- Left: back button only -->
+        <div class="side-btn">
+           <a href="venue-landing-active.html" title="back" aria-label="back">
+          <img src="figma-assets/02b9d01a-a736-4d41-bf5b-77b438dfeb4b.svg" alt="back">
+          </a>
+        </div>
+        <!-- Right: settings only -->
+        <div class="side-btn settings-btn">
+          <img src="figma-assets/b9e7f015-2531-4d92-9006-339dc8fc67c8.svg" alt="settings" style="width:20px;height:20px;border-radius:0;">
+        </div>
+      </div>
+      <!-- Center currency pill -->
+      <div class="currency-pill">
+          <div class="c-item">
+            <div class="brush-icon">
+              <img src="figma-assets/brush.png" alt="">
+            </div>
+            <span class="c-val">800</span>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/e842df92-1cd4-4d76-87ab-3c82c467b265.png" alt="coin">
+            <span class="c-val">12K</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/007d3ac0-a64e-4ade-bc38-d857f2c0c8db.png" alt="gem">
+            <span class="c-val">300</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+        </div>
+    </div>
+
+    <!-- ── Scrollable Content ── -->
+    <div class="scroll-container">
+
+      <!-- Studio Status Card -->
+      <div class="studio-status">
+        <!-- Avatar + level badge -->
+        <a href="studio-room.html" class="studio-avatar-wrap">
+          <div class="studio-avatar">
+            <img src="figma-assets/4af1244b-6943-4664-993b-227f4b46d1ef.png" alt="studio avatar">
+          </div>
+          <div class="studio-level-badge">1</div>
+          <!-- XP icon below avatar -->
+          <div style="display:flex;justify-content:center;position:absolute;bottom: -6px;left: 50%;transform: translateX(-50%);z-index: 1;/* display: none; */">
+            <img src="figma-assets/8b35b33e-8839-4350-b61e-7a637905b9a3.svg" alt="xp" style="width:28px;height:28px;object-fit:contain;">
+          </div>
+        </a>
+        <!-- Studio info -->
+        <div class="studio-info">
+          <div class="studio-top-row">
+            <span class="studio-name">Casa Bloom</span>
+            <div class="btn-discover-wrap">
+              <button class="btn-discover">
+                <img src="figma-assets/4b4cb5ab-60a7-45a1-aca3-7bb7db4af108.svg" alt="compass">
+                <span>Discover</span>
+              </button>
+              <div class="btn-discover-hint">Discover studios<br>(not covered by this test)</div>
+            </div>
+            <button class="btn-more">
+              <img src="figma-assets/f57bab3d-0f87-410c-b735-12373d61bf61.svg" alt="more">
+            </button>
+          </div>
+          <div class="studio-subtitle" id="studioSubtitle">is happy you're here</div>
+          <div class="studio-tags">
+            <span class="studio-tag">Minimalism</span>
+            <span class="studio-tag">Warm colour</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Member Avatars -->
+      <div class="members-section">
+        <div class="avatars" id="studioAvatars">
+          <div class="avatar st-home"><img src="avatar-1.jpg" alt=""></div>
+          <div class="avatar st-home"><img src="avatar-2.jpg" alt=""></div>
+          <div class="avatar st-home"><img src="avatar-3.jpg" alt=""></div>
+          <div class="avatar st-home"><img src="avatar-4.jpg" alt=""></div>
+          <div class="avatar st-home"><img src="avatar-5.jpg" alt=""></div>
+          <div class="avatar st-home"><img src="avatar-6.jpg" alt=""></div>
+          <div class="avatar st-home member-avatar--more">+10</div>
+        </div>
+      </div>
+
+      <!-- Weekly Challenge header (outside card) -->
+      <div class="challenge-countdown">
+        <img src="figma-assets/a51d7eca-086a-46f0-929e-4effc2876067.svg" alt="">
+        <span>04 D</span>
+      </div>
+      <div class="challenge-title">
+        Weekly challenge<br>Japanese minimalist
+      </div>
+
+      <!-- Weekly Challenge Card -->
+      <div class="challenge-card">
+        <!-- XP progress bar -->
+        <div class="challenge-prog-wrap">
+          <!-- Key icon left -->
+          <div class="prog-key-left">
+            <img src="figma-assets/8f844634-4c04-4e05-ac98-17e7b6a8f211.png" alt="key">
+          </div>
+          <!-- Bar -->
+          <div class="challenge-prog-bg">
+            <div class="challenge-prog-fill" id="challengeProgFill"></div>
+          </div>
+          <span class="challenge-prog-text" id="challengeProgText">20/40</span>
+          <!-- Bloom icon -->
+           <div class="prize-popup bloom-prize-popup" id="bloomPrizePopup">
+              <div class="prize-popup-label">Bloom prize !</div>
+              <div class="prize-popup-rewards">
+                <div class="prize-reward">
+                  <img src="figma-assets/9c6be86f-083a-45e4-8efb-fe3c0ce982b1.png" alt="coin">
+                  <span>8000</span>
+                </div>
+                <div class="prize-reward">
+                  <img src="figma-assets/ad52423e-c506-4378-bf50-98ab9a05b455.png" alt="gem">
+                  <span>60</span>
+                </div>
+                <div class="prize-reward">
+                  <img src="figma-assets/ebf1fcdd-5d6e-4fa1-b35c-2acf7b91a419.png" alt="xp">
+                  <span>400</span>
+                </div>
+                <div class="prize-reward">
+                  <img src="figma-assets/50a5d0b2-4e36-4ab9-9a3f-92a5774b8d4a.svg" alt="level up">
+                  <span>1</span>
+                </div>
+              </div>
+              <img class="prize-popup-arrow" src="figma-assets/41d26dca-d5a9-4f32-a95e-aa3db894f523.svg" alt="">
+            </div>
+          <div class="prog-spark-right" id="bloomSpark" onclick="this.classList.toggle('active')" style="cursor:pointer">
+            <div class="prog-spark-starburst">
+              <img src="figma-assets/36cbf911-2be5-4ddc-8b47-bb82382fc4f9.svg" alt="">
+            </div>
+            <img src="figma-assets/e0eaf88a-e416-48ae-ae9c-62fdca20c169.svg" alt="star">
+            <span class="prog-spark-label">Bloom</span>
+          </div>
+        </div>
+        <!-- Inline prize display -->
+        <div class="challenge-prize-inline">
+          <div class="prize-popup-label">Your prize !</div>
+          <div class="prize-popup-rewards">
+            <div class="prize-reward">
+              <img src="figma-assets/9c6be86f-083a-45e4-8efb-fe3c0ce982b1.png" alt="coin">
+              <span>4000</span>
+            </div>
+            <div class="prize-reward">
+              <img src="figma-assets/84d04095-a5d7-42cc-8a15-9a149196b3fa.png" alt="xp">
+              <span>400</span>
+            </div>
+            <div class="prize-reward">
+              <img src="figma-assets/3a7c1c62-54dc-4d72-a0fc-bae491080a7b.svg" alt="level up">
+              <span>1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task Row 1 if done  .task-label--done .task-reward--done -->
+      <div class="task-row">
+        <span class="task-label task-label--done">Submit 4 minimalist design</span>
+        <span class="task-progress">4/4</span>
+        <div class="task-reward">
+          <img src="figma-assets/8f844634-4c04-4e05-ac98-17e7b6a8f211.png" alt="key">
+          <span>5</span>
+          <div class="task-check-badge">
+            <img src="figma-assets/68526d53-a102-4667-990b-b05f91687c65.svg" alt="check">
+          </div>
+        </div>
+      </div>
+
+      <!-- Task Row 2 -->
+      <div class="task-row">
+        <span class="task-label">Vote 4 Warm colour design</span>
+        <span class="task-progress">2/4</span>
+        <div class="task-reward">
+          <img src="figma-assets/8f844634-4c04-4e05-ac98-17e7b6a8f211.png" alt="key">
+          <span>5</span>
+          <div class="task-check-badge">
+            <img src="figma-assets/68526d53-a102-4667-990b-b05f91687c65.svg" alt="check">
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio's Next Level Card -->
+      <div class="next-level-card">
+        <div class="next-level-title">Studio's next level</div>
+        <div class="next-level-prog-wrap">
+          <!-- Level Up Prize Popup -->
+          <div class="prize-popup level-prize-popup" id="nextLevelPrizePopup">
+            <div class="prize-popup-label">Level up prize</div>
+            <div class="prize-popup-rewards">
+              <div class="prize-reward">
+                <img src="figma-assets/120dda2e-8169-434c-81fd-e5a1acaf9e66.png" alt="coin">
+                <span>600</span>
+              </div>
+              <div class="prize-reward">
+                <img src="figma-assets/ab9643c9-48f1-47c8-af32-cca5b121905a.png" alt="gem">
+                <span>10</span>
+              </div>
+              <div class="prize-reward">
+                <img src="figma-assets/e010ee19-6ada-4ac5-9c5a-713695e2acd4.png" alt="item">
+                <span>100</span>
+              </div>
+            </div>
+            <img class="prize-popup-arrow" src="figma-assets/41d26dca-d5a9-4f32-a95e-aa3db894f523.svg" alt="">
+          </div>
+
+          <div class="next-level-prog-bg">
+            <div class="next-level-prog-fill">
+              <img class="next-level-fill-arrow" src="figma-assets/a813ee59-93ac-40fc-b82f-94b017334ecc.svg" alt="">
+            </div>
+          </div>
+          <span class="next-level-prog-text">3/5</span> 
+          <div class="next-level-arrow-wrap" id="nextLevelArrow">
+            <img src="figma-assets/f98f8f7d-d155-4e13-8841-998f6ac430e9.svg" alt="gift">
+             <img class="next-level-starburst" src="figma-assets/bf6a5f20-675c-4d9c-ad31-32a1c3b8ef58.svg" alt="">
+          </div>
+        </div>
+      </div>
+
+      <!-- Your Contribution Card -->
+      <div class="contribution-card">
+        <div class="contribution-title">Your contribution</div>
+        <div class="contribution-tabs">
+          <button class="tab-btn active">Week</button>
+          <button class="tab-btn">Overall</button>
+        </div>
+        <div class="contribution-stats" id="statsWeek">
+          <div class="stat-box">
+            <img src="figma-assets/39ca117d-eb19-41a0-a10b-f8983d7ecf81.svg" alt="star">
+            <div class="stat-value">2</div>
+            <div class="stat-label">Design submitted</div>
+          </div>
+          <div class="stat-box">
+            <img src="figma-assets/48a62558-90ca-441e-9101-11c4c1b486a6.svg" alt="votes">
+            <div class="stat-value">10</div>
+            <div class="stat-label">Votes</div>
+          </div>
+        </div>
+        <div class="contribution-stats" id="statsOverall" style="display:none;">
+          <div class="stat-box">
+            <img src="figma-assets/39ca117d-eb19-41a0-a10b-f8983d7ecf81.svg" alt="star">
+            <div class="stat-value">20</div>
+            <div class="stat-label">Design submitted</div>
+          </div>
+          <div class="stat-box">
+            <img src="figma-assets/48a62558-90ca-441e-9101-11c4c1b486a6.svg" alt="votes">
+            <div class="stat-value">42</div>
+            <div class="stat-label">Votes</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end scroll-container -->
+
+    <!-- ── Studio Settings Modal ── -->
+    <div class="modal-overlay" id="studioModal">
+      <div class="modal-card">
+        <button class="modal-close" id="modalClose" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/>
+          </svg>
+        </button>
+
+        <h2 class="modal-title">Studio setting</h2>
+
+        <div class="modal-rows">
+          <!-- Studio's id -->
+          <div class="modal-row">
+            <img class="modal-row-icon" src="figma-assets/e80a5cec-87bf-4ddd-913b-065f17acc089.svg" alt="">
+            <span class="modal-row-label">Studio's id</span>
+            <span class="modal-row-id">3784yehfwa84</span>
+            <img class="modal-row-copy" src="figma-assets/6178e025-6003-4746-be34-ddb98811a0f2.svg" alt="copy">
+          </div>
+          <!-- See Studio members -->
+          <div class="modal-row modal-row-btn" id="btnSeeMembers">
+            <img class="modal-row-icon" src="figma-assets/a8f42270-42e7-4b53-9658-776217e3d42e.svg" alt="">
+            <span class="modal-row-label">See Studio members</span>
+          </div>
+          <!-- Report -->
+          <div class="modal-row">
+            <img class="modal-row-icon" src="figma-assets/fb092418-6fdf-418e-88db-0de260c02bca.svg" alt="">
+            <span class="modal-row-label">Report</span>
+          </div>
+          <!-- Leave studio -->
+          <div class="modal-row">
+            <img class="modal-row-icon" src="figma-assets/ce8e9037-de88-46cd-b5f5-c4a888979d43.svg" alt="">
+            <span class="modal-row-label danger">Leave studio</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <a href="#">Contact Support</a>
+          <div class="modal-footer-row">
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Members Modal ── -->
+    <div class="members-overlay" id="membersOverlay">
+    <div class="members-modal" id="membersModal">
+      <div class="members-modal-header">
+        <span class="members-modal-count">10/20 Members</span>
+        <button class="modal-close" id="membersModalClose" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 30 30" fill="none">
+            <path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/>
+          </svg>
+        </button>
+      </div>
+      <div class="members-list">
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/eb431ce5-05aa-40d9-9272-76fabd25e5a7.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Choclate</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>China</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/2bc6178d-bdcc-43dd-bee3-7b49e034aedf.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">I_love 🥐</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>France</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/f62b64e5-c9a3-4bdd-bbed-e51a5fd0da25.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Lisa</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>USA</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/f0df92dd-2aed-4d18-8ce7-f9c2e8ebf85c.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Sunshine</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>Mauritius</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/c569491c-0499-41ad-93fe-4b437746351f.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Hellokitty</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>Mauritius</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/1382edca-2556-4738-a05c-8a5720dc240a.png" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Its_Beth 🐬</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>UK</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="figma-assets/dbc94785-7db0-4963-a80d-01525bb09f37.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Louise 😘</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>Kenya</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+        <div class="member-row">
+          <img class="member-row-avatar" src="avatar-15.jpg" alt="">
+          <div class="member-row-info">
+            <span class="member-row-name">Meg</span>
+            <div class="member-row-location">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="">
+              <span>Madagascar</span>
+            </div>
+          </div>
+          <img class="member-row-more" src="figma-assets/493bc020-d1ba-49a7-873d-b1d56a6558e8.svg" alt="">
+        </div>
+
+      </div>
+    </div>
+    </div><!-- end members-overlay -->
+
+    <!-- ── Social Profile Popup ── -->
+    <div class="social-overlay" id="socialOverlay">
+      <div class="social-avatar-badge">
+        <div class="social-avatar">
+          <img id="socialAvatarImg" src="figma-assets/efb96e82-17d9-43ab-b850-9516d77c8044.jpg" alt="">
+        </div>
+        <div class="social-level-badge">
+          <img src="figma-assets/f5da9d76-943b-40f9-9391-fe7bc3e72920.svg" alt="">
+          <span>10</span>
+        </div>
+      </div>
+      <div class="social-modal" id="socialModal">
+        <button class="modal-close social-close" id="socialClose" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 30 30" fill="none">
+            <path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/>
+          </svg>
+        </button>
+        <h2 class="social-name" id="socialName">Meg</h2>
+        <div class="social-location">
+          <img src="figma-assets/37a3d003-1ec2-4a5e-a8d9-dfbf8ed66e12.svg" alt="">
+          <span id="socialLocationText">Madagascar</span>
+        </div>
+        <!-- Stats -->
+        <div class="social-stats">
+          <div class="social-stat-box">
+            <img src="figma-assets/b7176f13-c83a-4351-90a3-fb0359a752f6.svg" alt="star">
+            <div class="social-stat-val">100</div>
+            <div class="social-stat-lbl">5-stars</div>
+          </div>
+          <div class="social-stat-box">
+            <img src="figma-assets/4fd7c9d1-ea21-4963-8e1b-8d0d98c7ab00.svg" alt="events">
+            <div class="social-stat-val">1.345</div>
+            <div class="social-stat-lbl">Events</div>
+          </div>
+          <div class="social-stat-box social-stat-follow" id="followBtn" role="button">
+            <img id="followIcon" src="figma-assets/8890caf9-4f32-4c0e-a397-46cd64907ce6.svg" alt="follow">
+            <div class="social-stat-lbl" id="followLabel">Follow</div>
+          </div>
+        </div>
+        <!-- Top Designs -->
+        <div class="social-designs">
+          <div class="social-designs-inner">
+          <div class="social-designs-title">Top Designs</div>
+          <div class="social-designs-grid">
+            <div class="social-tile" onclick="openSocialTile(this)" data-tags="Well-composed,Lighting">
+              <img src="figma-assets/33582fa2-8cd5-468e-8026-80b2b3b1d23f.jpg" alt="">
+              <div class="social-tile-badge">
+                <div class="social-rating five-star"><img src="figma-assets/3dcdba1f-bb71-4ecf-acde-3411d94bfe31.svg" alt=""><span>5</span></div>
+                <div class="social-likes"><img src="figma-assets/a24451fa-1c94-4379-995c-cd50395696fe.svg" alt=""><span>150</span></div>
+              </div>
+            </div>
+            <div class="social-tile" onclick="openSocialTile(this)" data-tags="Storytelling,Great use of colour">
+              <img src="figma-assets/4b25f8e1-c677-43ee-92e4-b875ddd09893.png" alt="">
+              <div class="social-tile-badge">
+                <div class="social-rating five-star"><img src="figma-assets/8f2087c9-8860-4614-92fd-852b7b68c4f8.svg" alt=""><span>5</span></div>
+                <div class="social-likes"><img src="figma-assets/a24451fa-1c94-4379-995c-cd50395696fe.svg" alt=""><span>60</span></div>
+              </div>
+            </div>
+            <div class="social-tile" onclick="openSocialTile(this)" data-tags="Great use of colour">
+              <img src="figma-assets/63e4e81c-fcf3-4822-81e0-d7a29072ce36.jpg" alt="">
+              <div class="social-tile-badge">
+                <div class="social-rating"><img src="figma-assets/5976a602-dd60-402e-af3c-fef0e289854c.svg" alt=""><span>4.9</span></div>
+              </div>
+            </div>
+            <div class="social-tile" onclick="openSocialTile(this)" data-tags="Well-composed,Material mix">
+              <img src="figma-assets/baf28291-c66c-439b-8fd1-dac10d6f6e34.jpg" alt="">
+              <div class="social-tile-badge">
+                <div class="social-rating"><img src="figma-assets/5976a602-dd60-402e-af3c-fef0e289854c.svg" alt=""><span>4.7</span></div>
+              </div>
+            </div>
+            <div class="social-tile" onclick="openSocialTile(this)" data-tags="Lighting,Storytelling">
+              <img src="figma-assets/63e4e81c-fcf3-4822-81e0-d7a29072ce36.jpg" alt="">
+              <div class="social-tile-badge">
+                <div class="social-rating"><img src="figma-assets/5976a602-dd60-402e-af3c-fef0e289854c.svg" alt=""><span>4.9</span></div>
+              </div>
+            </div>
+            <div class="social-tile" onclick="openSocialTile(this)" data-tags="Material mix">
+              <img src="figma-assets/baf28291-c66c-439b-8fd1-dac10d6f6e34.jpg" alt="">
+              <div class="social-tile-badge">
+                <div class="social-rating"><img src="figma-assets/5976a602-dd60-402e-af3c-fef0e289854c.svg" alt=""><span>4.7</span></div>
+              </div>
+            </div>
+          </div>
+          </div><!-- end social-designs-inner -->
+        </div>
+      </div>
+    <!-- ── Tile Expand Modal (step 1) ── -->
+    <div class="social-modal-overlay" id="stExpandModal">
+      <div class="social-modal-card">
+        <div class="social-modal-img">
+          <img id="stExpandImg" src="" alt="">
+          <div class="social-modal-close" onclick="closeStModal('stExpandModal')"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/></svg></div>
+        </div>
+        <div class="social-modal-content">
+          <div class="smc-author">
+            <div class="smc-author-name" id="stExpandAuthor"></div>
+            <div class="smc-location" id="stExpandLocationRow">
+              <img src="figma-assets/dd9e28ce-f4b5-4d9a-a0ba-f07e19824dfa.svg" alt="loc">
+              <span id="stExpandLocation"></span>
+            </div>
+          </div>
+          <div class="smc-rating">
+            <img src="figma-assets/social-star.svg" alt="star">
+            <span id="stExpandRating"></span>
+          </div>
+          <div class="smc-tags" id="stExpandTags"></div>
+          <button class="smc-btn" onclick="openStFeedback()">Give feedback</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tile Feedback Modal (step 2) ── -->
+    <div class="social-modal-overlay" id="stFeedbackModal">
+      <div class="social-modal-card">
+        <div class="social-modal-img">
+          <img id="stFeedbackImg" src="" alt="">
+          <div class="social-modal-close" onclick="closeStModal('stFeedbackModal')"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M22.5056 1.17157C24.0677 -0.390524 26.5997 -0.390524 28.1618 1.17157C29.7234 2.73371 29.7237 5.26588 28.1618 6.82782L20.3249 14.6657L28.1618 22.5046C29.7234 24.0667 29.7237 26.5999 28.1618 28.1618C26.6 29.7233 24.0676 29.723 22.5056 28.1618L14.6667 20.3229L6.82782 28.1618C5.26597 29.7233 2.73363 29.723 1.17157 28.1618C-0.390524 26.5997 -0.390524 24.0667 1.17157 22.5046L9.00849 14.6657L1.17157 6.82782C-0.390524 5.26573 -0.390524 2.73367 1.17157 1.17157C2.73367 -0.390524 5.26573 -0.390524 6.82782 1.17157L14.6667 9.00946L22.5056 1.17157Z" fill="#A3898C"/></svg></div>
+        </div>
+        <div class="social-modal-content">
+          <div class="smc-radio-list">
+            <div class="smc-radio-row" onclick="selectStRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Well-composed</span></div>
+            <div class="smc-radio-row" onclick="selectStRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Great use of colour</span></div>
+            <div class="smc-radio-row" onclick="selectStRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Lighting</span></div>
+            <div class="smc-radio-row" onclick="selectStRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Material mix</span></div>
+            <div class="smc-radio-row" onclick="selectStRadio(this)"><div class="smc-radio-dot"></div><span class="smc-radio-label">Storytelling</span></div>
+          </div>
+          <button class="smc-btn" onclick="closeStModal('stFeedbackModal')">Send feedback</button>
+        </div>
+      </div>
+    </div>
+
+    </div><!-- end social-overlay -->
+
+    <!-- ── Unfollow Confirmation Modal ── -->
+    <div class="modal-overlay" id="unfollowModal" style="z-index:110;">
+      <div class="modal-card unfollow-card">
+        <div class="unfollow-avatar-wrap">
+          <img id="unfollowAvatarImg" src="" alt="" class="unfollow-avatar">
+        </div>
+        <div class="unfollow-body">
+          <p class="unfollow-question">Unfollow <strong id="unfollowName"></strong>?</p>
+          <p class="unfollow-sub">They won't be notified that you unfollowed them.</p>
+        </div>
+        <div class="unfollow-actions">
+          <button class="unfollow-btn-cancel" id="unfollowCancel">Cancel</button>
+          <button class="unfollow-btn-confirm" id="unfollowConfirm">Unfollow</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end phone -->
+
+  <script>
+    const btnMore = document.querySelector('.btn-more');
+    const studioModal = document.getElementById('studioModal');
+    const modalClose = document.getElementById('modalClose');
+    const btnSeeMembers = document.getElementById('btnSeeMembers');
+    const membersOverlay = document.getElementById('membersOverlay');
+    const membersModalClose = document.getElementById('membersModalClose');
+
+    document.querySelector('.members-section').addEventListener('click', () => membersOverlay.classList.add('open'));
+
+    const nextLevelArrow = document.getElementById('nextLevelArrow');
+    const nextLevelPrizePopup = document.getElementById('nextLevelPrizePopup');
+    nextLevelArrow.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nextLevelArrow.classList.toggle('active');
+      nextLevelPrizePopup.classList.toggle('open');
+      bloomPrizePopup.classList.remove('open');
+    });
+
+    const bloomSpark = document.getElementById('bloomSpark');
+    const bloomPrizePopup = document.getElementById('bloomPrizePopup');
+    bloomSpark.addEventListener('click', (e) => {
+      e.stopPropagation();
+      bloomPrizePopup.classList.toggle('open');
+      nextLevelPrizePopup.classList.remove('open');
+      nextLevelArrow.classList.remove('active');
+    });
+
+    document.addEventListener('click', () => {
+      nextLevelArrow.classList.remove('active');
+      nextLevelPrizePopup.classList.remove('open');
+      bloomPrizePopup.classList.remove('open');
+    });
+
+    const tabBtns = document.querySelectorAll('.contribution-tabs .tab-btn');
+    const statsWeek = document.getElementById('statsWeek');
+    const statsOverall = document.getElementById('statsOverall');
+    tabBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        statsWeek.style.display = i === 0 ? 'flex' : 'none';
+        statsOverall.style.display = i === 1 ? 'flex' : 'none';
+      });
+    });
+
+    const socialOverlay = document.getElementById('socialOverlay');
+    const socialClose = document.getElementById('socialClose');
+    const followBtn = document.getElementById('followBtn');
+    const followLabel = document.getElementById('followLabel');
+    const followIcon = document.getElementById('followIcon');
+    const unfollowModal = document.getElementById('unfollowModal');
+    const unfollowCancel = document.getElementById('unfollowCancel');
+    const unfollowConfirm = document.getElementById('unfollowConfirm');
+
+    // Track follow state per member (keyed by name)
+    const followedMembers = new Set();
+
+    function applyFollowState(name) {
+      const isFollowing = followedMembers.has(name);
+      followBtn.classList.toggle('following', isFollowing);
+      followLabel.textContent = isFollowing ? 'Following' : 'Follow';
+    }
+
+    document.querySelector('.members-list').addEventListener('click', (e) => {
+      const row = e.target.closest('.member-row');
+      if (!row) return;
+      const name = row.querySelector('.member-row-name').textContent;
+      const location = row.querySelector('.member-row-location span').textContent;
+      const avatar = row.querySelector('.member-row-avatar').src;
+      document.getElementById('socialName').textContent = name;
+      document.getElementById('socialLocationText').textContent = location;
+      document.getElementById('socialAvatarImg').src = avatar;
+      applyFollowState(name);
+      socialOverlay.classList.add('open');
+    });
+    socialClose.addEventListener('click', () => socialOverlay.classList.remove('open'));
+    socialOverlay.addEventListener('click', (e) => {
+      if (e.target === socialOverlay) socialOverlay.classList.remove('open');
+    });
+
+    followBtn.addEventListener('click', () => {
+      const name = document.getElementById('socialName').textContent;
+      if (followedMembers.has(name)) {
+        // show unfollow confirmation
+        document.getElementById('unfollowName').textContent = name;
+        document.getElementById('unfollowAvatarImg').src = document.getElementById('socialAvatarImg').src;
+        unfollowModal.classList.add('open');
+      } else {
+        followedMembers.add(name);
+        applyFollowState(name);
+      }
+    });
+
+    unfollowCancel.addEventListener('click', () => unfollowModal.classList.remove('open'));
+    unfollowConfirm.addEventListener('click', () => {
+      const name = document.getElementById('socialName').textContent;
+      followedMembers.delete(name);
+      applyFollowState(name);
+      unfollowModal.classList.remove('open');
+    });
+
+    // ── Avatar pool ──
+    const allAvatars = [
+      'avatar-1.jpg','avatar-2.jpg','avatar-3.jpg','avatar-4.jpg','avatar-5.jpg',
+      'avatar-6.jpg','avatar-7.jpg','avatar-8.jpg','avatar-9.jpg','avatar-10.jpg',
+      'avatar-11.jpg','avatar-12.jpg','avatar-13.jpg','avatar-14.jpg','avatar-15.jpg',
+      'avatar-beth.jpg'
+    ];
+
+    function shuffleAvatars() {
+      const container = document.getElementById('studioAvatars');
+      const moreEl = container.querySelector('.member-avatar--more');
+      const imgs = [...container.querySelectorAll('.avatar:not(.member-avatar--more) img')];
+      const shown = imgs.map(img => img.src.split('/').pop());
+      const unseen = allAvatars.filter(a => !shown.includes(a));
+      if (unseen.length) {
+        const target = imgs[Math.floor(Math.random() * imgs.length)];
+        target.src = unseen[Math.floor(Math.random() * unseen.length)];
+      }
+      const items = [...container.children].filter(el => !el.classList.contains('member-avatar--more'));
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      items.forEach(el => container.appendChild(el));
+      if (moreEl) container.appendChild(moreEl);
+      items.forEach((av, i) => {
+        const nx = (Math.random() * 5 + 3) * (Math.random() < 0.5 ? 1 : -1);
+        setTimeout(() => {
+          av.style.setProperty('--nx', nx + 'px');
+          av.classList.remove('nudge');
+          void av.offsetWidth;
+          av.classList.add('nudge');
+          av.addEventListener('animationend', () => av.classList.remove('nudge'), { once: true });
+        }, i * (55 + Math.random() * 45));
+      });
+    }
+
+    function spawnXpBadge(text) {
+      const keyWrap = document.querySelector('.prog-key-left');
+      if (!keyWrap) return;
+      const badge = document.createElement('span');
+      badge.className = 'xp-badge';
+      badge.textContent = text;
+      badge.style.cssText = `
+        position:absolute; bottom:calc(100% - 3px); left:50%;
+        transform:translateX(-50%);
+        background:var(--clr-coral); box-shadow:0 2px 6px rgba(0,0,0,0.18);
+        color:#fff; font-family:var(--font); font-weight:700;
+        font-size:11px; line-height:1; padding:3px 8px;
+        border-radius:20px; pointer-events:none; white-space:nowrap; z-index:20;
+        animation:xp-badge-pop 2s ease-out forwards;
+      `;
+      keyWrap.appendChild(badge);
+      badge.addEventListener('animationend', () => badge.remove(), { once: true });
+    }
+
+    // ── Glow stage transition ──
+    function onReachMax(x) {
+      const NEW_MAX = 80;
+      const fill     = document.getElementById('challengeProgFill');
+      const progText = document.getElementById('challengeProgText');
+      const subtitle = document.getElementById('studioSubtitle');
+
+      // Bar: blue fill — 40=0%, 80=100%
+      const relWidth = Math.max(0, Math.min((x - 40) / 40 * 100, 100));
+      if (fill)     { fill.style.width = `${relWidth}%`; fill.classList.add('challenge-prog-fill--glow'); }
+      if (progText) progText.textContent = `${x}/${NEW_MAX}`;
+
+      // Update challenge-prize-inline with bloom prize content
+      const bloomPopup = document.getElementById('bloomPrizePopup');
+      const prizeInline = document.querySelector('.challenge-prize-inline');
+      if (bloomPopup && prizeInline) {
+        const inlineRewards = prizeInline.querySelector('.prize-popup-rewards');
+        if (inlineRewards) inlineRewards.innerHTML = bloomPopup.querySelector('.prize-popup-rewards').innerHTML;
+      }
+
+      // prog-spark-right → Glow
+      const spark = document.getElementById('bloomSpark');
+      if (spark) {
+        spark.classList.add('glow');
+        spark.querySelector('.prog-spark-label').textContent = 'Glow';
+        const sparkImg = spark.querySelector('img:not(.prog-spark-starburst img)');
+        if (sparkImg) sparkImg.src = 'figma-assets/a75c114f-7b1e-421b-9060-6a5b07077151.svg';
+      }
+
+      // Bloom popup → Glow prize (better rewards)
+      if (bloomPopup) {
+        bloomPopup.querySelector('.prize-popup-label').textContent = 'Glow prize !';
+        const spans = bloomPopup.querySelectorAll('.prize-reward span');
+        if (spans[0]) spans[0].textContent = '12000';
+        if (spans[1]) spans[1].textContent = '100';
+        if (spans[2]) spans[2].textContent = '600';
+        if (spans[3]) spans[3].textContent = '2';
+      }
+
+      // Spinning rays behind 4–5 random avatars
+      const avatarContainer = document.getElementById('studioAvatars');
+      if (avatarContainer) {
+        const plainAvatars = [...avatarContainer.querySelectorAll('.avatar:not(.member-avatar--more)')];
+        const count = 4 + Math.round(Math.random());
+        const picked = plainAvatars.sort(() => Math.random() - 0.5).slice(0, Math.min(count, plainAvatars.length));
+        picked.forEach((target, i) => {
+          target.style.position = 'relative';
+          const dur = (0.9 + Math.random() * 0.7).toFixed(2);
+          const delay = (i * 0.08).toFixed(2);
+          const ray = document.createElement('div');
+          ray.className = 'avatar-ray';
+          ray.style.setProperty('--ray-dur', `${dur}s`);
+          ray.style.animationDelay = `${delay}s`;
+          ray.innerHTML = `<img src="figma-assets/bd629daa-a210-4d2f-9177-adff99297eaa.svg" alt="">`;
+          target.insertBefore(ray, target.firstChild);
+          ray.addEventListener('animationend', () => ray.remove(), { once: true });
+        });
+      }
+
+      // Reset task rows to 0/4
+      document.querySelectorAll('.task-row').forEach(row => {
+        row.querySelector('.task-label').classList.remove('task-label--done');
+        row.querySelector('.task-reward').classList.remove('task-reward--done');
+        row.querySelector('.task-progress').textContent = '0/4';
+      });
+
+      // Subtitle
+      if (subtitle) subtitle.textContent = 'kept building';
+    }
+
+    // ── Key fly animation: task-reward → prog-key-left ──
+    function flyKey(rewardEl) {
+      const keyImg = rewardEl.querySelector('img');
+      const target = document.querySelector('.prog-key-left');
+      if (!keyImg || !target) return;
+      const COUNT = 5;
+      const from = keyImg.getBoundingClientRect();
+      const to   = target.getBoundingClientRect();
+      const destSize = to.width * 0.65;
+      const endX = to.left + (to.width  - destSize) / 2;
+      const endY = to.top  + (to.height - destSize) / 2;
+      const endScale = destSize / from.width;
+      let landed = 0;
+      for (let k = 0; k < COUNT; k++) {
+        const rise = 18 + Math.random() * 10;
+        const arcOffsetX = (Math.random() - 0.5) * 60;
+        const arcOffsetY = 60 + Math.random() * 50;
+        const arcX = (from.left + endX) / 2 + arcOffsetX;
+        const arcY = Math.min(from.top - rise, endY) - arcOffsetY;
+        const clone = keyImg.cloneNode(true);
+        clone.style.cssText = `
+          position:fixed; pointer-events:none; z-index:9999;
+          left:0; top:0;
+          width:${from.width}px; height:${from.height}px;
+          will-change:transform,opacity;
+        `;
+        document.body.appendChild(clone);
+        const anim = clone.animate([
+          { transform: `translate(${from.left}px, ${from.top}px) scale(0)`,
+            opacity: 0, offset: 0,    easing: 'cubic-bezier(0.34,1.4,0.64,1)' },
+          { transform: `translate(${from.left}px, ${from.top}px) scale(1.25)`,
+            opacity: 1, offset: 0.08, easing: 'ease-out' },
+          { transform: `translate(${from.left}px, ${from.top - rise}px) scale(1)`,
+            opacity: 1, offset: 0.25, easing: 'ease-in-out' },
+          { transform: `translate(${arcX}px, ${arcY}px) scale(${(1 + endScale) / 2})`,
+            opacity: 1, offset: 0.62, easing: 'ease-in' },
+          { transform: `translate(${endX}px, ${endY}px) scale(${endScale})`,
+            opacity: 0, offset: 1 }
+        ], { duration: 1400 + Math.random() * 200, delay: k * 150, fill: 'forwards' });
+        anim.onfinish = () => {
+          clone.remove();
+          if (++landed < COUNT) return; // wait for last key
+
+          const MAX = 40;
+          let current = 25;
+          const fill    = document.getElementById('challengeProgFill');
+          const progText = document.getElementById('challengeProgText');
+          const subtitle = document.getElementById('studioSubtitle');
+
+          // Mark task as done
+          rewardEl.classList.add('task-reward--done');
+
+          // Initial +5 badge & bar bump to 25
+          spawnXpBadge('+5');
+
+          // Animate first stat-value +4
+          const statEl = document.querySelector('.stat-value');
+          if (statEl) {
+            const from = parseInt(statEl.textContent, 10);
+            const to   = from + 4;
+            const t0   = performance.now();
+            const dur  = 600;
+            (function tick(ts) {
+              const raw  = Math.min((ts - t0) / dur, 1);
+              const ease = 1 - Math.pow(1 - raw, 3);
+              statEl.textContent = Math.round(from + (to - from) * ease);
+              if (raw < 1) requestAnimationFrame(tick);
+            })(performance.now());
+          }
+          if (fill)     fill.style.width = `${(current / MAX) * 100}%`;
+          if (progText) progText.textContent = `${current}/${MAX}`;
+
+          // Delay typing until bar transition ends (0.9s)
+          setTimeout(() => {
+            if (subtitle) {
+              const msg = 'Your design just added something to the studio.';
+              subtitle.textContent = '';
+              let ci = 0;
+              const type = setInterval(() => {
+                subtitle.textContent += msg[ci++];
+                if (ci >= msg.length) clearInterval(type);
+              }, 38);
+            }
+
+            // Random +1 / +5 increment loop, stops at 40
+            function scheduleIncrement() {
+              setTimeout(() => {
+                const inc = Math.random() < 0.5 ? 1 : 5;
+                current += inc;
+                const display = Math.min(current, MAX);
+                if (fill)     fill.style.width = `${(display / MAX) * 100}%`;
+                if (progText) progText.textContent = `${display}/${MAX}`;
+                spawnXpBadge(`+${inc}`);
+                shuffleAvatars();
+                if (current < MAX) {
+                  scheduleIncrement();
+                } else {
+                  // After bar transition settles, switch to glow stage
+                  setTimeout(() => onReachMax(current), 950);
+                }
+              }, 1500 + Math.random() * 2000);
+            }
+            scheduleIncrement();
+          }, 950); // wait for bar CSS transition (0.9s)
+
+        }; // end anim.onfinish
+      }    // end for loop
+    }      // end flyKey
+
+    document.querySelectorAll('.task-row').forEach((row, i) => {
+      if (row.querySelector('.task-label--done')) {
+        const reward = row.querySelector('.task-reward');
+        setTimeout(() => flyKey(reward), 700 + i * 200);
+      }
+    });
+
+    btnMore.addEventListener('click', () => studioModal.classList.add('open'));
+    modalClose.addEventListener('click', () => studioModal.classList.remove('open'));
+    studioModal.addEventListener('click', (e) => {
+      if (e.target === studioModal) studioModal.classList.remove('open');
+    });
+
+    btnSeeMembers.addEventListener('click', () => {
+      studioModal.classList.remove('open');
+      membersOverlay.classList.add('open');
+    });
+    membersModalClose.addEventListener('click', () => membersOverlay.classList.remove('open'));
+    membersOverlay.addEventListener('click', (e) => {
+      if (e.target === membersOverlay) membersOverlay.classList.remove('open');
+    });
+  
+    function openSocialTile(tile) {
+      const img    = tile.querySelector('img');
+      const name   = (document.getElementById('socialName') || {}).textContent || '';
+      const loc    = (document.getElementById('socialLocationText') || {}).textContent || '';
+      const rating = (tile.querySelector('.social-rating span') || {}).textContent || '';
+      const tags   = (tile.dataset.tags || '').split(',').map(function(t){ return t.trim(); }).filter(Boolean);
+      document.getElementById('stExpandImg').src = img.src;
+      document.getElementById('stExpandAuthor').textContent = name;
+      document.getElementById('stExpandLocation').textContent = loc;
+      document.getElementById('stExpandLocationRow').style.display = loc ? 'flex' : 'none';
+      document.getElementById('stExpandRating').textContent = rating;
+      var tagsEl = document.getElementById('stExpandTags');
+      tagsEl.innerHTML = tags.map(function(t){ return '<span class="smc-tag-pill">' + t + '</span>'; }).join('');
+      document.getElementById('stExpandModal').classList.add('open');
+    }
+    function openStFeedback() {
+      var src = document.getElementById('stExpandImg').src;
+      document.getElementById('stExpandModal').classList.remove('open');
+      setTimeout(function() {
+        document.getElementById('stFeedbackImg').src = src;
+        document.querySelectorAll('#stFeedbackModal .smc-radio-row').forEach(function(r){ r.classList.remove('selected'); });
+        document.getElementById('stFeedbackModal').classList.add('open');
+      }, 200);
+    }
+    function closeStModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    function selectStRadio(row) {
+      document.querySelectorAll('#stFeedbackModal .smc-radio-row').forEach(function(r){ r.classList.remove('selected'); });
+      row.classList.add('selected');
+    }
+  </script>
+</body>
+</html>

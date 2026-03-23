@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude --version)",
+      "mcp__claude_ai_Figma__get_design_context",
+      "mcp__claude_ai_Figma__get_screenshot",
+      "Bash(grep -roh 'https://www\\\\.figma\\\\.com/api/mcp/asset/[a-z0-9-]*' *.html)",
+      "Bash(grep -r 'figma\\\\.com/api/mcp/asset' *.html)",
+      "Bash(curl -sL \"https://www.figma.com/api/mcp/asset/e0eaf88a-e416-48ae-ae9c-62fdca20c169\" -o figma-assets/e0eaf88a-e416-48ae-ae9c-62fdca20c169.tmp)",
+      "Bash(curl -s -o \"bd629daa-a210-4d2f-9177-adff99297eaa.tmp\" \"https://www.figma.com/api/mcp/asset/bd629daa-a210-4d2f-9177-adff99297eaa\")",
+      "Bash(ls -lh /c/Users/radoh/OneDrive/Documents/_Kandra/_Solo/Clients/Venue/Interface/*.html)",
+      "Bash(ls:*)",
+      "Bash(grep:*)",
+      "Bash(curl -s -o \"social-card-artful.jpg\" \"https://www.figma.com/api/mcp/asset/7a25edfb-fc1b-4a38-9cdc-44bf9e79cff2\")",
+      "Bash(curl -s -o \"social-card-event.jpg\" \"https://www.figma.com/api/mcp/asset/9df639e6-e141-495f-b8f0-3cbb52d0192e\")",
+      "Bash(curl -s -o \"social-avatar.png\" \"https://www.figma.com/api/mcp/asset/4521aa10-923d-4713-a3bf-0b9c1eb5536f\")",
+      "Bash(curl -s -o \"social-coin-reward.png\" \"https://www.figma.com/api/mcp/asset/5456484b-ebc1-438b-9c0b-e765799e38dc\")",
+      "Bash(curl -s -o \"social-heart.svg\" \"https://www.figma.com/api/mcp/asset/2549dcb0-4151-4425-b50c-078bc3dd606a\")",
+      "Bash(curl -s -o \"social-comment.png\" \"https://www.figma.com/api/mcp/asset/a91f0dd9-b223-4e2b-b92a-38ce2708d350\")",
+      "Bash(curl -s -o \"social-close-btn.png\" \"https://www.figma.com/api/mcp/asset/9ff9261d-5b4e-4905-a989-3b546a85de9e\")",
+      "Bash(curl -s -o \"social-location.png\" \"https://www.figma.com/api/mcp/asset/51bd4fdb-53f2-4f37-9383-2131cdc65731\")",
+      "Bash(curl -s -o \"social-radio-empty.png\" \"https://www.figma.com/api/mcp/asset/8b9e9e65-f208-4c83-be4c-6dded5cea7b9\")",
+      "Bash(curl -s -o \"social-radio-filled.png\" \"https://www.figma.com/api/mcp/asset/58ff9080-a341-4853-8a3a-3d29645ca838\")",
+      "Bash(python3 -m json.tool)",
+      "Bash(python3 -c \"import sys, json; data = json.load\\(sys.stdin\\); print\\(f''''Number of items: {len\\(data\\)}''''\\); print\\(f''''Keys in first item: {list\\(data[0].keys\\(\\)\\)}''''\\); print\\(f''''Keys in second item: {list\\(data[1].keys\\(\\)\\) if len\\(data\\) > 1 else None}''''\\); import json; [print\\(f''''Item {i} type: {item.get\\(\"\"type\"\"\\)}''''\\) for i, item in enumerate\\(data\\)]\")",
+      "mcp__figma-desktop__get_design_context",
+      "mcp__figma-desktop__get_screenshot",
+      "Bash(py --version)",
+      "Bash(for i:*)",
+      "Bash(do echo:*)",
+      "Bash(node -e \":*)",
+      "Bash(node patch-tile-modal.js)",
+      "Bash(rm patch-tile-modal.js)",
+      "Bash(node patch-social-modal.js)",
+      "Bash(node undo-tile-modal.js)",
+      "Bash(node patch-studio-tile-modal.js)",
+      "Bash(gh auth:*)",
+      "Bash(where git:*)",
+      "Bash(where gh:*)",
+      "Bash(git --version)"
+    ]
+  }
+}

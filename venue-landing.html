@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Venue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="venue.css">
+</head>
+<body>
+  <div class="phone">
+
+    <!-- Background -->
+    <img class="bg-img" src="figma-assets/8e0cfb57-c9ed-499d-adc8-8363a8f6f4d3.png" alt="">
+
+    <!-- Side hardware button -->
+    <div class="side-button">
+      <img src="figma-assets/291078b7-9680-45b2-9071-7d125f317c7b.png" alt="">
+    </div>
+
+    <!-- ── Status Bar ── -->
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <a href="index.html" class="status-scenario-link">change scenario</a>
+      <div class="status-icons">
+        <img src="figma-assets/881a5d42-d770-4cf2-84f9-bbd76b522310.svg" alt="signal">
+        <img src="figma-assets/0ab936d7-84c1-4ace-9773-1da4bcd47cf9.svg" alt="wifi">
+        <div class="battery">
+          <div class="battery-body"></div>
+          <div class="battery-cap"></div>
+        </div>
+      </div>
+    </div>
+  <!-- ── Currency Bar ── -->
+      <div class="currency-bar">
+        <div class="currency-sides">
+          <!-- Left: back + streak -->
+          <div style="display:flex;align-items:center;gap:2px;">
+            <div class="side-btn">
+              <a href="venue-landing.html" class="none" aria-label="back">
+                <img src="figma-assets/b5b22064-1eb8-41ef-a01e-02b91fa57d8c.svg" alt="back">
+              </a>
+            </div>
+            <div class="side-btn" style="border-radius:50%;overflow:hidden;">
+              <img src="figma-assets/cbaa452a-1efe-42dc-867f-490ebbf858e4.png" alt="streak" style="width:37px;height:37px;object-fit:cover;border-radius:50%;">
+            </div>
+          </div>
+          <!-- Right: inbox + settings -->
+          <div style="display:flex;align-items:center;gap:2px;">
+            <div class="side-btn">
+              <img src="figma-assets/9a50b230-b2bd-4eda-81cf-bad5504c3ea3.svg" alt="inbox" style="width: 65px;height: 59px;object-fit:contain;border-radius:0;">
+            </div>
+            <div class="side-btn settings-btn">
+              <img src="figma-assets/26ca4507-03dc-4f1c-945f-6c9e985e5dd3.svg" alt="settings" style="width: 25px;height: 24px;border-radius: 28px;">
+            </div>
+          </div>
+        </div>
+        <div class="currency-pill">
+          <div class="c-item">
+            <div class="brush-icon">
+              <img src="figma-assets/brush.png" alt="">
+            </div>
+            <span class="c-val">800</span>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/e842df92-1cd4-4d76-87ab-3c82c467b265.png" alt="coin">
+            <span class="c-val">12K</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+          <div class="c-divider"></div>
+          <div class="c-item">
+            <img class="c-icon" src="figma-assets/007d3ac0-a64e-4ade-bc38-d857f2c0c8db.png" alt="gem">
+            <span class="c-val">300</span>
+            <div class="c-add"><img src="figma-assets/be26a2ff-c66a-470b-9937-ff00169aef54.svg" alt="+"></div>
+          </div>
+        </div>
+      </div>
+
+    <!-- ── Offers Strip ── -->
+    <div class="offers-wrap">
+      <div class="offers-row">
+
+        <!-- VIP card -->
+        <div class="offer-sm">
+          <img class="card-img" src="figma-assets/37b08542-2191-4ca4-a1b9-e4034d0b5d91.png" alt="VIP">
+          <div class="badge tr">1</div>
+        </div>
+
+        <!-- Studio Weekly Goal (featured) -->
+        <div class="offer-featured">
+        <a href="studio-home.html" title="Studio" aria-label="home">
+          <div class="feat-bg">
+            
+              <div class="feat-starburst">
+                <img src="figma-assets/0e9f1a04-a950-4f56-8e37-cbba4c4dae6a.svg" alt="">
+              </div>           
+          </div>
+          <div class="feat-border"></div>
+          <!-- Countdown badge -->
+          <div class="feat-countdown">
+            <img src="figma-assets/a499ee9e-ab2b-431c-b1b1-d5090e2ed15f.svg" alt="">
+            <span>04d</span>
+          </div>
+          <!-- XP progress dot (top center) -->
+          <div style="position: absolute;    bottom: 6px;    left: 15%;    transform: translateX(-50%);    z-index: 5;">
+            <div style="width:20px;height:20px;background:#fff6df;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+              <img src="figma-assets/66ba9cc6-0f3b-4684-b1d2-aa2cd2c0101e.png" alt="" style="width:24px;height:24px;object-fit:contain;position:absolute;">
+            </div>
+          </div>
+          <div class="feat-title">Studio weekly goal</div>
+          <!-- Progress bar -->
+          <div class="feat-progress">
+            <div class="feat-progress-bg">
+              <div class="feat-progress-fill"></div>
+            </div>
+            <span class="feat-progress-label">5/10</span>
+          </div>
+         </a>
+        </div>
+
+        <!-- Design Pass card -->
+        <div class="offer-sm">
+          <img class="card-img" src="figma-assets/16a6f3e6-8f4c-48c6-a429-329e88e2bd83.png" alt="Design Pass">
+          <div class="badge tl">1</div>
+        </div>
+
+        <!-- Mission card -->
+        <div class="offer-sm">
+          <img class="card-img" src="figma-assets/5d997db4-6040-49a7-bb59-0933ce18a44b.png" alt="Mission">
+          <div class="badge badge-green tr">
+            <img src="figma-assets/3ca507a6-db77-4f7a-8a45-12285d565c77.svg" alt="">
+          </div>
+        </div>
+
+        <!-- Extra card -->
+        <div class="offer-sm" style="margin-right:0;">
+          <img class="card-img" src="figma-assets/3d5df7ab-602d-4d03-9175-e10a2e37db56.png" alt="">
+        </div>
+      </div>
+    </div>
+
+    
+
+    <!-- ── Studio Info Card ── -->
+    <div class="studio-card">
+      <a href="studio-home.html" title="Studio" aria-label="home">
+        <div class="studio-card-title">Casa Bloom is doing good today</div>
+        <div class="studio-card-body">
+          <!-- Overlapping avatars -->
+          <div class="avatars">
+            <div class="avatar"><img src="avatar-1.jpg" alt=""></div>
+            <div class="avatar"><img src="avatar-3.jpg" alt=""></div>
+            <div class="avatar"><img src="avatar-4.jpg" alt=""></div>
+            <div class="avatar"><img src="avatar-5.jpg" alt=""></div>
+            <div class="avatar"><img src="avatar-6.jpg" alt=""></div>
+            <div class="avatar member-avatar--more">+10</div>
+          </div>
+          <!-- XP Progress bar -->
+          <div class="xp-bar-wrap">
+            <div class="xp-bar-bg">
+              <div class="xp-bar-fill"></div>
+            </div>
+            <div class="xp-icon-wrap">
+              <div class="xp-icon-bg">
+                <img src="figma-assets/66ba9cc6-0f3b-4684-b1d2-aa2cd2c0101e.png" alt="">
+              </div>
+            </div>
+            <span class="xp-label">12/20</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- ── Action Buttons ── -->
+    <div class="action-buttons">
+      <button class="btn-studio" onclick="window.location.href = 'studio-interior.html';" >
+        <span class="btn-studio-label">Studio</span>
+        <div class="btn-studio-prog">
+            <div class="btn-studio-prog-bg">
+              <div class="btn-studio-prog-fill"></div>
+            </div>
+            <div class="btn-studio-arrow">
+              <img src="figma-assets/a3cc2491-9f80-410c-8995-ef52bd3871b1.svg" alt="">
+            </div>
+        </div>
+      </button>
+      <button class="btn-play" onclick="window.location.href='venue-play.html'">
+        <span>Play</span>
+      </button>
+    </div>
+
+    <!-- ── Bottom Navigation ── -->
+    <div class="bottom-nav">
+      <div class="nav-item">
+        <img class="nav-icon" src="figma-assets/e641b272-b140-4098-a594-4ff880951b45.svg" alt="shop">
+      </div>
+      <div class="nav-item" onclick="window.location.href='venue-event-tab.html'" style="cursor:pointer;">
+        <img class="nav-icon" src="figma-assets/c5651cff-9324-4d48-9450-083508537fd2.svg" alt="heart">
+        <div class="nav-badge">1</div>
+      </div>
+      <div class="nav-item">
+      <a href="#"  title="home" aria-label="home">
+        <img class="nav-icon" src="figma-assets/b71029eb-bab1-495c-ae30-bcde51e2e733.svg" alt="home">
+      </a>
+      </div>
+      <div class="nav-item">
+        <a href="venue-social.html" title="Social" aria-label="social">
+        <img class="nav-icon" src="figma-assets/d812f8fb-eea8-40f3-b859-88c9d3acde33.svg" alt="friends">
+        </a>
+      </div>
+      <div class="nav-item">
+        <div class="nav-avatar" onclick="window.location.href='beth-profile.html'" style="cursor:pointer;">
+          <img src="figma-assets/4b6b11af-a198-4155-b1c5-e29ad4f3e3b5.png" alt="profile">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
